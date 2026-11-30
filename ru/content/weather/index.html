@@ -217,7 +217,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -261,117 +262,122 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="ru" data-section="weather" data-index="/assets/data/content-index.ru.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путеводители"><a href="/ru/mexico/">Путеводитель по Мексике</a><a href="/ru/dominican-republic/">Путеводитель по Доминикане</a><a href="/ru/caribbean/">Путеводитель по Карибским островам</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Поиск в разделе «Погода и сезоны»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Поиск материалов</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Например: Канкун, с детьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фильтры</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Направление</label><select id="hub-direction"><option value="">Все направления</option><option value="mexico">Мексика</option><option value="dominican-republic">Доминикана</option><option value="caribbean">Карибские острова</option><option value="generic">Общие советы</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Все материалы доступны ниже. Поиск временно недоступен.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Разделы">
-                <a href="/ru/content/" class="quick-nav-item">Все</a>
-                <a href="/ru/content/destinations/" class="quick-nav-item">Направления</a>
-                <a href="/ru/content/stay/" class="quick-nav-item">Где жить</a>
-                <a href="/ru/content/things-to-do/" class="quick-nav-item">Чем заняться</a>
-                <a href="/ru/content/weather/" class="quick-nav-item active" aria-current="page">Погода и сезоны</a>
-                <a href="/ru/content/planning/" class="quick-nav-item">Планирование и бюджет</a>
-                <a href="/ru/content/safety/" class="quick-nav-item">Безопасность</a>
-                <a href="/ru/content/news/" class="quick-nav-item">Новости</a>
+                <a href="/ru/content/" class="quick-nav-item" data-hub-link>Все</a>
+                <a href="/ru/content/destinations/" class="quick-nav-item" data-hub-link>Направления</a>
+                <a href="/ru/content/stay/" class="quick-nav-item" data-hub-link>Где жить</a>
+                <a href="/ru/content/things-to-do/" class="quick-nav-item" data-hub-link>Чем заняться</a>
+                <a href="/ru/content/weather/" class="quick-nav-item active" data-hub-link aria-current="page">Погода и сезоны</a>
+                <a href="/ru/content/planning/" class="quick-nav-item" data-hub-link>Планирование и бюджет</a>
+                <a href="/ru/content/safety/" class="quick-nav-item" data-hub-link>Безопасность</a>
+                <a href="/ru/content/news/" class="quick-nav-item" data-hub-link>Новости</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутите, чтобы увидеть все темы</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>В Мексике нет плохого сезона — есть компромиссы. Эти материалы показывают, когда в Канкуне, Тулуме и на Ривьере-Майе лучшая погода, когда растут цены и когда выше всего вероятность ураганов и саргассума.</p>
-                <p>Используйте их, чтобы выбрать правильный месяц до брони.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Сбросить всё</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>По этим условиям ничего не найдено.</h2><p>Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.</p><div class="hub-empty-actions"><button type="button">Все направления</button><a data-hub-link href="/ru/content/">Искать во всех материалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ru/content/cancun-december-january-peak-season" class="content-card">
+                <a href="/ru/content/cancun-december-january-peak-season" class="content-card" data-slug="cancun-december-january-peak-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-december-january-peak-season/card_1200x600.jpg" width="1200" height="600" alt="Канкун в декабре и январе: Чего ожидать в высокий сезон" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун в декабре и январе: Чего ожидать в высокий сезон</h3>
                         <p class="content-excerpt">Почти идеальная пляжная погода, редкие ветреные дни из-за «норте», праздничные толпы туристов, пиковые цены и как грамотно бронировать отдых в высокий сезон.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cancun-in-summer-june-july-august" class="content-card">
+                <a href="/ru/content/cancun-in-summer-june-july-august" class="content-card" data-slug="cancun-in-summer-june-july-august">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-in-summer-june-july-august/card_1200x600.jpg" width="1200" height="600" alt="Канкун летом: Что на самом деле представляют собой июнь, июль и август" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун летом: Что на самом деле представляют собой июнь, июль и август</h3>
                         <p class="content-excerpt">Настоящая летняя жара, ежедневные послеобеденные грозы, контекст по саргассуму 2026 года, ураганы и низкие цены, которые оправдывают летнюю поездку.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-time-to-visit-tulum" class="content-card">
+                <a href="/ru/content/best-time-to-visit-tulum" class="content-card" data-slug="best-time-to-visit-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/best-time-to-visit-tulum/card_1200x600.jpg" width="1200" height="600" alt="Лучшее время для поездки в Тулум: погода, саргассум и цены" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Лучшее время для поездки в Тулум: погода, саргассум и цены</h3>
                         <p class="content-excerpt">Честный разбор Тулума по сезонам: сухие и дождливые месяцы, реальность саргассума 2026, скачки цен и окно, которое подходит именно вашей поездке.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cancun-seaweed-season" class="content-card">
+                <a href="/ru/content/cancun-seaweed-season" class="content-card" data-slug="cancun-seaweed-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-seaweed-season/card_1200x600.jpg" width="1200" height="600" alt="Сезон саргассума в Канкуне: чего ждать и как выбрать пляж получше" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Сезон саргассума в Канкуне: чего ждать и как выбрать пляж получше</h3>
                         <p class="content-excerpt">Когда саргассум приходит в Канкун, какие пляжи остаются чище и как снизить риск до бронирования отеля.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cancun-hurricane-season" class="content-card">
+                <a href="/ru/content/cancun-hurricane-season" class="content-card" data-slug="cancun-hurricane-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-hurricane-season/card_1200x600.jpg" width="1200" height="600" alt="Сезон ураганов в Канкуне: безопасные месяцы, риски и бронирование" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Сезон ураганов в Канкуне: безопасные месяцы, риски и бронирование</h3>
                         <p class="content-excerpt">Лучшие и худшие месяцы сезона ураганов в Канкуне, пик риска, страховка и гибкое бронирование.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cancun-rainy-season" class="content-card">
+                <a href="/ru/content/cancun-rainy-season" class="content-card" data-slug="cancun-rainy-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-rainy-season/card_1200x600.jpg" width="1200" height="600" alt="Сезон дождей в Канкуне: стоит ли ехать?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Сезон дождей в Канкуне: стоит ли ехать?</h3>
                         <p class="content-excerpt">Как решить, стоит ли бронировать Канкун в сезон дождей: погода, пляжи, туры, отель и гибкость поездки.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-time-to-visit-cancun-riviera-maya" class="content-card">
+                <a href="/ru/content/best-time-to-visit-cancun-riviera-maya" class="content-card" data-slug="best-time-to-visit-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-time-to-visit-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Когда ехать в Канкун и Ривьеру-Майя: погода, саргассум и цены" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Когда ехать в Канкун и Ривьеру-Майя: погода, саргассум и цены</h3>
                         <p class="content-excerpt">Честный сезонный гид по Канкуну и Ривьере-Майя: когда ехать ради погоды, чистого моря, разумных цен и спокойной поездки.</p>
                     </div>
@@ -379,13 +385,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ru/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
+                <a href="/ru/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Поиск материалов","placeholder":"Например: Канкун, с детьми, eTicket","direction":"Направление","all":"Все направления","filters":"Фильтры","reset":"Сбросить всё","remove":"Убрать","results":"Найдено","scope":"Поиск в разделе","allScope":"Поиск по всем материалам","empty":"По этим условиям ничего не найдено.","emptyHelp":"Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.","clearDirection":"Все направления","allContent":"Искать во всех материалах","general":"Общие советы по теме","guides":"Путеводители","scroll":"Прокрутите, чтобы увидеть все темы","order":"Сначала избранные материалы","relevance":"По соответствию запросу","fallback":"Все материалы доступны ниже. Поиск временно недоступен.","hubs":["Путеводитель по Мексике","Путеводитель по Доминикане","Путеводитель по Карибским островам"],"geo":{"mexico":"Мексика","egypt":"Египет","turkey":"Турция","dominican-republic":"Доминикана","caribbean":"Карибские острова","generic":"Общие советы","riviera-maya":"Ривьера-Майя","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Красное море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Исла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

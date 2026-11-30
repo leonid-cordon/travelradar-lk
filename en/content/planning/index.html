@@ -271,7 +271,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -315,157 +316,161 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="en" data-section="planning" data-index="/assets/data/content-index.en.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Destination guides"><a href="/en/mexico/">Mexico guide</a><a href="/en/dominican-republic/">Dominican Republic guide</a><a href="/en/caribbean/">Caribbean guide</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Search in «Planning &amp; Budget»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Search guides</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Try Cancun, family or eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Filters</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Destination</label><select id="hub-direction"><option value="">All destinations</option><option value="mexico">Mexico</option><option value="dominican-republic">Dominican Republic</option><option value="caribbean">Caribbean islands</option><option value="generic">General advice</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Browse all guides below. Search is temporarily unavailable.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Sections">
-                <a href="/en/content/" class="quick-nav-item">All</a>
-                <a href="/en/content/destinations/" class="quick-nav-item">Destinations</a>
-                <a href="/en/content/stay/" class="quick-nav-item">Stay &amp; Hotels</a>
-                <a href="/en/content/things-to-do/" class="quick-nav-item">Things to Do</a>
-                <a href="/en/content/weather/" class="quick-nav-item">Weather &amp; Seasons</a>
-                <a href="/en/content/planning/" class="quick-nav-item active" aria-current="page">Planning &amp; Budget</a>
-                <a href="/en/content/safety/" class="quick-nav-item">Safety</a>
-                <a href="/en/content/news/" class="quick-nav-item">News</a>
+                <a href="/en/content/" class="quick-nav-item" data-hub-link>All</a>
+                <a href="/en/content/destinations/" class="quick-nav-item" data-hub-link>Destinations</a>
+                <a href="/en/content/stay/" class="quick-nav-item" data-hub-link>Stay &amp; Hotels</a>
+                <a href="/en/content/things-to-do/" class="quick-nav-item" data-hub-link>Things to Do</a>
+                <a href="/en/content/weather/" class="quick-nav-item" data-hub-link>Weather &amp; Seasons</a>
+                <a href="/en/content/planning/" class="quick-nav-item active" data-hub-link aria-current="page">Planning &amp; Budget</a>
+                <a href="/en/content/safety/" class="quick-nav-item" data-hub-link>Safety</a>
+                <a href="/en/content/news/" class="quick-nav-item" data-hub-link>News</a>
             </nav>
+            <p class="hub-scroll-hint">Scroll for more topics</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>The practical layer of a trip: budgets, flights, Cancun airport transfers, eSIM and data, insurance and entry requirements.</p>
-                <p>Work through these once your dates and destination are set.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Clear all</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>No guides match these choices.</h2><p>Try fewer words, clear the destination or search all guides.</p><div class="hub-empty-actions"><button type="button">All destinations</button><a data-hub-link href="/en/content/">Search all guides</a></div></div>
             <div class="destinations-grid">
-                <a href="/en/content/riviera-maya-travel-hub" class="content-card">
+                <a href="/en/content/riviera-maya-travel-hub" class="content-card" data-slug="riviera-maya-travel-hub">
                     <div class="content-image">
                         <img src="/assets/images/content/riviera-maya-travel-hub/card_1200x600.jpg" width="1200" height="600" alt="Riviera Maya Travel Hub: All Our Guides, Organized by What You Need to Know" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Riviera Maya Travel Hub: All Our Guides, Organized by What You Need to Know</h3>
                         <p class="content-excerpt">Start here. Every Cancun and Riviera Maya guide sorted by the decision you're making — where to stay, how much it costs, when to go, and what to skip.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/caribbean-island-hopping-guide" class="content-card">
+                <a href="/en/content/caribbean-island-hopping-guide" class="content-card" data-slug="caribbean-island-hopping-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-island-hopping-guide/card_1200x600.jpg" width="1200" height="600" alt="Caribbean Island Hopping Guide: Ferries, Regional Flights and Routes That Actually Work" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Caribbean islands</span>
                         <h3 class="content-title">Caribbean Island Hopping Guide: Ferries, Regional Flights and Routes That Actually Work</h3>
                         <p class="content-excerpt">Which Caribbean island chains connect cleanly by ferry, why cross-basin flights detour through Miami, real port fees, and when a cruise beats DIY hopping.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/caribbean-regional-esim-guide" class="content-card">
+                <a href="/en/content/caribbean-regional-esim-guide" class="content-card" data-slug="caribbean-regional-esim-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-regional-esim-guide/card_1200x600.jpg" width="1200" height="600" alt="Best eSIM for a Caribbean Cruise: Ports, Sea Days &amp; Island Hopping (2026)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Caribbean islands</span>
                         <h3 class="content-title">Best eSIM for a Caribbean Cruise: Ports, Sea Days &amp; Island Hopping (2026)</h3>
                         <p class="content-excerpt">Compare Saily, Airalo, GigSky, Saily Cruise, Yesim, and Holafly for Caribbean cruises and island hopping against U.S./Canadian roaming and ship Wi-Fi.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/punta-cana-airport-arrival-guide" class="content-card">
+                <a href="/en/content/punta-cana-airport-arrival-guide" class="content-card" data-slug="punta-cana-airport-arrival-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/punta-cana-airport-arrival-guide/card_1200x600.jpg" width="1200" height="600" alt="Punta Cana Airport Guide: eTicket, Transfers and Arrival Scams" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Dominican Republic · Punta Cana</span>
                         <h3 class="content-title">Punta Cana Airport Guide: eTicket, Transfers and Arrival Scams</h3>
                         <p class="content-excerpt">A practical PUJ walkthrough: use the free official eTicket, clear arrivals without confusion and choose the right ride to your resort.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/destination-wedding-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/destination-wedding-cancun-riviera-maya" class="content-card" data-slug="destination-wedding-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/destination-wedding-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Destination Wedding in Cancun and Riviera Maya: Resorts, Planning and What to Budget" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Destination Wedding in Cancun and Riviera Maya: Resorts, Planning and What to Budget</h3>
                         <p class="content-excerpt">Wedding formats, resort zones, realistic 2026 budgets for 20 vs 50 guests, what packages include, and legal vs symbolic ceremonies in Mexico.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/planning-group-trip-cancun" class="content-card">
+                <a href="/en/content/planning-group-trip-cancun" class="content-card" data-slug="planning-group-trip-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/planning-group-trip-cancun/card_1200x600.jpg" width="1200" height="600" alt="Planning a Group Trip to Cancun: Bachelorette, Birthday and Friend Vacations" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Planning a Group Trip to Cancun: Bachelorette, Birthday and Friend Vacations</h3>
                         <p class="content-excerpt">A practical playbook for group trips to Cancun: choose the right format, base the group well, split the money cleanly, and avoid the mistakes that ruin friend vacations.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-eat-in-tulum" class="content-card">
+                <a href="/en/content/where-to-eat-in-tulum" class="content-card" data-slug="where-to-eat-in-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-eat-in-tulum/card_1200x600.jpg" width="1200" height="600" alt="Where to Eat in Tulum: Beach Clubs, Restaurants and the Reality Behind the Photos" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Where to Eat in Tulum: Beach Clubs, Restaurants and the Reality Behind the Photos</h3>
                         <p class="content-excerpt">Navigate Tulum's food scene without the shock: overpriced beach clubs, authentic food in Town, avoiding hidden tips, and real meal budgets.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/christmas-new-year-cancun-tulum" class="content-card">
+                <a href="/en/content/christmas-new-year-cancun-tulum" class="content-card" data-slug="christmas-new-year-cancun-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/christmas-new-year-cancun-tulum/card_1200x600.jpg" width="1200" height="600" alt="Christmas and New Year's Eve in Cancun and Tulum: Prices, Atmosphere and How to Plan" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Christmas and New Year's Eve in Cancun and Tulum: Prices, Atmosphere and How to Plan</h3>
                         <p class="content-excerpt">Resort galas and fireworks in Cancun, jungle venues and beach bonfires in Tulum. How big the holiday price premium gets, and what to book how far ahead.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/spring-break-cancun" class="content-card">
+                <a href="/en/content/spring-break-cancun" class="content-card" data-slug="spring-break-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/spring-break-cancun/card_1200x600.jpg" width="1200" height="600" alt="Spring Break in Cancun: What It's Really Like and How to Plan (or Avoid It)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Spring Break in Cancun: What It's Really Like and How to Plan (or Avoid It)</h3>
                         <p class="content-excerpt">When it happens, where the party actually is, what it does to prices, and how families and quiet travelers can dodge the crowd without skipping Cancun.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/solo-travel-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/solo-travel-cancun-riviera-maya" class="content-card" data-slug="solo-travel-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/solo-travel-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Solo Travel in Cancun and the Riviera Maya: Is It Good and How to Do It" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Solo Travel in Cancun and the Riviera Maya: Is It Good and How to Do It</h3>
                         <p class="content-excerpt">Where to base yourself, how to meet people, solo safety done honestly, and what a trip alone really costs in Cancun and the Riviera Maya.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-travel-cards-credit-cards-mexico" class="content-card">
+                <a href="/en/content/best-travel-cards-credit-cards-mexico" class="content-card" data-slug="best-travel-cards-credit-cards-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/best-travel-cards-credit-cards-mexico/card_1200x600.jpg" width="1200" height="600" alt="Best Travel Cards and Credit Cards for Mexico: No Foreign Fees, ATM Access and What to Look For" loading="lazy">
                     </div>
@@ -476,7 +481,7 @@
                     </div>
                 </a>
 
-                <a href="/en/content/mexico-entry-requirements-us-canada" class="content-card">
+                <a href="/en/content/mexico-entry-requirements-us-canada" class="content-card" data-slug="mexico-entry-requirements-us-canada">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-entry-requirements-us-canada/card_1200x600.jpg" width="1200" height="600" alt="Mexico Entry Requirements for US and Canadian Travelers: Passport, Visa and What's Changed" loading="lazy">
                     </div>
@@ -487,55 +492,51 @@
                     </div>
                 </a>
 
-                <a href="/en/content/what-to-pack-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/what-to-pack-cancun-riviera-maya" class="content-card" data-slug="what-to-pack-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/what-to-pack-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="What to Pack for Cancun and the Riviera Maya: By Trip Type" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">What to Pack for Cancun and the Riviera Maya: By Trip Type</h3>
                         <p class="content-excerpt">The universal base, reef-safe sunscreen rules, what to buy on arrival, and what to leave home — a Cancun and Riviera Maya packing list that fits your actual trip.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/mexico-resort-fees-hidden-costs" class="content-card">
+                <a href="/en/content/mexico-resort-fees-hidden-costs" class="content-card" data-slug="mexico-resort-fees-hidden-costs">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-resort-fees-hidden-costs/card_1200x600.jpg" width="1200" height="600" alt="Mexico Resort Fees, Taxes and Hidden Costs: What to Check Before You Pay" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Mexico Resort Fees, Taxes and Hidden Costs: What to Check Before You Pay</h3>
                         <p class="content-excerpt">What the room rate leaves out in Cancun and the Riviera Maya: IVA and state lodging tax, Visitax, the cash environmental fee at check-in, deposits, and the DCC trap.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya" class="content-card" data-slug="ado-bus-private-transfer-rental-car-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="ADO Bus vs Private Transfer vs Rental Car in Cancun and the Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">ADO Bus vs Private Transfer vs Rental Car in Cancun and the Riviera Maya</h3>
                         <p class="content-excerpt">A route-by-route read on getting around the Riviera Maya: when the ADO bus quietly wins, when a private transfer earns its price, and when a rental car is worth the hassle.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/renting-a-car-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/renting-a-car-cancun-riviera-maya" class="content-card" data-slug="renting-a-car-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/renting-a-car-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Renting a Car in Cancun and the Riviera Maya: Is It Worth It?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Renting a Car in Cancun and the Riviera Maya: Is It Worth It?</h3>
                         <p class="content-excerpt">The real cost of a Riviera Maya rental, the legal insurance most travelers miss, and a clear read on when a car is worth it and when a transfer wins.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/travel-insurance-for-mexico" class="content-card">
+                <a href="/en/content/travel-insurance-for-mexico" class="content-card" data-slug="travel-insurance-for-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/travel-insurance-for-mexico/card_1200x600.jpg" width="1200" height="600" alt="Travel Insurance for Mexico: What US and Canadian Travelers Should Know" loading="lazy">
                     </div>
@@ -546,18 +547,18 @@
                     </div>
                 </a>
 
-                <a href="/en/content/visa-free-travel-destinations" class="content-card">
+                <a href="/en/content/visa-free-travel-destinations" class="content-card" data-slug="visa-free-travel-destinations">
                     <div class="content-image">
                         <img src="/assets/images/content/kuda-poehat-bez-vizy/card_1200x600.jpg" width="1200" height="600" alt="Visa-Free Beach Trips That Actually Feel Easy in 2026" loading="lazy">
                     </div>
                     <div class="content-body">
-
+                        <span class="content-category">General advice</span>
                         <h3 class="content-title">Visa-Free Beach Trips That Actually Feel Easy in 2026</h3>
                         <p class="content-excerpt">A practical comparison of visa-free beach trips for U.S. travelers, with Mexico, Asia and the Caribbean judged by real-world travel comfort.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/money-in-mexico-for-travelers" class="content-card">
+                <a href="/en/content/money-in-mexico-for-travelers" class="content-card" data-slug="money-in-mexico-for-travelers">
                     <div class="content-image">
                         <img src="/assets/images/content/money-in-mexico-for-travelers/card_1200x600.jpg" width="1200" height="600" alt="Money in Mexico for Travelers: Pesos, Cards, ATMs and Tipping" loading="lazy">
                     </div>
@@ -568,43 +569,40 @@
                     </div>
                 </a>
 
-                <a href="/en/content/riviera-maya-budget-guide" class="content-card">
+                <a href="/en/content/riviera-maya-budget-guide" class="content-card" data-slug="riviera-maya-budget-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/riviera-maya-budget-guide/card_1200x600.jpg" width="1200" height="600" alt="Riviera Maya Budget Guide: Cancun vs Playa del Carmen vs Tulum Costs" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Riviera Maya Budget Guide: Cancun vs Playa del Carmen vs Tulum Costs</h3>
                         <p class="content-excerpt">Compare Cancun, Playa del Carmen and Tulum by real trip cost, budget control, beach spending, transport and booking risk.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-airport-arrival-guide" class="content-card">
+                <a href="/en/content/cancun-airport-arrival-guide" class="content-card" data-slug="cancun-airport-arrival-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-airport-arrival-guide/card_1200x600.jpg" width="1200" height="600" alt="Cancun Airport Arrival Guide: What to Do After Landing" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Airport Arrival Guide: What to Do After Landing</h3>
                         <p class="content-excerpt">How to move through Cancun Airport: immigration, baggage, customs, arrival hall pressure, and the mistakes first-time travelers make.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/tulum-budget-2026" class="content-card">
+                <a href="/en/content/tulum-budget-2026" class="content-card" data-slug="tulum-budget-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/tulum-budget-2026/card_1200x600.jpg" width="1200" height="600" alt="Tulum Budget 2026: How Much Does a Trip Really Cost?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Tulum Budget 2026: How Much Does a Trip Really Cost?</h3>
                         <p class="content-excerpt">A no-hype Tulum budget guide with realistic costs for stays, food, transport, cenotes, beach days, and the mistakes that make Tulum feel overpriced.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/mexico-esim-for-us-travelers" class="content-card">
+                <a href="/en/content/mexico-esim-for-us-travelers" class="content-card" data-slug="mexico-esim-for-us-travelers">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-esim-for-us-travelers/card_1200x600.jpg" width="1200" height="600" alt="Mexico eSIM for US Travelers: What to Set Up Before You Land" loading="lazy">
                     </div>
@@ -615,25 +613,23 @@
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-airport-transfer-options" class="content-card">
+                <a href="/en/content/cancun-airport-transfer-options" class="content-card" data-slug="cancun-airport-transfer-options">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-airport-transfer-options/hero_1920x250.jpg" width="1200" height="600" alt="Cancun Airport Transfer Options: How to Avoid the Usual Mistakes" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Airport Transfer Options: How to Avoid the Usual Mistakes</h3>
                         <p class="content-excerpt">A practical breakdown of Cancun Airport transfers to Hotel Zone, Playa del Carmen, and Tulum: what to book, where travelers overpay, and what works best for your trip.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-budget-2026" class="content-card">
+                <a href="/en/content/cancun-budget-2026" class="content-card" data-slug="cancun-budget-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-budget-2026/card_1200x600.jpg" width="1200" height="600" alt="How Much Does a Cancun Trip Cost in 2026 — a Realistic Budget Guide" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">How Much Does a Cancun Trip Cost in 2026 — a Realistic Budget Guide</h3>
                         <p class="content-excerpt">A realistic Cancun budget: three travel styles from ~$2,100 to ~$3,800. Flights, hotels, food, and hidden costs.</p>
                     </div>
@@ -641,13 +637,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/en/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
+                <a href="/en/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Search guides","placeholder":"Try Cancun, family or eTicket","direction":"Destination","all":"All destinations","filters":"Filters","reset":"Clear all","remove":"Remove","results":"Results","scope":"Search in","allScope":"Search all guides","empty":"No guides match these choices.","emptyHelp":"Try fewer words, clear the destination or search all guides.","clearDirection":"All destinations","allContent":"Search all guides","general":"General advice on this topic","guides":"Destination guides","scroll":"Scroll for more topics","order":"Featured guides first","relevance":"Sorted by relevance","fallback":"Browse all guides below. Search is temporarily unavailable.","hubs":["Mexico guide","Dominican Republic guide","Caribbean guide"],"geo":{"mexico":"Mexico","egypt":"Egypt","turkey":"Turkey","dominican-republic":"Dominican Republic","caribbean":"Caribbean islands","generic":"General advice","riviera-maya":"Riviera Maya","yucatan":"Yucatán","istanbul":"Istanbul","red-sea":"Red Sea","punta-cana":"Punta Cana","cancun":"Cancun","tulum":"Tulum","playa-del-carmen":"Playa del Carmen","cozumel":"Cozumel","isla-mujeres":"Isla Mujeres"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

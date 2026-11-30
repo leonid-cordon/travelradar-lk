@@ -271,7 +271,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -315,325 +316,320 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="uk" data-section="planning" data-index="/assets/data/content-index.uk.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путівники"><a href="/ua/mexico/">Путівник Мексикою</a><a href="/ua/dominican-republic/">Путівник Домініканою</a><a href="/ua/caribbean/">Путівник Карибськими островами</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Пошук у розділі «Планування і бюджет»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Пошук матеріалів</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Наприклад: Канкун, з дітьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фільтри</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Напрямок</label><select id="hub-direction"><option value="">Усі напрямки</option><option value="mexico">Мексика</option><option value="dominican-republic">Домінікана</option><option value="caribbean">Карибські острови</option><option value="generic">Загальні поради</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Усі матеріали доступні нижче. Пошук тимчасово недоступний.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Розділи">
-                <a href="/ua/content/" class="quick-nav-item">Усі</a>
-                <a href="/ua/content/destinations/" class="quick-nav-item">Напрямки</a>
-                <a href="/ua/content/stay/" class="quick-nav-item">Де зупинитися</a>
-                <a href="/ua/content/things-to-do/" class="quick-nav-item">Чим зайнятися</a>
-                <a href="/ua/content/weather/" class="quick-nav-item">Погода і сезони</a>
-                <a href="/ua/content/planning/" class="quick-nav-item active" aria-current="page">Планування і бюджет</a>
-                <a href="/ua/content/safety/" class="quick-nav-item">Безпека</a>
-                <a href="/ua/content/news/" class="quick-nav-item">Новини</a>
+                <a href="/ua/content/" class="quick-nav-item" data-hub-link>Усі</a>
+                <a href="/ua/content/destinations/" class="quick-nav-item" data-hub-link>Напрямки</a>
+                <a href="/ua/content/stay/" class="quick-nav-item" data-hub-link>Де зупинитися</a>
+                <a href="/ua/content/things-to-do/" class="quick-nav-item" data-hub-link>Чим зайнятися</a>
+                <a href="/ua/content/weather/" class="quick-nav-item" data-hub-link>Погода і сезони</a>
+                <a href="/ua/content/planning/" class="quick-nav-item active" data-hub-link aria-current="page">Планування і бюджет</a>
+                <a href="/ua/content/safety/" class="quick-nav-item" data-hub-link>Безпека</a>
+                <a href="/ua/content/news/" class="quick-nav-item" data-hub-link>Новини</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутіть, щоб побачити всі теми</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Практичний шар поїздки: бюджет, перельоти, трансфери з аеропорту Канкуна, eSIM та інтернет, страховка та вимоги до в'їзду.</p>
-                <p>Опрацьовуйте їх, коли дати й напрямок уже визначені.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Скинути все</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>За цими умовами нічого не знайдено.</h2><p>Спробуйте менше слів, скиньте напрямок або шукайте в усіх матеріалах.</p><div class="hub-empty-actions"><button type="button">Усі напрямки</button><a data-hub-link href="/ua/content/">Шукати в усіх матеріалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ua/content/riviera-maya-travel-hub" class="content-card">
+                <a href="/ua/content/riviera-maya-travel-hub" class="content-card" data-slug="riviera-maya-travel-hub">
                     <div class="content-image">
                         <img src="/assets/images/content/riviera-maya-travel-hub/card_1200x600.jpg" width="1200" height="600" alt="Хаб «Рив'єра-Мая»: усі гайди, розкладені за тим, що важливо знати" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Хаб «Рив'єра-Мая»: усі гайди, розкладені за тим, що важливо знати</h3>
                         <p class="content-excerpt">Почніть звідси. Усі гайди про Канкун і Рив'єру-Мая, відсортовані за рішенням, яке ви ухвалюєте, — де зупинитися, скільки коштує, коли їхати і що пропустити.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/caribbean-island-hopping-guide" class="content-card">
+                <a href="/ua/content/caribbean-island-hopping-guide" class="content-card" data-slug="caribbean-island-hopping-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-island-hopping-guide/card_1200x600.jpg" width="1200" height="600" alt="Подорожі островами Карибів: пороми, регіональні рейси й маршрути, які справді працюють" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Подорожі островами Карибів: пороми, регіональні рейси й маршрути, які справді працюють</h3>
                         <p class="content-excerpt">Які карибські острови зручно поєднувати поромами, чому перельоти між далекими островами ведуть через Маямі, реальні портові збори та коли круїз вигідніший.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/caribbean-regional-esim-guide" class="content-card">
+                <a href="/ua/content/caribbean-regional-esim-guide" class="content-card" data-slug="caribbean-regional-esim-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-regional-esim-guide/card_1200x600.jpg" width="1200" height="600" alt="Найкраща eSIM для круїзу Карибами: порти, дні в морі та переїзди між островами (2026)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Найкраща eSIM для круїзу Карибами: порти, дні в морі та переїзди між островами (2026)</h3>
                         <p class="content-excerpt">Порівнюємо Saily, Airalo, GigSky, Saily Cruise, Yesim і Holafly для карибських круїзів та переїздів між островами проти роумінгу операторів США/Канади й бортового Wi-Fi.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/punta-cana-airport-arrival-guide" class="content-card">
+                <a href="/ua/content/punta-cana-airport-arrival-guide" class="content-card" data-slug="punta-cana-airport-arrival-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/punta-cana-airport-arrival-guide/card_1200x600.jpg" width="1200" height="600" alt="Гід по аеропорту Пунта-Кани: eTicket, трансфери й хитрощі після прильоту" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Домінікана · Пунта-Кана</span>
                         <h3 class="content-title">Гід по аеропорту Пунта-Кани: eTicket, трансфери й хитрощі після прильоту</h3>
                         <p class="content-excerpt">Практичний маршрут через PUJ: безплатний офіційний eTicket, зрозуміле проходження прильоту й правильний транспорт до курорту.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/destination-wedding-cancun-riviera-maya" class="content-card">
+                <a href="/ua/content/destination-wedding-cancun-riviera-maya" class="content-card" data-slug="destination-wedding-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/destination-wedding-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Весілля за кордоном у Канкуні та Рив'єра-Майя: курорти, планування та бюджет" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Весілля за кордоном у Канкуні та Рив'єра-Майя: курорти, планування та бюджет</h3>
                         <p class="content-excerpt">Весільні формати, курортні зони, реальні бюджети 2026 року на 20 і 50 гостей, що входить у пакети, легальна vs символічна церемонія в Мексиці.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/planning-group-trip-cancun" class="content-card">
+                <a href="/ua/content/planning-group-trip-cancun" class="content-card" data-slug="planning-group-trip-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/planning-group-trip-cancun/card_1200x600.jpg" width="1200" height="600" alt="Планування групової поїздки в Канкун: дівич-вечори, дні народження та відпочинок з друзями" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Планування групової поїздки в Канкун: дівич-вечори, дні народження та відпочинок з друзями</h3>
                         <p class="content-excerpt">Практичний посібник для групових поїздок у Канкун: виберіть правильний формат, вдало розмістіть групу, чесно розділіть витрати та уникайте помилок, що руйнують спільний відпочинок.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/where-to-eat-in-tulum" class="content-card">
+                <a href="/ua/content/where-to-eat-in-tulum" class="content-card" data-slug="where-to-eat-in-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-eat-in-tulum/card_1200x600.jpg" width="1200" height="600" alt="Де поїсти в Тулумі: пляжні клуби, ресторани та реальність за красивими фото" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Де поїсти в Тулумі: пляжні клуби, ресторани та реальність за красивими фото</h3>
                         <p class="content-excerpt">Навігація по ресторанах Тулума без шоку від цін: дорогі пляжні клуби, справжня їжа в місті, приховані чайові та реальні бюджети.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/christmas-new-year-cancun-tulum" class="content-card">
+                <a href="/ua/content/christmas-new-year-cancun-tulum" class="content-card" data-slug="christmas-new-year-cancun-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/christmas-new-year-cancun-tulum/card_1200x600.jpg" width="1200" height="600" alt="Новий рік і Різдво в Канкуні та Тулумі: ціни, атмосфера і як спланувати" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Новий рік і Різдво в Канкуні та Тулумі: ціни, атмосфера і як спланувати</h3>
                         <p class="content-excerpt">Гала-вечері та феєрверки в Канкуні проти вечірок у джунглях і вогнищ на пляжі в Тулумі. Наскільки сильно зростають ціни і що бронювати заздалегідь.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/spring-break-cancun" class="content-card">
+                <a href="/ua/content/spring-break-cancun" class="content-card" data-slug="spring-break-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/spring-break-cancun/card_1200x600.jpg" width="1200" height="600" alt="Спрінг-брейк у Канкуні: Як це насправді та як планувати (або уникнути)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Спрінг-брейк у Канкуні: Як це насправді та як планувати (або уникнути)</h3>
                         <p class="content-excerpt">Коли вони проходять, де насправді вечірки, як це впливає на ціни, і як уникнути натовпів, не відмовляючись від Канкуна.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/solo-travel-cancun-riviera-maya" class="content-card">
+                <a href="/ua/content/solo-travel-cancun-riviera-maya" class="content-card" data-slug="solo-travel-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/solo-travel-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Самостійна подорож до Канкуна та на Рив'єру-Майя: чи варто їхати і як все спланувати" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Самостійна подорож до Канкуна та на Рив'єру-Майя: чи варто їхати і як все спланувати</h3>
                         <p class="content-excerpt">Де краще зупинитися, як знайомитися з людьми, чесно про безпеку та скільки насправді коштує поїздка наодинці на Рив'єру-Майя.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/best-travel-cards-credit-cards-mexico" class="content-card">
+                <a href="/ua/content/best-travel-cards-credit-cards-mexico" class="content-card" data-slug="best-travel-cards-credit-cards-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/best-travel-cards-credit-cards-mexico/card_1200x600.jpg" width="1200" height="600" alt="Найкращі картки для подорожі до Мексики: без закордонних комісій, доступ до банкоматів і на що дивитися" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Найкращі картки для подорожі до Мексики: без закордонних комісій, доступ до банкоматів і на що дивитися</h3>
                         <p class="content-excerpt">Не платіть 3% комісії за закордонні операції, обійдіть пастку DCC, знімайте песо в банкоматах без зайвих зборів і беріть дві правильні картки до Мексики.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/mexico-entry-requirements-us-canada" class="content-card">
+                <a href="/ua/content/mexico-entry-requirements-us-canada" class="content-card" data-slug="mexico-entry-requirements-us-canada">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-entry-requirements-us-canada/card_1200x600.jpg" width="1200" height="600" alt="Правила в’їзду до Мексики для туристів зі США та Канади: паспорт, віза і що змінилося" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Правила в’їзду до Мексики для туристів зі США та Канади: паспорт, віза і що змінилося</h3>
                         <p class="content-excerpt">Без візи до 180 днів, без правила шести місяців на паспорт, паперовий FMM скасовано, що треба декларувати — і чому повні 180 днів більше не дають автоматично.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/what-to-pack-cancun-riviera-maya" class="content-card">
+                <a href="/ua/content/what-to-pack-cancun-riviera-maya" class="content-card" data-slug="what-to-pack-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/what-to-pack-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Що взяти із собою в Канкун і Рив'єру-Майя: за типом поїздки" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Що взяти із собою в Канкун і Рив'єру-Майя: за типом поїздки</h3>
                         <p class="content-excerpt">Універсальна база, правила рифобезпечного крему, що купити після прильоту та що залишити вдома — список речей у Канкун і Рив'єру-Майя під вашу реальну поїздку.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/mexico-resort-fees-hidden-costs" class="content-card">
+                <a href="/ua/content/mexico-resort-fees-hidden-costs" class="content-card" data-slug="mexico-resort-fees-hidden-costs">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-resort-fees-hidden-costs/card_1200x600.jpg" width="1200" height="600" alt="Збори, податки та приховані витрати на курортах Мексики: що перевірити до оплати" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Збори, податки та приховані витрати на курортах Мексики: що перевірити до оплати</h3>
                         <p class="content-excerpt">Що не входить у ціну номера в Канкуні та на Рив'єрі-Майї: ПДВ і податок штату на проживання, Visitax, екологічний збір готівкою під час заселення, депозити та пастка DCC.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya" class="content-card">
+                <a href="/ua/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya" class="content-card" data-slug="ado-bus-private-transfer-rental-car-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/ado-bus-private-transfer-rental-car-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="ADO-автобус, приватний трансфер чи оренда авто в Канкуні та на Рив'єрі-Майя" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">ADO-автобус, приватний трансфер чи оренда авто в Канкуні та на Рив'єрі-Майя</h3>
                         <p class="content-excerpt">Розбір за маршрутами, як пересуватися Рив'єрою-Майя: коли тихо виграє ADO-автобус, коли приватний трансфер відпрацьовує свою ціну, а коли оренда машини варта клопоту.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/renting-a-car-cancun-riviera-maya" class="content-card">
+                <a href="/ua/content/renting-a-car-cancun-riviera-maya" class="content-card" data-slug="renting-a-car-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/renting-a-car-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Оренда авто в Канкуні та Рив'єрі-Майя: чи варто воно того?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Оренда авто в Канкуні та Рив'єрі-Майя: чи варто воно того?</h3>
                         <p class="content-excerpt">Реальна вартість оренди в Рив'єрі-Майя, обов'язкова страховка, про яку забувають, і зрозуміла відповідь: коли машина виправдана, а коли виграє трансфер.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/travel-insurance-for-mexico" class="content-card">
+                <a href="/ua/content/travel-insurance-for-mexico" class="content-card" data-slug="travel-insurance-for-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/travel-insurance-for-mexico/card_1200x600.jpg" width="1200" height="600" alt="Страховка для Мексики: що треба знати туристам зі США та Канади" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Страховка для Мексики: що треба знати туристам зі США та Канади</h3>
                         <p class="content-excerpt">Медицина, евакуація, скасування поїздки і пастка сезону ураганів - чесно. Що насправді покриває в Мексиці ваша домашня страховка і кредитна картка, а що ні.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/visa-free-travel-destinations" class="content-card">
+                <a href="/ua/content/visa-free-travel-destinations" class="content-card" data-slug="visa-free-travel-destinations">
                     <div class="content-image">
                         <img src="/assets/images/content/kuda-poehat-bez-vizy/card_1200x600.jpg" width="1200" height="600" alt="Пляжні поїздки без візи, які справді відчуваються легкими у 2026" loading="lazy">
                     </div>
                     <div class="content-body">
-
+                        <span class="content-category">Загальні поради</span>
                         <h3 class="content-title">Пляжні поїздки без візи, які справді відчуваються легкими у 2026</h3>
                         <p class="content-excerpt">Практичне порівняння пляжних поїздок без візи для мандрівників із паспортом США: Мексика, Азія та Кариби через реальний комфорт подорожі.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/money-in-mexico-for-travelers" class="content-card">
+                <a href="/ua/content/money-in-mexico-for-travelers" class="content-card" data-slug="money-in-mexico-for-travelers">
                     <div class="content-image">
                         <img src="/assets/images/content/money-in-mexico-for-travelers/card_1200x600.jpg" width="1200" height="600" alt="Гроші в Мексиці для туристів: песо, картки, банкомати й чайові" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Гроші в Мексиці для туристів: песо, картки, банкомати й чайові</h3>
                         <p class="content-excerpt">Коли платити песо, карткою, доларами і як не втрачати гроші на дрібних комісіях у Мексиці.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/riviera-maya-budget-guide" class="content-card">
+                <a href="/ua/content/riviera-maya-budget-guide" class="content-card" data-slug="riviera-maya-budget-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/riviera-maya-budget-guide/card_1200x600.jpg" width="1200" height="600" alt="Бюджет Рив’єра-Мая: Канкун vs Плая-дель-Кармен vs Тулум" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Бюджет Рив’єра-Мая: Канкун vs Плая-дель-Кармен vs Тулум</h3>
                         <p class="content-excerpt">Порівняння Канкуна, Плая-дель-Кармен і Тулума за реальною вартістю поїздки, бюджетом, пляжем, транспортом і ризиками бронювання.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-airport-arrival-guide" class="content-card">
+                <a href="/ua/content/cancun-airport-arrival-guide" class="content-card" data-slug="cancun-airport-arrival-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-airport-arrival-guide/card_1200x600.jpg" width="1200" height="600" alt="Аеропорт Канкуна після посадки: що робити далі" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Аеропорт Канкуна після посадки: що робити далі</h3>
                         <p class="content-excerpt">Як пройти аеропорт Канкуна без зайвого стресу: паспортний контроль, багаж, митниця, вихід із термінала, тиск із трансферами й типові помилки.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/tulum-budget-2026" class="content-card">
+                <a href="/ua/content/tulum-budget-2026" class="content-card" data-slug="tulum-budget-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/tulum-budget-2026/card_1200x600.jpg" width="1200" height="600" alt="Бюджет Tulum 2026: скільки реально коштує поїздка?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Бюджет Tulum 2026: скільки реально коштує поїздка?</h3>
                         <p class="content-excerpt">Практичний гід по бюджету Tulum: житло, їжа, транспорт, сеноти, пляжні дні та помилки, через які поїздка здається занадто дорогою.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/mexico-esim-for-us-travelers" class="content-card">
+                <a href="/ua/content/mexico-esim-for-us-travelers" class="content-card" data-slug="mexico-esim-for-us-travelers">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-esim-for-us-travelers/card_1200x600.jpg" width="1200" height="600" alt="eSIM для Мексики: що налаштувати до прильоту" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">eSIM для Мексики: що налаштувати до прильоту</h3>
                         <p class="content-excerpt">Як залишитися на зв'язку в Мексиці без переплати й хаосу в аеропорту: що зробити до рейсу, чого уникати і який формат eSIM обрати.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-airport-transfer-options" class="content-card">
+                <a href="/ua/content/cancun-airport-transfer-options" class="content-card" data-slug="cancun-airport-transfer-options">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-airport-transfer-options/hero_1920x250.jpg" width="1200" height="600" alt="Трансфер з аеропорту Канкуна: як доїхати без зайвих помилок" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Трансфер з аеропорту Канкуна: як доїхати без зайвих помилок</h3>
                         <p class="content-excerpt">Практичний розбір трансферів із Cancun Airport до Hotel Zone, Playa del Carmen і Tulum: що бронювати, де переплачують і що обрати під маршрут.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-budget-2026" class="content-card">
+                <a href="/ua/content/cancun-budget-2026" class="content-card" data-slug="cancun-budget-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-budget-2026/card_1200x600.jpg" width="1200" height="600" alt="Скільки коштує поїздка в Канкун у 2026: реалістичний бюджет" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Скільки коштує поїздка в Канкун у 2026: реалістичний бюджет</h3>
                         <p class="content-excerpt">Три формати бюджету Канкуна: budget, comfort і all inclusive. Плюс калькулятор поїздки та приховані витрати.</p>
                     </div>
@@ -641,13 +637,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ua/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Усі матеріали</a>
+                <a href="/ua/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Усі матеріали</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Пошук матеріалів","placeholder":"Наприклад: Канкун, з дітьми, eTicket","direction":"Напрямок","all":"Усі напрямки","filters":"Фільтри","reset":"Скинути все","remove":"Прибрати","results":"Знайдено","scope":"Пошук у розділі","allScope":"Пошук серед усіх матеріалів","empty":"За цими умовами нічого не знайдено.","emptyHelp":"Спробуйте менше слів, скиньте напрямок або шукайте в усіх матеріалах.","clearDirection":"Усі напрямки","allContent":"Шукати в усіх матеріалах","general":"Загальні поради за темою","guides":"Путівники","scroll":"Прокрутіть, щоб побачити всі теми","order":"Спочатку вибрані матеріали","relevance":"За відповідністю запиту","fallback":"Усі матеріали доступні нижче. Пошук тимчасово недоступний.","hubs":["Путівник Мексикою","Путівник Домініканою","Путівник Карибськими островами"],"geo":{"mexico":"Мексика","egypt":"Єгипет","turkey":"Туреччина","dominican-republic":"Домінікана","caribbean":"Карибські острови","generic":"Загальні поради","riviera-maya":"Рив’єра-Мая","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Червоне море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Ісла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

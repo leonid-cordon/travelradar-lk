@@ -259,7 +259,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -303,284 +304,276 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="ru" data-section="things-to-do" data-index="/assets/data/content-index.ru.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путеводители"><a href="/ru/mexico/">Путеводитель по Мексике</a><a href="/ru/dominican-republic/">Путеводитель по Доминикане</a><a href="/ru/caribbean/">Путеводитель по Карибским островам</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Поиск в разделе «Чем заняться»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Поиск материалов</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Например: Канкун, с детьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фильтры</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Направление</label><select id="hub-direction"><option value="">Все направления</option><option value="mexico">Мексика</option><option value="dominican-republic">Доминикана</option><option value="caribbean">Карибские острова</option><option value="generic">Общие советы</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Все материалы доступны ниже. Поиск временно недоступен.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Разделы">
-                <a href="/ru/content/" class="quick-nav-item">Все</a>
-                <a href="/ru/content/destinations/" class="quick-nav-item">Направления</a>
-                <a href="/ru/content/stay/" class="quick-nav-item">Где жить</a>
-                <a href="/ru/content/things-to-do/" class="quick-nav-item active" aria-current="page">Чем заняться</a>
-                <a href="/ru/content/weather/" class="quick-nav-item">Погода и сезоны</a>
-                <a href="/ru/content/planning/" class="quick-nav-item">Планирование и бюджет</a>
-                <a href="/ru/content/safety/" class="quick-nav-item">Безопасность</a>
-                <a href="/ru/content/news/" class="quick-nav-item">Новости</a>
+                <a href="/ru/content/" class="quick-nav-item" data-hub-link>Все</a>
+                <a href="/ru/content/destinations/" class="quick-nav-item" data-hub-link>Направления</a>
+                <a href="/ru/content/stay/" class="quick-nav-item" data-hub-link>Где жить</a>
+                <a href="/ru/content/things-to-do/" class="quick-nav-item active" data-hub-link aria-current="page">Чем заняться</a>
+                <a href="/ru/content/weather/" class="quick-nav-item" data-hub-link>Погода и сезоны</a>
+                <a href="/ru/content/planning/" class="quick-nav-item" data-hub-link>Планирование и бюджет</a>
+                <a href="/ru/content/safety/" class="quick-nav-item" data-hub-link>Безопасность</a>
+                <a href="/ru/content/news/" class="quick-nav-item" data-hub-link>Новости</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутите, чтобы увидеть все темы</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Занятия и экскурсии по Ривьере-Майе — сеноты, снорклинг, археологические памятники, тематические парки и однодневные поездки, плюс полные маршруты, которые связывают всё это вместе.</p>
-                <p>Используйте их, чтобы заполнить дни, когда уже понятно, где вы остановитесь.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Сбросить всё</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>По этим условиям ничего не найдено.</h2><p>Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.</p><div class="hub-empty-actions"><button type="button">Все направления</button><a data-hub-link href="/ru/content/">Искать во всех материалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ru/content/where-to-eat-in-playa-del-carmen" class="content-card">
+                <a href="/ru/content/where-to-eat-in-playa-del-carmen" class="content-card" data-slug="where-to-eat-in-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-eat-in-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Где поесть в Плая-дель-Кармен: Пятая авеню, местные улицы и реальный бюджет" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Мексика · Плая-дель-Кармен</span>
                         <h3 class="content-title">Где поесть в Плая-дель-Кармен: Пятая авеню, местные улицы и реальный бюджет</h3>
                         <p class="content-excerpt">Что стоит пробовать на Пятой авеню, где едят местные жители в одном квартале от нее, реальный бюджет на питание и туристические ловушки, которых следует избегать в Плая-дель-Кармен.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/where-to-eat-in-cancun" class="content-card">
+                <a href="/ru/content/where-to-eat-in-cancun" class="content-card" data-slug="where-to-eat-in-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-eat-in-cancun/card_1200x600.jpg" width="1200" height="600" alt="Где поесть в Канкуне: Hotel Zone против Даунтауна и что нельзя пропустить" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Где поесть в Канкуне: Hotel Zone против Даунтауна и что нельзя пропустить</h3>
                         <p class="content-excerpt">Удобство Hotel Zone против цен даунтауна, юкатанские блюда, которые стоит поискать, реальные цены и как избежать плохих ресторанов.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/las-coloradas-pink-lake-day-trip" class="content-card">
+                <a href="/ru/content/las-coloradas-pink-lake-day-trip" class="content-card" data-slug="las-coloradas-pink-lake-day-trip">
                     <div class="content-image">
                         <img src="/assets/images/content/las-coloradas-pink-lake-day-trip/card_1200x600.jpg" width="1200" height="600" alt="Розовое озеро Las Coloradas: стоит ли ехать на день из Канкуна?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Мексика · Юкатан</span>
                         <h3 class="content-title">Розовое озеро Las Coloradas: стоит ли ехать на день из Канкуна?</h3>
                         <p class="content-excerpt">Нет, купаться в нём нельзя, и нет, оно не всегда ярко-розовое. Честный разбор долгой дороги на север, кому поездка подойдёт и как лучше сделать её частью road trip по Юкатану.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/mayan-ruins-near-cancun-compared" class="content-card">
+                <a href="/ru/content/mayan-ruins-near-cancun-compared" class="content-card" data-slug="mayan-ruins-near-cancun-compared">
                     <div class="content-image">
                         <img src="/assets/images/content/mayan-ruins-near-cancun-compared/card_1200x600.jpg" width="1200" height="600" alt="Руины майя рядом с Канкуном: Тулум, Коба, Чичен-Ица, Эк-Балам — сравнение" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Мексика · Юкатан</span>
                         <h3 class="content-title">Руины майя рядом с Канкуном: Тулум, Коба, Чичен-Ица, Эк-Балам — сравнение</h3>
                         <p class="content-excerpt">Какие из четырёх главных руин майя рядом с Канкуном действительно стоят времени: толпы, на какие пирамиды можно залезть в 2026, время в пути и лучшие комбинации «две за день».</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/swimming-with-dolphins-cancun" class="content-card">
+                <a href="/ru/content/swimming-with-dolphins-cancun" class="content-card" data-slug="swimming-with-dolphins-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/swimming-with-dolphins-cancun/card_1200x600.jpg" width="1200" height="600" alt="Плавание с дельфинами в Канкуне: стоит ли это того и какие есть альтернативы?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Плавание с дельфинами в Канкуне: стоит ли это того и какие есть альтернативы?</h3>
                         <p class="content-excerpt">Что на самом деле изменил мексиканский закон 2025 года, какие программы предлагают, кому они подходят и какие дикие морские альтернативы теперь интереснее.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/coba-ruins-jungle-pyramids-guide" class="content-card">
+                <a href="/ru/content/coba-ruins-jungle-pyramids-guide" class="content-card" data-slug="coba-ruins-jungle-pyramids-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/coba-ruins-jungle-pyramids-guide/card_1200x600.jpg" width="1200" height="600" alt="Руины Коба: пирамиды в джунглях, как добраться и что важно знать" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Руины Коба: пирамиды в джунглях, как добраться и что важно знать</h3>
                         <p class="content-excerpt">Как добраться до Коба из Тулума, Канкуна и Плаи, почему на Нохоч-Муль снова можно залезть в 2026 году и стоит ли она вашего дня больше, чем Чичен-Ица или Тулум.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/tulum-ruins-what-to-expect-worth-it" class="content-card">
+                <a href="/ru/content/tulum-ruins-what-to-expect-worth-it" class="content-card" data-slug="tulum-ruins-what-to-expect-worth-it">
                     <div class="content-image">
                         <img src="/assets/images/content/tulum-ruins-what-to-expect-worth-it/card_1200x600.jpg" width="1200" height="600" alt="Руины Тулума: что вас ждёт, как доехать и стоит ли оно того?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Руины Тулума: что вас ждёт, как доехать и стоит ли оно того?</h3>
                         <p class="content-excerpt">Что вы реально увидите на руинах Тулума, изменения 2026 года с Parque del Jaguar, настоящие цены и часы, когда приезжать и кому лучше пропустить.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cancun-nightlife-guide" class="content-card">
+                <a href="/ru/content/cancun-nightlife-guide" class="content-card" data-slug="cancun-nightlife-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-nightlife-guide/card_1200x600.jpg" width="1200" height="600" alt="Гид по ночной жизни Канкуна: что работает, чего избегать и кому это нужно" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Гид по ночной жизни Канкуна: что работает, чего избегать и кому это нужно</h3>
                         <p class="content-excerpt">Клубная полоса — лишь одна из четырёх ночных сцен Канкуна. Что работает, что пропустить, сколько реально стоит вечер, как безопасно добраться домой и кому клубная полоса не подходит.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/diving-in-cozumel-first-timers-certified-divers" class="content-card">
+                <a href="/ru/content/diving-in-cozumel-first-timers-certified-divers" class="content-card" data-slug="diving-in-cozumel-first-timers-certified-divers">
                     <div class="content-image">
                         <img src="/assets/images/content/diving-in-cozumel-first-timers-certified-divers/card_1200x600.jpg" width="1200" height="600" alt="Дайвинг на Косумеле: что знать новичкам и сертифицированным дайверам" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cozumel</span>
+                        <span class="content-category">Мексика · Косумель</span>
                         <h3 class="content-title">Дайвинг на Косумеле: что знать новичкам и сертифицированным дайверам</h3>
                         <p class="content-excerpt">Чем дрифт-дайвинг Косумеля мирового уровня, какой формат подходит вашему уровню, как выбрать оператора, лучший сезон и каких ошибок избегать.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/whale-shark-swimming-cancun-holbox" class="content-card">
+                <a href="/ru/content/whale-shark-swimming-cancun-holbox" class="content-card" data-slug="whale-shark-swimming-cancun-holbox">
                     <div class="content-image">
                         <img src="/assets/images/content/whale-shark-swimming-cancun-holbox/card_1200x600.jpg" width="1200" height="600" alt="Плавание с китовыми акулами у Канкуна и Холбокса: сезон, туры и реальность" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Плавание с китовыми акулами у Канкуна и Холбокса: сезон, туры и реальность</h3>
                         <p class="content-excerpt">Реальный сезон китовых акул у Канкуна, чем отличаются выходы из Isla Mujeres и Холбокса, каким на самом деле получается заплыв и кому стоит пропустить.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/akumal-swim-with-sea-turtles" class="content-card">
+                <a href="/ru/content/akumal-swim-with-sea-turtles" class="content-card" data-slug="akumal-swim-with-sea-turtles">
                     <div class="content-image">
                         <img src="/assets/images/content/akumal-swim-with-sea-turtles/card_1200x600.jpg" width="1200" height="600" alt="Черепахи Акумаля: как с ними поплавать и чего ждать" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Черепахи Акумаля: как с ними поплавать и чего ждать</h3>
                         <p class="content-excerpt">Где черепахи на самом деле, самостоятельный заплыв или гид-маршрут, утренний тайминг, который решает всё, реальные цены, правила и почему Yal-Ku — не то место с черепахами, каким его считают.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-beach-clubs-tulum-playa-del-carmen" class="content-card">
+                <a href="/ru/content/best-beach-clubs-tulum-playa-del-carmen" class="content-card" data-slug="best-beach-clubs-tulum-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/best-beach-clubs-tulum-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Пляжные клубы Тулума и Плая-дель-Кармен: стоят ли они денег?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Пляжные клубы Тулума и Плая-дель-Кармен: стоят ли они денег?</h3>
                         <p class="content-excerpt">Как работают минимальный заказ и day pass, сколько стоит день на пляже, риск саргассума и моменты, когда умнее выбрать общественный пляж.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-things-to-do-cancun-riviera-maya" class="content-card">
+                <a href="/ru/content/best-things-to-do-cancun-riviera-maya" class="content-card" data-slug="best-things-to-do-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-things-to-do-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Что делать в Канкуне и на Ривьере Майя: гид для первой поездки" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Что делать в Канкуне и на Ривьере Майя: гид для первой поездки</h3>
                         <p class="content-excerpt">Главные впечатления по отдаче и усилиям: пляжи, острова, сеноты, Чичен-Ица, Тулум и снорклинг — под ваш стиль путешествия.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/7-day-riviera-maya-itinerary" class="content-card">
+                <a href="/ru/content/7-day-riviera-maya-itinerary" class="content-card" data-slug="7-day-riviera-maya-itinerary">
                     <div class="content-image">
                         <img src="/assets/images/content/7-day-riviera-maya-itinerary/card_1200x600.jpg" width="1200" height="600" alt="Маршрут по Ривьере Майя на 7 дней: Канкун, Плая, Тулум и острова" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Маршрут по Ривьере Майя на 7 дней: Канкун, Плая, Тулум и острова</h3>
                         <p class="content-excerpt">Спланируйте неделю на Ривьере Майя без перегруза: одна умная база, две большие поездки, защищённый отдых и честный ритм день за днём.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/xcaret-vs-xel-ha-vs-xplor" class="content-card">
+                <a href="/ru/content/xcaret-vs-xel-ha-vs-xplor" class="content-card" data-slug="xcaret-vs-xel-ha-vs-xplor">
                     <div class="content-image">
                         <img src="/assets/images/content/xcaret-vs-xel-ha-vs-xplor/card_1200x600.jpg" width="1200" height="600" alt="Xcaret vs Xel-Ha vs Xplor: какой парк Ривьеры-Майя стоит вашего дня?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Xcaret vs Xel-Ha vs Xplor: какой парк Ривьеры-Майя стоит вашего дня?</h3>
                         <p class="content-excerpt">Культура, спокойный снорклинг или чистый адреналин. Что включено в каждый парк, сколько реально стоят дополнения и какой из них заработает ваш единственный день.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cenotes-near-cancun-playa-tulum" class="content-card">
+                <a href="/ru/content/cenotes-near-cancun-playa-tulum" class="content-card" data-slug="cenotes-near-cancun-playa-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/cenotes-near-cancun-playa-tulum/card_1200x600.jpg" width="1200" height="600" alt="Сеноте у Канкуна, Плайя-дель-Кармен и Тулума: как выбрать и что взять с собой" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Сеноте у Канкуна, Плайя-дель-Кармен и Тулума: как выбрать и что взять с собой</h3>
                         <p class="content-excerpt">Открытые, полуоткрытые и пещерные сеноте по базам, плюс цены, правило санскрина, оплата только наличными и лучшее время, чтобы избежать толп.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/chichen-itza-from-cancun" class="content-card">
+                <a href="/ru/content/chichen-itza-from-cancun" class="content-card" data-slug="chichen-itza-from-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/chichen-itza-from-cancun/card_1200x600.jpg" width="1200" height="600" alt="Чичен-Ица из Канкуна или Ривьеры-Майя: тур, аренда авто или пропустить?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Мексика · Юкатан</span>
                         <h3 class="content-title">Чичен-Ица из Канкуна или Ривьеры-Майя: тур, аренда авто или пропустить?</h3>
                         <p class="content-excerpt">Сколько реально занимает дорога, тур против аренды авто и автобуса, во сколько обходится каждый вариант и кому стоит пропустить Чичен-Ицу в коротком отпуске.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/cozumel-day-trip-from-playa-del-carmen" class="content-card">
+                <a href="/ru/content/cozumel-day-trip-from-playa-del-carmen" class="content-card" data-slug="cozumel-day-trip-from-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/cozumel-day-trip-from-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Поездка на Cozumel из Playa del Carmen: паром, пляжи и снорклинг" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cozumel</span>
+                        <span class="content-category">Мексика · Косумель</span>
                         <h3 class="content-title">Поездка на Cozumel из Playa del Carmen: паром, пляжи и снорклинг</h3>
                         <p class="content-excerpt">Практичный гид по Cozumel на один день: паром, пляжный клуб, снорклинг, запас времени и что может пойти не так.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-snorkeling-cancun-isla-mujeres-cozumel" class="content-card">
+                <a href="/ru/content/best-snorkeling-cancun-isla-mujeres-cozumel" class="content-card" data-slug="best-snorkeling-cancun-isla-mujeres-cozumel">
                     <div class="content-image">
                         <img src="/assets/images/content/best-snorkeling-cancun-isla-mujeres-cozumel/card_1200x600.jpg" width="1200" height="600" alt="Лучший снорклинг рядом с Канкуном: Isla Mujeres vs Cozumel" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Лучший снорклинг рядом с Канкуном: Isla Mujeres vs Cozumel</h3>
                         <p class="content-excerpt">Как выбрать снорклинг по качеству рифа, удобству для новичков, погодным рискам, туру и логистике.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/best-day-trips-from-cancun" class="content-card">
+                <a href="/ru/content/best-day-trips-from-cancun" class="content-card" data-slug="best-day-trips-from-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/best-day-trips-from-cancun/card_1200x600.jpg" width="1200" height="600" alt="Лучшие поездки на день из Канкуна для первого раза" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Лучшие поездки на день из Канкуна для первого раза</h3>
                         <p class="content-excerpt">Как выбрать day trip из Канкуна по времени в дороге, сложности, сезону и тому, ехать самому или брать тур.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/isla-mujeres-day-trip-from-cancun" class="content-card">
+                <a href="/ru/content/isla-mujeres-day-trip-from-cancun" class="content-card" data-slug="isla-mujeres-day-trip-from-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/isla-mujeres-day-trip-from-cancun/card_1200x600.jpg" width="1200" height="600" alt="Поездка на Isla Mujeres из Канкуна: паром, пляжи и типичные ошибки" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Isla Mujeres</span>
+                        <span class="content-category">Мексика · Исла-Мухерес</span>
                         <h3 class="content-title">Поездка на Isla Mujeres из Канкуна: паром, пляжи и типичные ошибки</h3>
                         <p class="content-excerpt">Практический гид по поездке на Isla Mujeres из Канкуна: терминалы парома, Playa Norte, самостоятельно или туром, и ошибки, из-за которых день проходит слабее.</p>
                     </div>
@@ -588,13 +581,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ru/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
+                <a href="/ru/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Поиск материалов","placeholder":"Например: Канкун, с детьми, eTicket","direction":"Направление","all":"Все направления","filters":"Фильтры","reset":"Сбросить всё","remove":"Убрать","results":"Найдено","scope":"Поиск в разделе","allScope":"Поиск по всем материалам","empty":"По этим условиям ничего не найдено.","emptyHelp":"Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.","clearDirection":"Все направления","allContent":"Искать во всех материалах","general":"Общие советы по теме","guides":"Путеводители","scroll":"Прокрутите, чтобы увидеть все темы","order":"Сначала избранные материалы","relevance":"По соответствию запросу","fallback":"Все материалы доступны ниже. Поиск временно недоступен.","hubs":["Путеводитель по Мексике","Путеводитель по Доминикане","Путеводитель по Карибским островам"],"geo":{"mexico":"Мексика","egypt":"Египет","turkey":"Турция","dominican-republic":"Доминикана","caribbean":"Карибские острова","generic":"Общие советы","riviera-maya":"Ривьера-Майя","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Красное море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Исла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

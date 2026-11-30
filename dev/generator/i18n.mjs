@@ -6,8 +6,7 @@
 // NOTE: `folder` (on-disk path segment) MAY differ from `code` (BCP-47 / output
 // suffix): the Ukrainian branch lives in ua/ but its language code is `uk`.
 //
-// GEO place-name badges are intentionally NOT translated (kept Latin) — see the
-// GEO map in build-sections.mjs. `news` is a first-class v2 section: it appears in
+// Catalog controls and localized geography are defined in HUB below. `news` is a first-class v2 section: it appears in
 // every switcher and is generated like the others (hero copy in sections.news).
 
 const MONTHS = {
@@ -73,13 +72,13 @@ export const LANGS = {
         label: 'Content',
         titleTag: 'Travel Guides & Hotel Picks: Cancun, Tulum & the Riviera Maya | Travel Radar LK',
         ogTitle: "Travel Guides & Hotel Picks for Mexico's Caribbean Coast",
-        description: 'Every Travel Radar LK guide in one place — where to stay, what to do, when to go and how to plan Cancun, Tulum and the Riviera Maya, with supporting coverage for Egypt and Turkey.',
+        description: 'Every Travel Radar LK guide in one place — where to stay, what to do, when to go and how to plan Cancun, Tulum and the Riviera Maya, with guides to the Dominican Republic and Caribbean islands.',
         h1: 'Content',
         subtitle: 'Every guide on the site, in one place',
         heroAlt: "Travel guides for Mexico's Caribbean coast and beyond",
         hreflang: SHOWCASE_HREFLANG,
         intro: [
-          "Everything on Travel Radar LK in one place — destinations, where to stay, things to do, weather and seasons, planning and safety. The strongest coverage is Mexico's Caribbean coast, with supporting guides for Egypt and Turkey.",
+          "Everything on Travel Radar LK in one place — destinations, where to stay, things to do, weather and seasons, planning and safety. The strongest coverage is Mexico's Caribbean coast, with guides to the Dominican Republic and Caribbean islands.",
           'Browse the full library below.',
         ],
       },
@@ -209,13 +208,13 @@ export const LANGS = {
         label: 'Материалы',
         titleTag: 'Путеводители и подбор отелей: Канкун, Тулум и Ривьера-Майя | Travel Radar LK',
         ogTitle: 'Путеводители и подбор отелей по карибскому побережью Мексики',
-        description: 'Все материалы Travel Radar LK в одном месте — где остановиться, чем заняться, когда ехать и как спланировать поездку в Канкун, Тулум и на Ривьеру-Майю, плюс материалы по Египту и Турции.',
+        description: 'Все материалы Travel Radar LK в одном месте — где остановиться, чем заняться, когда ехать и как спланировать поездку в Канкун, Тулум и на Ривьеру-Майю, а также материалы по Доминикане и Карибским островам.',
         h1: 'Материалы',
         subtitle: 'Все материалы сайта в одном месте',
         heroAlt: 'Путеводители по карибскому побережью Мексики и не только',
         hreflang: SHOWCASE_HREFLANG,
         intro: [
-          'Всё, что есть на Travel Radar LK, в одном месте — направления, где остановиться, чем заняться, погода и сезоны, планирование и безопасность. Наиболее полно раскрыто карибское побережье Мексики, плюс материалы по Египту и Турции.',
+          'Всё, что есть на Travel Radar LK, в одном месте — направления, где остановиться, чем заняться, погода и сезоны, планирование и безопасность. Наиболее полно раскрыто карибское побережье Мексики, а также материалы по Доминикане и Карибским островам.',
           'Просматривайте всю библиотеку ниже.',
         ],
       },
@@ -345,13 +344,13 @@ export const LANGS = {
         label: 'Матеріали',
         titleTag: "Путівники та підбір готелів: Канкун, Тулум і Рив'єра-Майя | Travel Radar LK",
         ogTitle: 'Путівники та підбір готелів для карибського узбережжя Мексики',
-        description: "Усі матеріали Travel Radar LK в одному місці — де зупинитися, чим зайнятися, коли їхати та як спланувати поїздку в Канкун, Тулум і на Рив'єру-Майю, а також матеріали про Єгипет і Туреччину.",
+        description: "Усі матеріали Travel Radar LK в одному місці — де зупинитися, чим зайнятися, коли їхати та як спланувати поїздку в Канкун, Тулум і на Рив'єру-Майю, а також матеріали про Домінікану й Карибські острови.",
         h1: 'Матеріали',
         subtitle: 'Усі матеріали сайту в одному місці',
         heroAlt: 'Путівники для карибського узбережжя Мексики та не лише',
         hreflang: SHOWCASE_HREFLANG,
         intro: [
-          'Усе, що є на Travel Radar LK, в одному місці — напрямки, де зупинитися, чим зайнятися, погода і сезони, планування і безпека. Найповніше розкрите карибське узбережжя Мексики, а також матеріали про Єгипет і Туреччину.',
+          'Усе, що є на Travel Radar LK, в одному місці — напрямки, де зупинитися, чим зайнятися, погода і сезони, планування і безпека. Найповніше розкрите карибське узбережжя Мексики, а також матеріали про Домінікану й Карибські острови.',
           'Переглядайте всю бібліотеку нижче.',
         ],
       },
@@ -448,4 +447,143 @@ export const LANGS = {
       },
     },
   },
+};
+
+// Catalog interface: shared labels, rendered at build time.
+export const HUB = {
+  "en": {
+    "search": "Search guides",
+    "placeholder": "Try Cancun, family or eTicket",
+    "direction": "Destination",
+    "all": "All destinations",
+    "filters": "Filters",
+    "reset": "Clear all",
+    "remove": "Remove",
+    "results": "Results",
+    "scope": "Search in",
+    "allScope": "Search all guides",
+    "empty": "No guides match these choices.",
+    "emptyHelp": "Try fewer words, clear the destination or search all guides.",
+    "clearDirection": "All destinations",
+    "allContent": "Search all guides",
+    "general": "General advice on this topic",
+    "guides": "Destination guides",
+    "scroll": "Scroll for more topics",
+    "order": "Featured guides first",
+    "relevance": "Sorted by relevance",
+    "fallback": "Browse all guides below. Search is temporarily unavailable.",
+    "hubs": [
+      "Mexico guide",
+      "Dominican Republic guide",
+      "Caribbean guide"
+    ],
+    "geo": {
+      "mexico": "Mexico",
+      "egypt": "Egypt",
+      "turkey": "Turkey",
+      "dominican-republic": "Dominican Republic",
+      "caribbean": "Caribbean islands",
+      "generic": "General advice",
+      "riviera-maya": "Riviera Maya",
+      "yucatan": "Yucatán",
+      "istanbul": "Istanbul",
+      "red-sea": "Red Sea",
+      "punta-cana": "Punta Cana",
+      "cancun": "Cancun",
+      "tulum": "Tulum",
+      "playa-del-carmen": "Playa del Carmen",
+      "cozumel": "Cozumel",
+      "isla-mujeres": "Isla Mujeres"
+    }
+  },
+  "ru": {
+    "search": "Поиск материалов",
+    "placeholder": "Например: Канкун, с детьми, eTicket",
+    "direction": "Направление",
+    "all": "Все направления",
+    "filters": "Фильтры",
+    "reset": "Сбросить всё",
+    "remove": "Убрать",
+    "results": "Найдено",
+    "scope": "Поиск в разделе",
+    "allScope": "Поиск по всем материалам",
+    "empty": "По этим условиям ничего не найдено.",
+    "emptyHelp": "Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.",
+    "clearDirection": "Все направления",
+    "allContent": "Искать во всех материалах",
+    "general": "Общие советы по теме",
+    "guides": "Путеводители",
+    "scroll": "Прокрутите, чтобы увидеть все темы",
+    "order": "Сначала избранные материалы",
+    "relevance": "По соответствию запросу",
+    "fallback": "Все материалы доступны ниже. Поиск временно недоступен.",
+    "hubs": [
+      "Путеводитель по Мексике",
+      "Путеводитель по Доминикане",
+      "Путеводитель по Карибским островам"
+    ],
+    "geo": {
+      "mexico": "Мексика",
+      "egypt": "Египет",
+      "turkey": "Турция",
+      "dominican-republic": "Доминикана",
+      "caribbean": "Карибские острова",
+      "generic": "Общие советы",
+      "riviera-maya": "Ривьера-Майя",
+      "yucatan": "Юкатан",
+      "istanbul": "Стамбул",
+      "red-sea": "Красное море",
+      "punta-cana": "Пунта-Кана",
+      "cancun": "Канкун",
+      "tulum": "Тулум",
+      "playa-del-carmen": "Плая-дель-Кармен",
+      "cozumel": "Косумель",
+      "isla-mujeres": "Исла-Мухерес"
+    }
+  },
+  "uk": {
+    "search": "Пошук матеріалів",
+    "placeholder": "Наприклад: Канкун, з дітьми, eTicket",
+    "direction": "Напрямок",
+    "all": "Усі напрямки",
+    "filters": "Фільтри",
+    "reset": "Скинути все",
+    "remove": "Прибрати",
+    "results": "Знайдено",
+    "scope": "Пошук у розділі",
+    "allScope": "Пошук серед усіх матеріалів",
+    "empty": "За цими умовами нічого не знайдено.",
+    "emptyHelp": "Спробуйте менше слів, скиньте напрямок або шукайте в усіх матеріалах.",
+    "clearDirection": "Усі напрямки",
+    "allContent": "Шукати в усіх матеріалах",
+    "general": "Загальні поради за темою",
+    "guides": "Путівники",
+    "scroll": "Прокрутіть, щоб побачити всі теми",
+    "order": "Спочатку вибрані матеріали",
+    "relevance": "За відповідністю запиту",
+    "fallback": "Усі матеріали доступні нижче. Пошук тимчасово недоступний.",
+    "hubs": [
+      "Путівник Мексикою",
+      "Путівник Домініканою",
+      "Путівник Карибськими островами"
+    ],
+    "geo": {
+      "mexico": "Мексика",
+      "egypt": "Єгипет",
+      "turkey": "Туреччина",
+      "dominican-republic": "Домінікана",
+      "caribbean": "Карибські острови",
+      "generic": "Загальні поради",
+      "riviera-maya": "Рив’єра-Мая",
+      "yucatan": "Юкатан",
+      "istanbul": "Стамбул",
+      "red-sea": "Червоне море",
+      "punta-cana": "Пунта-Кана",
+      "cancun": "Канкун",
+      "tulum": "Тулум",
+      "playa-del-carmen": "Плая-дель-Кармен",
+      "cozumel": "Косумель",
+      "isla-mujeres": "Ісла-Мухерес"
+    }
+  }
 };

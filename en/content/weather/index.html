@@ -217,7 +217,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -261,117 +262,122 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="en" data-section="weather" data-index="/assets/data/content-index.en.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Destination guides"><a href="/en/mexico/">Mexico guide</a><a href="/en/dominican-republic/">Dominican Republic guide</a><a href="/en/caribbean/">Caribbean guide</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Search in «Weather &amp; Seasons»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Search guides</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Try Cancun, family or eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Filters</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Destination</label><select id="hub-direction"><option value="">All destinations</option><option value="mexico">Mexico</option><option value="dominican-republic">Dominican Republic</option><option value="caribbean">Caribbean islands</option><option value="generic">General advice</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Browse all guides below. Search is temporarily unavailable.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Sections">
-                <a href="/en/content/" class="quick-nav-item">All</a>
-                <a href="/en/content/destinations/" class="quick-nav-item">Destinations</a>
-                <a href="/en/content/stay/" class="quick-nav-item">Stay &amp; Hotels</a>
-                <a href="/en/content/things-to-do/" class="quick-nav-item">Things to Do</a>
-                <a href="/en/content/weather/" class="quick-nav-item active" aria-current="page">Weather &amp; Seasons</a>
-                <a href="/en/content/planning/" class="quick-nav-item">Planning &amp; Budget</a>
-                <a href="/en/content/safety/" class="quick-nav-item">Safety</a>
-                <a href="/en/content/news/" class="quick-nav-item">News</a>
+                <a href="/en/content/" class="quick-nav-item" data-hub-link>All</a>
+                <a href="/en/content/destinations/" class="quick-nav-item" data-hub-link>Destinations</a>
+                <a href="/en/content/stay/" class="quick-nav-item" data-hub-link>Stay &amp; Hotels</a>
+                <a href="/en/content/things-to-do/" class="quick-nav-item" data-hub-link>Things to Do</a>
+                <a href="/en/content/weather/" class="quick-nav-item active" data-hub-link aria-current="page">Weather &amp; Seasons</a>
+                <a href="/en/content/planning/" class="quick-nav-item" data-hub-link>Planning &amp; Budget</a>
+                <a href="/en/content/safety/" class="quick-nav-item" data-hub-link>Safety</a>
+                <a href="/en/content/news/" class="quick-nav-item" data-hub-link>News</a>
             </nav>
+            <p class="hub-scroll-hint">Scroll for more topics</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Mexico has no bad season — only trade-offs. These guides show when Cancun, Tulum and the Riviera Maya get the best weather, when prices spike, and when hurricanes and sargassum are most likely.</p>
-                <p>Use them to pick the right month before you book.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Clear all</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>No guides match these choices.</h2><p>Try fewer words, clear the destination or search all guides.</p><div class="hub-empty-actions"><button type="button">All destinations</button><a data-hub-link href="/en/content/">Search all guides</a></div></div>
             <div class="destinations-grid">
-                <a href="/en/content/cancun-december-january-peak-season" class="content-card">
+                <a href="/en/content/cancun-december-january-peak-season" class="content-card" data-slug="cancun-december-january-peak-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-december-january-peak-season/card_1200x600.jpg" width="1200" height="600" alt="Cancun in December and January: What to Expect in Peak Season" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun in December and January: What to Expect in Peak Season</h3>
                         <p class="content-excerpt">Near-perfect beach weather, the odd windy 'norte' day, Christmas and New Year crowds, peak prices, and how to book the high season without overpaying.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-in-summer-june-july-august" class="content-card">
+                <a href="/en/content/cancun-in-summer-june-july-august" class="content-card" data-slug="cancun-in-summer-june-july-august">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-in-summer-june-july-august/card_1200x600.jpg" width="1200" height="600" alt="Cancun in Summer: What June, July and August Are Really Like" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun in Summer: What June, July and August Are Really Like</h3>
                         <p class="content-excerpt">Real summer heat, daily afternoon storms, the 2026 sargassum context, hurricane timing, and the low-season prices that make summer worth it for the right traveler.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-time-to-visit-tulum" class="content-card">
+                <a href="/en/content/best-time-to-visit-tulum" class="content-card" data-slug="best-time-to-visit-tulum">
                     <div class="content-image">
                         <img src="/assets/images/content/best-time-to-visit-tulum/card_1200x600.jpg" width="1200" height="600" alt="Best Time to Visit Tulum: Weather, Seaweed and Prices" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Best Time to Visit Tulum: Weather, Seaweed and Prices</h3>
                         <p class="content-excerpt">An honest, season-by-season read on Tulum: dry vs rainy months, the 2026 sargassum reality, price spikes, and which window fits your trip.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-seaweed-season" class="content-card">
+                <a href="/en/content/cancun-seaweed-season" class="content-card" data-slug="cancun-seaweed-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-seaweed-season/card_1200x600.jpg" width="1200" height="600" alt="Cancun Seaweed Season: What to Expect and How to Pick Better Beaches" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Seaweed Season: What to Expect and How to Pick Better Beaches</h3>
                         <p class="content-excerpt">When sargassum hits Cancun, which beaches stay cleaner, and how to lower the risk before you book a hotel.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-hurricane-season" class="content-card">
+                <a href="/en/content/cancun-hurricane-season" class="content-card" data-slug="cancun-hurricane-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-hurricane-season/card_1200x600.jpg" width="1200" height="600" alt="Cancun Hurricane Season: Safest Months, Risks &amp; Booking Tips" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Hurricane Season: Safest Months, Risks &amp; Booking Tips</h3>
                         <p class="content-excerpt">Best and worst months for Cancun hurricane season, plus insurance, peak risk and flexible booking tips.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-rainy-season" class="content-card">
+                <a href="/en/content/cancun-rainy-season" class="content-card" data-slug="cancun-rainy-season">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-rainy-season/card_1200x600.jpg" width="1200" height="600" alt="Cancun Rainy Season: Should You Still Go?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Rainy Season: Should You Still Go?</h3>
                         <p class="content-excerpt">Decide if Cancun rainy season is worth booking by weather risk, beach expectations, tours and trip flexibility.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-time-to-visit-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-time-to-visit-cancun-riviera-maya" class="content-card" data-slug="best-time-to-visit-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-time-to-visit-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="When to Visit Cancun and Riviera Maya: Weather, Sargassum, and Prices" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">When to Visit Cancun and Riviera Maya: Weather, Sargassum, and Prices</h3>
                         <p class="content-excerpt">An honest season-by-season guide to Cancun and Riviera Maya: when to go for better weather, cleaner beach conditions, lower prices, and a smoother trip.</p>
                     </div>
@@ -379,13 +385,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/en/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
+                <a href="/en/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Search guides","placeholder":"Try Cancun, family or eTicket","direction":"Destination","all":"All destinations","filters":"Filters","reset":"Clear all","remove":"Remove","results":"Results","scope":"Search in","allScope":"Search all guides","empty":"No guides match these choices.","emptyHelp":"Try fewer words, clear the destination or search all guides.","clearDirection":"All destinations","allContent":"Search all guides","general":"General advice on this topic","guides":"Destination guides","scroll":"Scroll for more topics","order":"Featured guides first","relevance":"Sorted by relevance","fallback":"Browse all guides below. Search is temporarily unavailable.","hubs":["Mexico guide","Dominican Republic guide","Caribbean guide"],"geo":{"mexico":"Mexico","egypt":"Egypt","turkey":"Turkey","dominican-republic":"Dominican Republic","caribbean":"Caribbean islands","generic":"General advice","riviera-maya":"Riviera Maya","yucatan":"Yucatán","istanbul":"Istanbul","red-sea":"Red Sea","punta-cana":"Punta Cana","cancun":"Cancun","tulum":"Tulum","playa-del-carmen":"Playa del Carmen","cozumel":"Cozumel","isla-mujeres":"Isla Mujeres"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

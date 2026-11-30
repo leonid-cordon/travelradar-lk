@@ -5,30 +5,23 @@
 //           section ∈ all | destinations | stay | things-to-do | weather | planning | safety | news
 //
 // Reads:  assets/data/content-index.<code>.json   (the public runtime artifact from Step 1)
-// Writes: <folder>/content/<section>/index.html    (pre-rendered, static, no runtime JS)
+// Writes: <folder>/content/<section>/index.html    (pre-rendered static cards + progressive catalog search)
 //
 // Articles are NEVER modified. Cards are baked into HTML (visible without JS).
 // Reuses existing conventions: body[data-page="content"] + content-index.css,
 // #site-header / #site-footer partials via /js/load-header.js. No new CSS file.
-// All display text comes from i18n.mjs; only GEO badges stay Latin (shared below).
+// All display text, including localized geography, comes from i18n.mjs.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
-import { LANGS, pluralGuides } from './i18n.mjs';
+import { LANGS, HUB, pluralGuides } from './i18n.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const SITE = 'https://travelradarlk.com';
 const HERO_IMAGE = '/assets/images/hero/hero-desktop_2400x1350.jpg';
 
-// Human labels for geo badges (closed vocab → display). Intentionally Latin for
-// every language (deferred localization decision); shared across all languages.
-const GEO = {
-  mexico: 'Mexico', egypt: 'Egypt', turkey: 'Turkey', 'dominican-republic': 'Dominican Republic', caribbean: 'Caribbean', generic: '',
-  'riviera-maya': 'Riviera Maya', yucatan: 'Yucatán', istanbul: 'Istanbul', 'red-sea': 'Red Sea', 'punta-cana': 'Punta Cana',
-  cancun: 'Cancun', tulum: 'Tulum', 'playa-del-carmen': 'Playa del Carmen', cozumel: 'Cozumel', 'isla-mujeres': 'Isla Mujeres',
-};
 
 // Structural section metadata (language-invariant): slug + showcase flag.
 // All display copy lives in i18n.mjs (LANGS[lang].sections[<key>]).
@@ -64,16 +57,17 @@ const MONTHS = lang.months;
 // ── helpers ──
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rootRel = (url) => url.replace(/^https?:\/\/[^/]+/, '');
-const geo = (key) => (key && GEO[key]) || '';
+const copy = HUB[lang.code];
+const geo = (key) => (key && copy.geo[key]) || '';
 
-function renderCard(r) {
+function renderCard(r, showTopic) {
   const href = `/${lang.folder}/content/${r.slug}`;
   const img = rootRel(r.image);
   const c1 = geo(r.country);
   const c2 = geo(r.destination || r.region);
-  const badges = [c1, c2].filter(Boolean)
+  const badges = [showTopic ? r.section_label : null, [c1, c2].filter(Boolean).join(' · ')].filter(Boolean)
     .map((b) => `                        <span class="content-category">${esc(b)}</span>`).join('\n');
-  return `                <a href="${href}" class="content-card">
+  return `                <a href="${href}" class="content-card" data-slug="${esc(r.slug)}">
                     <div class="content-image">
                         <img src="${img}" width="1200" height="600" alt="${esc(r.title)}" loading="lazy">
                     </div>
@@ -93,7 +87,7 @@ function renderSwitcher(activeSlug) {
     const isActive = s.slug === activeSlug;
     const cls = `quick-nav-item${isActive ? ' active' : ''}`;
     const cur = isActive ? ' aria-current="page"' : '';
-    return `                <a href="${href}" class="${cls}"${cur}>${esc(s.label)}</a>`;
+    return `                <a href="${href}" class="${cls}" data-hub-link${cur}>${esc(s.label)}</a>`;
   }).join('\n');
   return `    <!-- Section switcher -->
     <section class="quick-nav">
@@ -101,10 +95,41 @@ function renderSwitcher(activeSlug) {
             <nav class="quick-nav-list" aria-label="${esc(lang.ui.sectionsAria)}">
 ${items}
             </nav>
+            <p class="hub-scroll-hint">${esc(copy.scroll)}</p>
         </div>
     </section>
 
 `;
+}
+
+
+function renderControls(cfg) {
+  const available = new Set(index.records.flatMap(r => r.catalog_directions));
+  const options = Object.keys(copy.geo).filter(key => available.has(key))
+    .map(key => '<option value="' + key + '">' + esc(copy.geo[key]) + '</option>').join('');
+  const scope = cfg.isShowcase ? copy.allScope : copy.scope + ' «' + cfg.label + '»';
+  return `<section class="content-section hub-top" data-content-hub data-lang="${lang.code}" data-section="${TARGET}" data-index="/assets/data/content-index.${lang.code}.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="${esc(copy.guides)}">${['mexico','dominican-republic','caribbean'].map((key,i) => '<a href="/' + lang.folder + '/' + key + '/">' + esc(copy.hubs[i]) + '</a>').join('')}</nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">${esc(scope)}</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">${esc(copy.search)}</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="${esc(copy.placeholder)}" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">${esc(copy.filters)}</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">${esc(copy.direction)}</label><select id="hub-direction"><option value="">${esc(copy.all)}</option>${options}</select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>${esc(copy.fallback)}</p>
+    </div>
+  </section>`;
+}
+function renderResults(cfg) {
+  return `<div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">${esc(copy.reset)}</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>${esc(copy.empty)}</h2><p>${esc(copy.emptyHelp)}</p><div class="hub-empty-actions"><button type="button">${esc(copy.clearDirection)}</button>${cfg.isShowcase ? '' : '<a data-hub-link href="/' + lang.folder + '/content/">' + esc(copy.allContent) + '</a>'}</div></div>`;
 }
 
 function renderPage(cfg, recs) {
@@ -276,12 +301,12 @@ function renderPage(cfg, recs) {
   const backLink = cfg.isShowcase ? '' : `
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/${lang.folder}/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">${esc(lang.ui.backAll)}</a>
+                <a href="/${lang.folder}/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">${esc(lang.ui.backAll)}</a>
             </p>`;
 
   const switcher = renderSwitcher(cfg.slug);
 
-  const cards = recs.map(renderCard).join('\n\n');
+  const cards = recs.map(r => renderCard(r, cfg.isShowcase)).join('\n\n');
 
   return `<!DOCTYPE html>
 <html lang="${lang.htmlLang}">
@@ -340,7 +365,8 @@ ${JSON.stringify(collectionLdGraph, null, 4)}
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -367,20 +393,14 @@ ${breadcrumbNav}
         </div>
     </section>
 
-${switcher}
+${renderControls(cfg)}
 
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-${cfg.intro.map((p) => `                <p>${esc(p)}</p>`).join('\n')}
-            </div>
-        </div>
-    </section>
+${switcher}
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            ${renderResults(cfg)}
             <div class="destinations-grid">
 ${cards}
             </div>${backLink}
@@ -389,6 +409,8 @@ ${cards}
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">${JSON.stringify(copy).replace(/</g, '\\u003c')}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

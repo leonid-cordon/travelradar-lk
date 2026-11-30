@@ -202,7 +202,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -246,57 +247,67 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="ru" data-section="news" data-index="/assets/data/content-index.ru.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путеводители"><a href="/ru/mexico/">Путеводитель по Мексике</a><a href="/ru/dominican-republic/">Путеводитель по Доминикане</a><a href="/ru/caribbean/">Путеводитель по Карибским островам</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Поиск в разделе «Новости»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Поиск материалов</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Например: Канкун, с детьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фильтры</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Направление</label><select id="hub-direction"><option value="">Все направления</option><option value="mexico">Мексика</option><option value="dominican-republic">Доминикана</option><option value="caribbean">Карибские острова</option><option value="generic">Общие советы</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Все материалы доступны ниже. Поиск временно недоступен.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Разделы">
-                <a href="/ru/content/" class="quick-nav-item">Все</a>
-                <a href="/ru/content/destinations/" class="quick-nav-item">Направления</a>
-                <a href="/ru/content/stay/" class="quick-nav-item">Где жить</a>
-                <a href="/ru/content/things-to-do/" class="quick-nav-item">Чем заняться</a>
-                <a href="/ru/content/weather/" class="quick-nav-item">Погода и сезоны</a>
-                <a href="/ru/content/planning/" class="quick-nav-item">Планирование и бюджет</a>
-                <a href="/ru/content/safety/" class="quick-nav-item">Безопасность</a>
-                <a href="/ru/content/news/" class="quick-nav-item active" aria-current="page">Новости</a>
+                <a href="/ru/content/" class="quick-nav-item" data-hub-link>Все</a>
+                <a href="/ru/content/destinations/" class="quick-nav-item" data-hub-link>Направления</a>
+                <a href="/ru/content/stay/" class="quick-nav-item" data-hub-link>Где жить</a>
+                <a href="/ru/content/things-to-do/" class="quick-nav-item" data-hub-link>Чем заняться</a>
+                <a href="/ru/content/weather/" class="quick-nav-item" data-hub-link>Погода и сезоны</a>
+                <a href="/ru/content/planning/" class="quick-nav-item" data-hub-link>Планирование и бюджет</a>
+                <a href="/ru/content/safety/" class="quick-nav-item" data-hub-link>Безопасность</a>
+                <a href="/ru/content/news/" class="quick-nav-item active" data-hub-link aria-current="page">Новости</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутите, чтобы увидеть все темы</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Актуальные изменения, которые влияют на поездку в Мексику, — прогнозы по саргассуму, погодные события, изменения правил въезда и другие новости, которые стоит знать до брони.</p>
-                <p>Датированные материалы с практическим, решающим взглядом; проверяйте обстановку в реальном времени ближе к поездке.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Сбросить всё</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>По этим условиям ничего не найдено.</h2><p>Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.</p><div class="hub-empty-actions"><button type="button">Все направления</button><a data-hub-link href="/ru/content/">Искать во всех материалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ru/content/mexico-sargassum-2026-hotel-geography" class="content-card">
+                <a href="/ru/content/mexico-sargassum-2026-hotel-geography" class="content-card" data-slug="mexico-sargassum-2026-hotel-geography">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-sargassum-2026-hotel-geography/card_1200x600.jpg" width="1200" height="600" alt="Рекордный саргассум 2026: почему выбор отеля в Мексике теперь зависит от географии" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Ривьера-Майя</span>
                         <h3 class="content-title">Рекордный саргассум 2026: почему выбор отеля в Мексике теперь зависит от географии</h3>
                         <p class="content-excerpt">Рекордный год по саргассуму меняет математику бронирования: берег, к которому выходит отель, теперь важнее его рейтинга. Какие побережья мексиканской Карибики остаются чище и как под это бронировать.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/add-cancun-to-world-cup-2026-trip" class="content-card">
+                <a href="/ru/content/add-cancun-to-world-cup-2026-trip" class="content-card" data-slug="add-cancun-to-world-cup-2026-trip">
                     <div class="content-image">
                         <img src="/assets/images/content/add-cancun-to-world-cup-2026-trip/card_1200x600.jpg" width="1200" height="600" alt="Канкун в дополнение к поездке на ЧМ-2026: пляжный отрезок для болельщиков из США" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун в дополнение к поездке на ЧМ-2026: пляжный отрезок для болельщиков из США</h3>
                         <p class="content-excerpt">Честный разбор, стоит ли добавить короткий пляжный отрезок в Канкуне к поездке на ЧМ-2026: из каких городов это быстрый перелёт, компромисс низкого сезона и с чего начать.</p>
                     </div>
@@ -304,13 +315,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ru/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
+                <a href="/ru/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Поиск материалов","placeholder":"Например: Канкун, с детьми, eTicket","direction":"Направление","all":"Все направления","filters":"Фильтры","reset":"Сбросить всё","remove":"Убрать","results":"Найдено","scope":"Поиск в разделе","allScope":"Поиск по всем материалам","empty":"По этим условиям ничего не найдено.","emptyHelp":"Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.","clearDirection":"Все направления","allContent":"Искать во всех материалах","general":"Общие советы по теме","guides":"Путеводители","scroll":"Прокрутите, чтобы увидеть все темы","order":"Сначала избранные материалы","relevance":"По соответствию запросу","fallback":"Все материалы доступны ниже. Поиск временно недоступен.","hubs":["Путеводитель по Мексике","Путеводитель по Доминикане","Путеводитель по Карибским островам"],"geo":{"mexico":"Мексика","egypt":"Египет","turkey":"Турция","dominican-republic":"Доминикана","caribbean":"Карибские острова","generic":"Общие советы","riviera-maya":"Ривьера-Майя","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Красное море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Исла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

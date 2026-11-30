@@ -6,7 +6,7 @@
 //         <folder>/content/<slug>.html          (read-only, <head> only — per-language strings)
 // Writes: assets/data/content-index.<code>.json (public runtime artifact)
 //
-// Articles are NEVER modified. No facets, no runtime JS.
+// Articles are NEVER modified. Index feeds progressive catalog search.
 // The Registry is language-independent; only <head> strings and labels differ per language.
 //
 // Confirmed extraction rules (Step 0 PASS):
@@ -17,7 +17,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
-import { LANGS } from './i18n.mjs';
+import { LANGS, HUB } from './i18n.mjs';
+import { catalogDirections } from './catalog-directions.mjs';
+import { searchFields } from '../../assets/js/pages/content-hub-search.mjs';
 
 const SITE = 'https://travelradarlk.com';
 
@@ -129,14 +131,9 @@ function articleLd(head) {
   return null;
 }
 
-function buildSearchText({ title, description, destination, region, tags }) {
-  const raw = [title, description, destination, region, ...(tags || [])].filter(Boolean).join(' ');
-  // Keep ASCII alphanumerics + Cyrillic (U+0400–U+04FF); drop other punctuation.
-  return raw.toLowerCase().replace(/[^a-z0-9Ѐ-ӿ\s-]/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
 // ── Validate one registry record against closed dictionaries ──
 function validateTaxonomy(slug, r) {
+  try { catalogDirections(r); } catch (error) { fail(slug, error.message); }
   const inDict = (v, d) => DICT[d].includes(v);
   if (!inDict(r.primary_section, 'primary_section')) fail(slug, `primary_section out of dict: ${r.primary_section}`);
   if (!inDict(r.country, 'country')) fail(slug, `country out of dict: ${r.country}`);
@@ -205,6 +202,7 @@ for (const slug of slugs) {
     primary_section: r.primary_section,
     section_label: SECTION_LABELS[r.primary_section],
     country: r.country,
+    catalog_directions: catalogDirections(r),
     region: r.region,
     destination: r.destination,
     related_destinations: r.related_destinations,
@@ -219,7 +217,8 @@ for (const slug of slugs) {
     image,
     date_published: ld.datePublished,
     date_modified: dateModified,
-    search_text: buildSearchText({ title, description, destination: r.destination, region: r.region, tags: r.tags }),
+    search_fields: searchFields({ ...r, slug, title, description, section_label: SECTION_LABELS[r.primary_section] }, HUB[langCfg.code].geo),
+    search_text: Object.values(searchFields({ ...r, slug, title, description, section_label: SECTION_LABELS[r.primary_section] }, HUB[langCfg.code].geo)).flat().join(' '),
   });
 }
 

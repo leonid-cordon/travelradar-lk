@@ -208,7 +208,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -252,63 +253,73 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="en" data-section="safety" data-index="/assets/data/content-index.en.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Destination guides"><a href="/en/mexico/">Mexico guide</a><a href="/en/dominican-republic/">Dominican Republic guide</a><a href="/en/caribbean/">Caribbean guide</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Search in «Safety»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Search guides</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Try Cancun, family or eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Filters</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Destination</label><select id="hub-direction"><option value="">All destinations</option><option value="mexico">Mexico</option><option value="dominican-republic">Dominican Republic</option><option value="caribbean">Caribbean islands</option><option value="generic">General advice</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Browse all guides below. Search is temporarily unavailable.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Sections">
-                <a href="/en/content/" class="quick-nav-item">All</a>
-                <a href="/en/content/destinations/" class="quick-nav-item">Destinations</a>
-                <a href="/en/content/stay/" class="quick-nav-item">Stay &amp; Hotels</a>
-                <a href="/en/content/things-to-do/" class="quick-nav-item">Things to Do</a>
-                <a href="/en/content/weather/" class="quick-nav-item">Weather &amp; Seasons</a>
-                <a href="/en/content/planning/" class="quick-nav-item">Planning &amp; Budget</a>
-                <a href="/en/content/safety/" class="quick-nav-item active" aria-current="page">Safety</a>
-                <a href="/en/content/news/" class="quick-nav-item">News</a>
+                <a href="/en/content/" class="quick-nav-item" data-hub-link>All</a>
+                <a href="/en/content/destinations/" class="quick-nav-item" data-hub-link>Destinations</a>
+                <a href="/en/content/stay/" class="quick-nav-item" data-hub-link>Stay &amp; Hotels</a>
+                <a href="/en/content/things-to-do/" class="quick-nav-item" data-hub-link>Things to Do</a>
+                <a href="/en/content/weather/" class="quick-nav-item" data-hub-link>Weather &amp; Seasons</a>
+                <a href="/en/content/planning/" class="quick-nav-item" data-hub-link>Planning &amp; Budget</a>
+                <a href="/en/content/safety/" class="quick-nav-item active" data-hub-link aria-current="page">Safety</a>
+                <a href="/en/content/news/" class="quick-nav-item" data-hub-link>News</a>
             </nav>
+            <p class="hub-scroll-hint">Scroll for more topics</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Straight talk on staying safe: common scams, food-and-water precautions and which risks actually deserve your attention on the Caribbean coast.</p>
-                <p>Short by design — read before you go, then stop worrying.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Clear all</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>No guides match these choices.</h2><p>Try fewer words, clear the destination or search all guides.</p><div class="hub-empty-actions"><button type="button">All destinations</button><a data-hub-link href="/en/content/">Search all guides</a></div></div>
             <div class="destinations-grid">
-                <a href="/en/content/common-tourist-scams-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/common-tourist-scams-cancun-riviera-maya" class="content-card" data-slug="common-tourist-scams-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/common-tourist-scams-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Common Tourist Scams in Cancun and the Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Common Tourist Scams in Cancun and the Riviera Maya</h3>
                         <p class="content-excerpt">The handful of scams that actually cost tourists money here, how each one works, the red flag to watch for, and the simple habit that defuses it.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/mexico-travel-safety-guide" class="content-card">
+                <a href="/en/content/mexico-travel-safety-guide" class="content-card" data-slug="mexico-travel-safety-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-travel-safety-guide/card_1200x600.jpg" width="1200" height="600" alt="Mexico Travel Safety Guide: Cancun, Riviera Maya and Tulum" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Mexico Travel Safety Guide: Cancun, Riviera Maya and Tulum</h3>
                         <p class="content-excerpt">What the U.S. and Canada advisories really mean, which everyday risks matter most for tourists, and how to travel the Riviera Maya without the avoidable mistakes.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/food-water-safety-mexico" class="content-card">
+                <a href="/en/content/food-water-safety-mexico" class="content-card" data-slug="food-water-safety-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/food-water-safety-mexico/card_1200x600.jpg" width="1200" height="600" alt="Food and Water Safety in Mexico: Cancun, Playa del Carmen and Tulum" loading="lazy">
                     </div>
@@ -319,13 +330,12 @@
                     </div>
                 </a>
 
-                <a href="/en/content/is-cancun-safe-for-families-2026" class="content-card">
+                <a href="/en/content/is-cancun-safe-for-families-2026" class="content-card" data-slug="is-cancun-safe-for-families-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/is-cancun-safe-for-families-2026/card_1200x600.jpg" width="1200" height="600" alt="Is Cancun Safe for Families in 2026?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Is Cancun Safe for Families in 2026?</h3>
                         <p class="content-excerpt">A practical look at family safety in Cancun: where families usually feel more comfortable, what to check before booking, and the mistakes that create avoidable stress.</p>
                     </div>
@@ -333,13 +343,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/en/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
+                <a href="/en/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Search guides","placeholder":"Try Cancun, family or eTicket","direction":"Destination","all":"All destinations","filters":"Filters","reset":"Clear all","remove":"Remove","results":"Results","scope":"Search in","allScope":"Search all guides","empty":"No guides match these choices.","emptyHelp":"Try fewer words, clear the destination or search all guides.","clearDirection":"All destinations","allContent":"Search all guides","general":"General advice on this topic","guides":"Destination guides","scroll":"Scroll for more topics","order":"Featured guides first","relevance":"Sorted by relevance","fallback":"Browse all guides below. Search is temporarily unavailable.","hubs":["Mexico guide","Dominican Republic guide","Caribbean guide"],"geo":{"mexico":"Mexico","egypt":"Egypt","turkey":"Turkey","dominican-republic":"Dominican Republic","caribbean":"Caribbean islands","generic":"General advice","riviera-maya":"Riviera Maya","yucatan":"Yucatán","istanbul":"Istanbul","red-sea":"Red Sea","punta-cana":"Punta Cana","cancun":"Cancun","tulum":"Tulum","playa-del-carmen":"Playa del Carmen","cozumel":"Cozumel","isla-mujeres":"Isla Mujeres"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

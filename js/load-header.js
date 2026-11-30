@@ -34,7 +34,8 @@ function getCurrentLang() {
 
 /* ========= EARLY THEME ========= */
 (function () {
-    const theme = localStorage.getItem('theme') || 'dark';
+    let theme = 'dark';
+    try { theme = localStorage.getItem('theme') || theme; } catch {}
     document.documentElement.setAttribute('data-theme', theme);
 })();
 
@@ -79,6 +80,11 @@ async function loadPartials() {
         initActiveNav();
 
         window.addEventListener('hashchange', initActiveNav);
+        // Catalog fragment changes also use replaceState; keep current language URLs.
+        if (document.querySelector('[data-content-hub]')) {
+            window.addEventListener('hashchange', initLanguageSwitcher);
+            window.addEventListener('contenthub:statechange', initLanguageSwitcher);
+        }
 
         loadContentMenu(lang);
 
@@ -223,7 +229,7 @@ function initThemeToggle() {
         const newTheme = current === 'dark' ? 'light' : 'dark';
 
         document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+        try { localStorage.setItem('theme', newTheme); } catch {}
         updateThemeIcon(newTheme);
     });
 }

@@ -56,6 +56,10 @@ function checkParity() {
     console.error(`\nFATAL: cross-language section parity mismatch (a translation is likely missing):\n - ${problems.join('\n - ')}`);
     process.exit(1);
   }
+  const identities = LANGS.map(code => JSON.parse(readFileSync(join(REPO_ROOT, 'assets', 'data', 'content-index.' + code + '.json'), 'utf8')).records.map(r => [r.slug, r.primary_section, [...r.catalog_directions].sort()]).sort((a, b) => a[0].localeCompare(b[0])));
+  if (identities.some(rows => JSON.stringify(rows) !== JSON.stringify(identities[0]))) {
+    throw new Error('Cross-language slug/section/catalog_directions parity mismatch');
+  }
   const total = Object.values(ref).reduce((a, b) => a + b, 0);
   console.log(`\n✓ cross-language parity OK (${LANGS.join('/')} identical; ${total} records each)\n`);
 }

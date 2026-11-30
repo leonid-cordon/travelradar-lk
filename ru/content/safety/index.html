@@ -208,7 +208,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -252,80 +253,89 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="ru" data-section="safety" data-index="/assets/data/content-index.ru.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путеводители"><a href="/ru/mexico/">Путеводитель по Мексике</a><a href="/ru/dominican-republic/">Путеводитель по Доминикане</a><a href="/ru/caribbean/">Путеводитель по Карибским островам</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Поиск в разделе «Безопасность»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Поиск материалов</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Например: Канкун, с детьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фильтры</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Направление</label><select id="hub-direction"><option value="">Все направления</option><option value="mexico">Мексика</option><option value="dominican-republic">Доминикана</option><option value="caribbean">Карибские острова</option><option value="generic">Общие советы</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Все материалы доступны ниже. Поиск временно недоступен.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Разделы">
-                <a href="/ru/content/" class="quick-nav-item">Все</a>
-                <a href="/ru/content/destinations/" class="quick-nav-item">Направления</a>
-                <a href="/ru/content/stay/" class="quick-nav-item">Где жить</a>
-                <a href="/ru/content/things-to-do/" class="quick-nav-item">Чем заняться</a>
-                <a href="/ru/content/weather/" class="quick-nav-item">Погода и сезоны</a>
-                <a href="/ru/content/planning/" class="quick-nav-item">Планирование и бюджет</a>
-                <a href="/ru/content/safety/" class="quick-nav-item active" aria-current="page">Безопасность</a>
-                <a href="/ru/content/news/" class="quick-nav-item">Новости</a>
+                <a href="/ru/content/" class="quick-nav-item" data-hub-link>Все</a>
+                <a href="/ru/content/destinations/" class="quick-nav-item" data-hub-link>Направления</a>
+                <a href="/ru/content/stay/" class="quick-nav-item" data-hub-link>Где жить</a>
+                <a href="/ru/content/things-to-do/" class="quick-nav-item" data-hub-link>Чем заняться</a>
+                <a href="/ru/content/weather/" class="quick-nav-item" data-hub-link>Погода и сезоны</a>
+                <a href="/ru/content/planning/" class="quick-nav-item" data-hub-link>Планирование и бюджет</a>
+                <a href="/ru/content/safety/" class="quick-nav-item active" data-hub-link aria-current="page">Безопасность</a>
+                <a href="/ru/content/news/" class="quick-nav-item" data-hub-link>Новости</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутите, чтобы увидеть все темы</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Прямой разговор о безопасности: типичные разводы, меры предосторожности с едой и водой и какие риски действительно заслуживают внимания на карибском побережье.</p>
-                <p>Намеренно короткий раздел — прочитайте перед поездкой и перестаньте волноваться.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Сбросить всё</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>По этим условиям ничего не найдено.</h2><p>Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.</p><div class="hub-empty-actions"><button type="button">Все направления</button><a data-hub-link href="/ru/content/">Искать во всех материалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ru/content/common-tourist-scams-cancun-riviera-maya" class="content-card">
+                <a href="/ru/content/common-tourist-scams-cancun-riviera-maya" class="content-card" data-slug="common-tourist-scams-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/common-tourist-scams-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Частые схемы обмана туристов в Канкуне и на Ривьере-Майя" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Частые схемы обмана туристов в Канкуне и на Ривьере-Майя</h3>
                         <p class="content-excerpt">Несколько схем, на которых здесь реально теряют деньги: как каждая работает, тревожный сигнал и простая привычка, которая её обезвреживает.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/mexico-travel-safety-guide" class="content-card">
+                <a href="/ru/content/mexico-travel-safety-guide" class="content-card" data-slug="mexico-travel-safety-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-travel-safety-guide/card_1200x600.jpg" width="1200" height="600" alt="Гид по безопасности в Мексике: Канкун, Ривьера-Майя и Тулум" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Гид по безопасности в Мексике: Канкун, Ривьера-Майя и Тулум</h3>
                         <p class="content-excerpt">Что на самом деле означают предупреждения США и Канады, какие повседневные риски важнее всего для туристов и как путешествовать по Ривьере-Майя без ошибок, которых легко избежать.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/food-water-safety-mexico" class="content-card">
+                <a href="/ru/content/food-water-safety-mexico" class="content-card" data-slug="food-water-safety-mexico">
                     <div class="content-image">
                         <img src="/assets/images/content/food-water-safety-mexico/card_1200x600.jpg" width="1200" height="600" alt="Еда и вода в Мексике: Канкун, Плая-дель-Кармен и Тулум" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Еда и вода в Мексике: Канкун, Плая-дель-Кармен и Тулум</h3>
                         <p class="content-excerpt">Вода из-под крана, лед, уличная еда и буфеты в отелях - честно. Что действительно рискованно, что нет и как избежать расстройства желудка без паники.</p>
                     </div>
                 </a>
 
-                <a href="/ru/content/is-cancun-safe-for-families-2026" class="content-card">
+                <a href="/ru/content/is-cancun-safe-for-families-2026" class="content-card" data-slug="is-cancun-safe-for-families-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/is-cancun-safe-for-families-2026/card_1200x600.jpg" width="1200" height="600" alt="Безопасен ли Канкун для семей в 2026 году?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Безопасен ли Канкун для семей в 2026 году?</h3>
                         <p class="content-excerpt">Практичный разбор семейной безопасности в Канкуне: где обычно спокойнее, что проверить до бронирования и какие ошибки создают стресс.</p>
                     </div>
@@ -333,13 +343,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ru/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
+                <a href="/ru/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Все материалы</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Поиск материалов","placeholder":"Например: Канкун, с детьми, eTicket","direction":"Направление","all":"Все направления","filters":"Фильтры","reset":"Сбросить всё","remove":"Убрать","results":"Найдено","scope":"Поиск в разделе","allScope":"Поиск по всем материалам","empty":"По этим условиям ничего не найдено.","emptyHelp":"Попробуйте меньше слов, сбросьте направление или ищите во всех материалах.","clearDirection":"Все направления","allContent":"Искать во всех материалах","general":"Общие советы по теме","guides":"Путеводители","scroll":"Прокрутите, чтобы увидеть все темы","order":"Сначала избранные материалы","relevance":"По соответствию запросу","fallback":"Все материалы доступны ниже. Поиск временно недоступен.","hubs":["Путеводитель по Мексике","Путеводитель по Доминикане","Путеводитель по Карибским островам"],"geo":{"mexico":"Мексика","egypt":"Египет","turkey":"Турция","dominican-republic":"Доминикана","caribbean":"Карибские острова","generic":"Общие советы","riviera-maya":"Ривьера-Майя","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Красное море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Исла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

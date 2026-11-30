@@ -202,7 +202,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -246,57 +247,67 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="en" data-section="news" data-index="/assets/data/content-index.en.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Destination guides"><a href="/en/mexico/">Mexico guide</a><a href="/en/dominican-republic/">Dominican Republic guide</a><a href="/en/caribbean/">Caribbean guide</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Search in «News»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Search guides</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Try Cancun, family or eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Filters</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Destination</label><select id="hub-direction"><option value="">All destinations</option><option value="mexico">Mexico</option><option value="dominican-republic">Dominican Republic</option><option value="caribbean">Caribbean islands</option><option value="generic">General advice</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Browse all guides below. Search is temporarily unavailable.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Sections">
-                <a href="/en/content/" class="quick-nav-item">All</a>
-                <a href="/en/content/destinations/" class="quick-nav-item">Destinations</a>
-                <a href="/en/content/stay/" class="quick-nav-item">Stay &amp; Hotels</a>
-                <a href="/en/content/things-to-do/" class="quick-nav-item">Things to Do</a>
-                <a href="/en/content/weather/" class="quick-nav-item">Weather &amp; Seasons</a>
-                <a href="/en/content/planning/" class="quick-nav-item">Planning &amp; Budget</a>
-                <a href="/en/content/safety/" class="quick-nav-item">Safety</a>
-                <a href="/en/content/news/" class="quick-nav-item active" aria-current="page">News</a>
+                <a href="/en/content/" class="quick-nav-item" data-hub-link>All</a>
+                <a href="/en/content/destinations/" class="quick-nav-item" data-hub-link>Destinations</a>
+                <a href="/en/content/stay/" class="quick-nav-item" data-hub-link>Stay &amp; Hotels</a>
+                <a href="/en/content/things-to-do/" class="quick-nav-item" data-hub-link>Things to Do</a>
+                <a href="/en/content/weather/" class="quick-nav-item" data-hub-link>Weather &amp; Seasons</a>
+                <a href="/en/content/planning/" class="quick-nav-item" data-hub-link>Planning &amp; Budget</a>
+                <a href="/en/content/safety/" class="quick-nav-item" data-hub-link>Safety</a>
+                <a href="/en/content/news/" class="quick-nav-item active" data-hub-link aria-current="page">News</a>
             </nav>
+            <p class="hub-scroll-hint">Scroll for more topics</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Timely updates that affect a Mexico trip — sargassum outlooks, weather events, entry-rule changes and other developments worth knowing before you book.</p>
-                <p>Dated reporting with a practical, decision-first read; check live conditions close to travel.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Clear all</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>No guides match these choices.</h2><p>Try fewer words, clear the destination or search all guides.</p><div class="hub-empty-actions"><button type="button">All destinations</button><a data-hub-link href="/en/content/">Search all guides</a></div></div>
             <div class="destinations-grid">
-                <a href="/en/content/mexico-sargassum-2026-hotel-geography" class="content-card">
+                <a href="/en/content/mexico-sargassum-2026-hotel-geography" class="content-card" data-slug="mexico-sargassum-2026-hotel-geography">
                     <div class="content-image">
                         <img src="/assets/images/content/mexico-sargassum-2026-hotel-geography/card_1200x600.jpg" width="1200" height="600" alt="Record Sargassum 2026: Why Hotel Choice in Mexico Now Depends on Geography" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Record Sargassum 2026: Why Hotel Choice in Mexico Now Depends on Geography</h3>
                         <p class="content-excerpt">A record sargassum year changes the booking math: the coast a hotel faces now matters more than its rating. Which Mexican Caribbean shores stay cleaner, and how to book around it.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/add-cancun-to-world-cup-2026-trip" class="content-card">
+                <a href="/en/content/add-cancun-to-world-cup-2026-trip" class="content-card" data-slug="add-cancun-to-world-cup-2026-trip">
                     <div class="content-image">
                         <img src="/assets/images/content/add-cancun-to-world-cup-2026-trip/card_1200x600.jpg" width="1200" height="600" alt="Adding Cancun to Your World Cup 2026 Trip: A Beach Leg for U.S. Fans" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Adding Cancun to Your World Cup 2026 Trip: A Beach Leg for U.S. Fans</h3>
                         <p class="content-excerpt">The honest case for adding a short Cancun beach leg to a 2026 World Cup trip: which host cities make it a quick hop, the low-season trade-off, and where to start.</p>
                     </div>
@@ -304,13 +315,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/en/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
+                <a href="/en/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Search guides","placeholder":"Try Cancun, family or eTicket","direction":"Destination","all":"All destinations","filters":"Filters","reset":"Clear all","remove":"Remove","results":"Results","scope":"Search in","allScope":"Search all guides","empty":"No guides match these choices.","emptyHelp":"Try fewer words, clear the destination or search all guides.","clearDirection":"All destinations","allContent":"Search all guides","general":"General advice on this topic","guides":"Destination guides","scroll":"Scroll for more topics","order":"Featured guides first","relevance":"Sorted by relevance","fallback":"Browse all guides below. Search is temporarily unavailable.","hubs":["Mexico guide","Dominican Republic guide","Caribbean guide"],"geo":{"mexico":"Mexico","egypt":"Egypt","turkey":"Turkey","dominican-republic":"Dominican Republic","caribbean":"Caribbean islands","generic":"General advice","riviera-maya":"Riviera Maya","yucatan":"Yucatán","istanbul":"Istanbul","red-sea":"Red Sea","punta-cana":"Punta Cana","cancun":"Cancun","tulum":"Tulum","playa-del-carmen":"Playa del Carmen","cozumel":"Cozumel","isla-mujeres":"Isla Mujeres"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

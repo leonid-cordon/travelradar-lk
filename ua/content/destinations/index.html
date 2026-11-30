@@ -274,7 +274,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -318,333 +319,331 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="uk" data-section="destinations" data-index="/assets/data/content-index.uk.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Путівники"><a href="/ua/mexico/">Путівник Мексикою</a><a href="/ua/dominican-republic/">Путівник Домініканою</a><a href="/ua/caribbean/">Путівник Карибськими островами</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Пошук у розділі «Напрямки»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Пошук матеріалів</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Наприклад: Канкун, з дітьми, eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Фільтри</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Напрямок</label><select id="hub-direction"><option value="">Усі напрямки</option><option value="mexico">Мексика</option><option value="dominican-republic">Домінікана</option><option value="caribbean">Карибські острови</option><option value="generic">Загальні поради</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Усі матеріали доступні нижче. Пошук тимчасово недоступний.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Розділи">
-                <a href="/ua/content/" class="quick-nav-item">Усі</a>
-                <a href="/ua/content/destinations/" class="quick-nav-item active" aria-current="page">Напрямки</a>
-                <a href="/ua/content/stay/" class="quick-nav-item">Де зупинитися</a>
-                <a href="/ua/content/things-to-do/" class="quick-nav-item">Чим зайнятися</a>
-                <a href="/ua/content/weather/" class="quick-nav-item">Погода і сезони</a>
-                <a href="/ua/content/planning/" class="quick-nav-item">Планування і бюджет</a>
-                <a href="/ua/content/safety/" class="quick-nav-item">Безпека</a>
-                <a href="/ua/content/news/" class="quick-nav-item">Новини</a>
+                <a href="/ua/content/" class="quick-nav-item" data-hub-link>Усі</a>
+                <a href="/ua/content/destinations/" class="quick-nav-item active" data-hub-link aria-current="page">Напрямки</a>
+                <a href="/ua/content/stay/" class="quick-nav-item" data-hub-link>Де зупинитися</a>
+                <a href="/ua/content/things-to-do/" class="quick-nav-item" data-hub-link>Чим зайнятися</a>
+                <a href="/ua/content/weather/" class="quick-nav-item" data-hub-link>Погода і сезони</a>
+                <a href="/ua/content/planning/" class="quick-nav-item" data-hub-link>Планування і бюджет</a>
+                <a href="/ua/content/safety/" class="quick-nav-item" data-hub-link>Безпека</a>
+                <a href="/ua/content/news/" class="quick-nav-item" data-hub-link>Новини</a>
             </nav>
+            <p class="hub-scroll-hint">Прокрутіть, щоб побачити всі теми</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Путівники по самих місцях — Канкун, Тулум, Плая-дель-Кармен, Косумель і вся Рив'єра-Майя. Чим відоме кожне місце, які райони та пляжі важливі й чим вони відрізняються.</p>
-                <p>Почніть звідси, щоб вирішити, де зупинитися в поїздці.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Скинути все</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>За цими умовами нічого не знайдено.</h2><p>Спробуйте менше слів, скиньте напрямок або шукайте в усіх матеріалах.</p><div class="hub-empty-actions"><button type="button">Усі напрямки</button><a data-hub-link href="/ua/content/">Шукати в усіх матеріалах</a></div></div>
             <div class="destinations-grid">
-                <a href="/ua/content/bahamas-travel-guide" class="content-card">
+                <a href="/ua/content/bahamas-travel-guide" class="content-card" data-slug="bahamas-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/bahamas-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Путівник Багамами: Нассау, Парадайз-Айленд і Зовнішні острови (Екзума, Ельютера)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Путівник Багамами: Нассау, Парадайз-Айленд і Зовнішні острови (Екзума, Ельютера)</h3>
                         <p class="content-excerpt">Як обрати між Cable Beach у Нассау, мега-курортами Парадайз-Айленду та Зовнішніми островами (Екзума, Гарбор-Айленд, Ельютера): правила в'їзду, податки на Room-Only і графік круїзів.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/abc-islands-travel-guide" class="content-card">
+                <a href="/ua/content/abc-islands-travel-guide" class="content-card" data-slug="abc-islands-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/abc-islands-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Аруба, Бонайре і Кюрасао (острови ABC): путівник трьома островами" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Аруба, Бонайре і Кюрасао (острови ABC): путівник трьома островами</h3>
                         <p class="content-excerpt">Як обрати між Арубою, Кюрасао та Бонайре: сухий пустельний клімат поза поясом ураганів, пісок проти бухт і берегового дайвінгу, податки й бюджет 2026.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/jamaica-travel-guide" class="content-card">
+                <a href="/ua/content/jamaica-travel-guide" class="content-card" data-slug="jamaica-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/jamaica-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Монтего-Бей, Негріл чи Очо-Ріос: де зупинитися на Ямайці (2026)" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Монтего-Бей, Негріл чи Очо-Ріос: де зупинитися на Ямайці (2026)</h3>
                         <p class="content-excerpt">Порівняння Монтего-Бей, Негріла, Очо-Ріос, Порт-Антоніо та Південного узбережжя: правила безпеки поза курортом, водоспади, джерк-гриль і бюджети 2026 року з податками.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/bayahibe-la-romana-travel-guide" class="content-card">
+                <a href="/ua/content/bayahibe-la-romana-travel-guide" class="content-card" data-slug="bayahibe-la-romana-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/bayahibe-la-romana-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Баяїбе та Ла-Романа: путівник спокійним Карибським узбережжям Домінікани" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
+                        <span class="content-category">Домінікана</span>
                         <h3 class="content-title">Баяїбе та Ла-Романа: путівник спокійним Карибським узбережжям Домінікани</h3>
                         <p class="content-excerpt">Чим південний берег Домінікани відрізняється від Пунта-Кани: Домінікус проти Баяїбе й Casa de Campo, човни на Саону, рек-дайвінг і реальні бюджети 2026 року.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/caribbean-island-comparison" class="content-card">
+                <a href="/ua/content/caribbean-island-comparison" class="content-card" data-slug="caribbean-island-comparison">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-island-comparison/card_1200x600.jpg" width="1200" height="600" alt="Порівняння островів Карибського моря: який острів підійде саме вам?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Порівняння островів Карибського моря: який острів підійде саме вам?</h3>
                         <p class="content-excerpt">Домінікана, Ямайка, Багами, Аруба та Кюрасао, Сент-Люсія, Теркс і Кайкос та Пуерто-Рико: реальні щоденні витрати, якість пляжів, ризик ураганів і перельоти.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/puerto-plata-north-coast-travel-guide" class="content-card">
+                <a href="/ua/content/puerto-plata-north-coast-travel-guide" class="content-card" data-slug="puerto-plata-north-coast-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/puerto-plata-north-coast-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Пуерто-Плата та північне узбережжя: Сосуа, Кабарете і де зупинитися" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
+                        <span class="content-category">Домінікана</span>
                         <h3 class="content-title">Пуерто-Плата та північне узбережжя: Сосуа, Кабарете і де зупинитися</h3>
                         <p class="content-excerpt">Атлантичний океан, гори та живі міста: чим північ Домінікани відрізняється від Пунта-Кани, яку базу обрати, скільки коштує тиждень відпочинку та чому варто летіти в POP.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/where-to-go-dominican-republic-regions" class="content-card">
+                <a href="/ua/content/where-to-go-dominican-republic-regions" class="content-card" data-slug="where-to-go-dominican-republic-regions">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-go-dominican-republic-regions/card_1200x600.jpg" width="1200" height="600" alt="Куди поїхати в Домінікані: Пунта-Кана, Баяїбе, Пуерто-Плата чи Самана" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
+                        <span class="content-category">Домінікана</span>
                         <h3 class="content-title">Куди поїхати в Домінікані: Пунта-Кана, Баяїбе, Пуерто-Плата чи Самана</h3>
                         <p class="content-excerpt">Як обрати правильний регіон Домінікани ще до купівлі квитків: порівнюємо узбережжя, аеропорти, ризик водоростей, готелі та бюджет.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/punta-cana-travel-guide-first-timers" class="content-card">
+                <a href="/ua/content/punta-cana-travel-guide-first-timers" class="content-card" data-slug="punta-cana-travel-guide-first-timers">
                     <div class="content-image">
                         <img src="/assets/images/content/punta-cana-travel-guide-first-timers/card_1200x600.jpg" width="1200" height="600" alt="Гід по Пунта-Кані для новачків: що це таке і як там усе влаштовано" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Домінікана · Пунта-Кана</span>
                         <h3 class="content-title">Гід по Пунта-Кані для новачків: що це таке і як там усе влаштовано</h3>
                         <p class="content-excerpt">Що насправді являє собою Пунта-Кана, чому це не Канкун, обов'язковий безкоштовний eTicket, сезони, гроші та райони — чесний розбір для тих, хто їде вперше.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-vs-bahamas" class="content-card">
+                <a href="/ua/content/cancun-vs-bahamas" class="content-card" data-slug="cancun-vs-bahamas">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-vs-bahamas/card_1200x600.jpg" width="1200" height="600" alt="Канкун чи Багами: що краще для туристів зі Східного узбережжя США?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун чи Багами: що краще для туристів зі Східного узбережжя США?</h3>
                         <p class="content-excerpt">Летіти ближче чи отримати більше за свої гроші? Практичне порівняння часу в дорозі, пляжів, «все включено» та загальних витрат для вибору ідеальної карибської поїздки.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-vs-jamaica" class="content-card">
+                <a href="/ua/content/cancun-vs-jamaica" class="content-card" data-slug="cancun-vs-jamaica">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-vs-jamaica/card_1200x600.jpg" width="1200" height="600" alt="Канкун проти Ямайки: порівняння відпочинку «все включено» на Карибах" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Карибські острови</span>
                         <h3 class="content-title">Канкун проти Ямайки: порівняння відпочинку «все включено» на Карибах</h3>
                         <p class="content-excerpt">Зручний курорт чи занурення в культуру? Практичне порівняння пляжів, безпеки, «все включено», їжі, авіаперельотів та бюджету для вибору між Канкуном та Ямайкою.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/holbox-vs-isla-mujeres" class="content-card">
+                <a href="/ua/content/holbox-vs-isla-mujeres" class="content-card" data-slug="holbox-vs-isla-mujeres">
                     <div class="content-image">
                         <img src="/assets/images/content/holbox-vs-isla-mujeres/card_1200x600.jpg" width="1200" height="600" alt="Ольбокс чи Ісла-Мухерес: який мексиканський острів обрати?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Isla Mujeres</span>
+                        <span class="content-category">Мексика · Ісла-Мухерес</span>
                         <h3 class="content-title">Ольбокс чи Ісла-Мухерес: який мексиканський острів обрати?</h3>
                         <p class="content-excerpt">Прозора карибська вода і 15 хвилин на поромі чи острів без автомобілів і китові акули? Практичне порівняння для вибору правильного острова.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/tulum-vs-playa-del-carmen" class="content-card">
+                <a href="/ua/content/tulum-vs-playa-del-carmen" class="content-card" data-slug="tulum-vs-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/tulum-vs-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Тулум чи Плайя-дель-Кармен: що вибрати?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Тулум чи Плайя-дель-Кармен: що вибрати?</h3>
                         <p class="content-excerpt">Богемний еко-шик чи пішохідне пляжне місто? Практичне порівняння пляжів, логістики, їжі та бюджету для вибору бази на Рив'єрі-Майя.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-vs-cabo-san-lucas" class="content-card">
+                <a href="/ua/content/cancun-vs-cabo-san-lucas" class="content-card" data-slug="cancun-vs-cabo-san-lucas">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-vs-cabo-san-lucas/card_1200x600.jpg" width="1200" height="600" alt="Канкун чи Кабо-Сан-Лукас: який мексиканський курорт обрати?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун чи Кабо-Сан-Лукас: який мексиканський курорт обрати?</h3>
                         <p class="content-excerpt">Канкун чи Кабо-Сан-Лукас? Чесне порівняння за якістю води, пейзажами, готелями, перельотами та бюджетом, щоб ви обрали ідеальний мексиканський відпочинок.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-riviera-maya-with-baby-toddler" class="content-card">
+                <a href="/ua/content/cancun-riviera-maya-with-baby-toddler" class="content-card" data-slug="cancun-riviera-maya-with-baby-toddler">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-riviera-maya-with-baby-toddler/card_1200x600.jpg" width="1200" height="600" alt="Канкун і Рів'єра-Майя з немовлям або малюком: що треба знати сім'ям із дуже малими дітьми" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Канкун і Рів'єра-Майя з немовлям або малюком: що треба знати сім'ям із дуже малими дітьми</h3>
                         <p class="content-excerpt">Чесна відповідь, чи підходить Канкун для немовляти: спокійні райони з мілкою водою, перевірки готелю, вода й суміш, автокрісло для трансферу, сонце, спека і педіатрична допомога.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/bacalar-lagoon-from-cancun-worth-it" class="content-card">
+                <a href="/ua/content/bacalar-lagoon-from-cancun-worth-it" class="content-card" data-slug="bacalar-lagoon-from-cancun-worth-it">
                     <div class="content-image">
                         <img src="/assets/images/content/bacalar-lagoon-from-cancun-worth-it/card_1200x600.jpg" width="1200" height="600" alt="Бакалар, Лагуна семи кольорів у Мексиці: чи варто їхати з Канкуна?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Бакалар, Лагуна семи кольорів у Мексиці: чи варто їхати з Канкуна?</h3>
                         <p class="content-excerpt">Наскільки Бакалар далеко від Канкуна, чому це ночівля, а не поїздка на день, кому підходить лагуна і як спланувати дорогу.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/staying-overnight-isla-mujeres-worth-it" class="content-card">
+                <a href="/ua/content/staying-overnight-isla-mujeres-worth-it" class="content-card" data-slug="staying-overnight-isla-mujeres-worth-it">
                     <div class="content-image">
                         <img src="/assets/images/content/staying-overnight-isla-mujeres-worth-it/card_1200x600.jpg" width="1200" height="600" alt="Ночівля на Isla Mujeres: чи варта вона більше за поїздку на день?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Isla Mujeres</span>
+                        <span class="content-category">Мексика · Ісла-Мухерес</span>
                         <h3 class="content-title">Ночівля на Isla Mujeres: чи варта вона більше за поїздку на день?</h3>
                         <p class="content-excerpt">Що ночівля на Isla Mujeres насправді дає порівняно з поїздкою на день, скільки ночей має сенс, логістика порома і гольф-кара та кому достатньо одного дня.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/valladolid-day-trip-overnight-or-skip" class="content-card">
+                <a href="/ua/content/valladolid-day-trip-overnight-or-skip" class="content-card" data-slug="valladolid-day-trip-overnight-or-skip">
                     <div class="content-image">
                         <img src="/assets/images/content/valladolid-day-trip-overnight-or-skip/card_1200x600.jpg" width="1200" height="600" alt="Вальядолід: на день, з ночівлею чи повз? Чесна відповідь" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Мексика · Юкатан</span>
                         <h3 class="content-title">Вальядолід: на день, з ночівлею чи повз? Чесна відповідь</h3>
                         <p class="content-excerpt">Колоніальне містечко поряд із Чичен-Іцою — без прикрас: що вписується у 2–3 години, коли ночівля виправдана, а кому краще одразу повернутися на курорт.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/puerto-morelos-quiet-village-guide" class="content-card">
+                <a href="/ua/content/puerto-morelos-quiet-village-guide" class="content-card" data-slug="puerto-morelos-quiet-village-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/puerto-morelos-quiet-village-guide/card_1200x600.jpg" width="1200" height="600" alt="Гід Пуерто-Морелосом: тихе село біля рифу поряд із Канкуном" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Гід Пуерто-Морелосом: тихе село біля рифу поряд із Канкуном</h3>
                         <p class="content-excerpt">Риф за кілька хвилин від сонного рибальського села, жодної курортної стіни і простий трансфер з аеропорту. Кому Пуерто-Морелос підходить, кому ні та як дістатися.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/holbox-island-guide" class="content-card">
+                <a href="/ua/content/holbox-island-guide" class="content-card" data-slug="holbox-island-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/holbox-island-guide/card_1200x600.jpg" width="1200" height="600" alt="Острів Холбокс: як дістатися і кому туди справді варто їхати" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Мексика · Юкатан</span>
                         <h3 class="content-title">Острів Холбокс: як дістатися і кому туди справді варто їхати</h3>
                         <p class="content-excerpt">Як дістатися острова без машин на півночі Юкатану з Канкуна, що робити, яка там вода насправді та чесна відповідь, кому варто їхати на Холбокс, а кому ні.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/first-time-mexico-vacation-planner" class="content-card">
+                <a href="/ua/content/first-time-mexico-vacation-planner" class="content-card" data-slug="first-time-mexico-vacation-planner">
                     <div class="content-image">
                         <img src="/assets/images/content/first-time-mexico-vacation-planner/card_1200x600.jpg" width="1200" height="600" alt="Перша поїздка до Мексики: Канкун, Рив'єра-Майя, Тулум чи Пунта-Кана?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Перша поїздка до Мексики: Канкун, Рив'єра-Майя, Тулум чи Пунта-Кана?</h3>
                         <p class="content-excerpt">Чесний розбір з акцентом на рішення: куди поїхати в першу карибську пляжну поїздку — Канкун, Рив'єра-Майя, Тулум чи Пунта-Кана, і кому кожен напрямок реально підходить.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/playa-del-carmen-travel-guide" class="content-card">
+                <a href="/ua/content/playa-del-carmen-travel-guide" class="content-card" data-slug="playa-del-carmen-travel-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/playa-del-carmen-travel-guide/card_1200x600.jpg" width="1200" height="600" alt="Плая-дель-Кармен для першого візиту: де жити" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Мексика · Плая-дель-Кармен</span>
                         <h3 class="content-title">Плая-дель-Кармен для першого візиту: де жити</h3>
                         <p class="content-excerpt">Практичний гід по Плая-дель-Кармен: прогулянки, пляжі, пором, поїздки на день, безпека й що перевірити до бронювання.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cancun-beach-guide" class="content-card">
+                <a href="/ua/content/cancun-beach-guide" class="content-card" data-slug="cancun-beach-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-beach-guide/card_1200x600.jpg" width="1200" height="600" alt="Пляжі Канкуна: спокійна вода, хвилі й саргасум" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Мексика · Канкун</span>
                         <h3 class="content-title">Пляжі Канкуна: спокійна вода, хвилі й саргасум</h3>
                         <p class="content-excerpt">Як обрати пляжну зону Канкуна за спокійною водою, хвилями, саргасумом і розташуванням готелю до бронювання.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/riviera-maya-explained" class="content-card">
+                <a href="/ua/content/riviera-maya-explained" class="content-card" data-slug="riviera-maya-explained">
                     <div class="content-image">
                         <img src="/assets/images/content/riviera-maya-explained/card_1200x600.jpg" width="1200" height="600" alt="Рив'єра-Мая простими словами" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Мексика · Рив’єра-Мая</span>
                         <h3 class="content-title">Рив'єра-Мая простими словами</h3>
                         <p class="content-excerpt">Практична карта Канкуна, Плая-дель-Кармен, Тулума, Пуерто-Морелоса, Акумаля і resort-зон перед бронюванням.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/tulum-public-beaches" class="content-card">
+                <a href="/ua/content/tulum-public-beaches" class="content-card" data-slug="tulum-public-beaches">
                     <div class="content-image">
                         <img src="/assets/images/content/tulum-public-beaches/card_1200x600.jpg" width="1200" height="600" alt="Найкращі громадські пляжі Tulum: що знати перед поїздкою" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Мексика · Тулум</span>
                         <h3 class="content-title">Найкращі громадські пляжі Tulum: що знати перед поїздкою</h3>
                         <p class="content-excerpt">Практичний гід по громадських пляжах Tulum: безкоштовні маршрути доступу, платний комфорт, пляжні клуби, саргасум і найкращий пляж під ваш день.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/punta-cana-vs-cancun" class="content-card">
+                <a href="/ua/content/punta-cana-vs-cancun" class="content-card" data-slug="punta-cana-vs-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/punta-cana-vs-cancun/card_1200x600.jpg" width="1200" height="600" alt="Пунта-Кана чи Канкун: який напрямок краще підходить для вашої поїздки?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Пунта-Кана чи Канкун: який напрямок краще підходить для вашої поїздки?</h3>
                         <p class="content-excerpt">Чесне порівняння Пунта-Кани й Канкуна за форматом резорту, варіантами поза готелем, бюджетною логікою та тим, кому що підходить краще.</p>
                     </div>
                 </a>
 
-                <a href="/ua/content/cozumel-vs-isla-mujeres" class="content-card">
+                <a href="/ua/content/cozumel-vs-isla-mujeres" class="content-card" data-slug="cozumel-vs-isla-mujeres">
                     <div class="content-image">
                         <img src="/assets/images/content/cozumel-vs-isla-mujeres/card_1200x600.jpg" width="1200" height="600" alt="Козумель чи Isla Mujeres: який острів обрати?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
+                        <span class="content-category">Мексика</span>
                         <h3 class="content-title">Козумель чи Isla Mujeres: який острів обрати?</h3>
                         <p class="content-excerpt">Чесне порівняння Козумеля та Isla Mujeres за пляжами, водою, рифами, логістикою і тим, кому який острів підходить краще.</p>
                     </div>
@@ -652,13 +651,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/ua/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Усі матеріали</a>
+                <a href="/ua/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← Усі матеріали</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Пошук матеріалів","placeholder":"Наприклад: Канкун, з дітьми, eTicket","direction":"Напрямок","all":"Усі напрямки","filters":"Фільтри","reset":"Скинути все","remove":"Прибрати","results":"Знайдено","scope":"Пошук у розділі","allScope":"Пошук серед усіх матеріалів","empty":"За цими умовами нічого не знайдено.","emptyHelp":"Спробуйте менше слів, скиньте напрямок або шукайте в усіх матеріалах.","clearDirection":"Усі напрямки","allContent":"Шукати в усіх матеріалах","general":"Загальні поради за темою","guides":"Путівники","scroll":"Прокрутіть, щоб побачити всі теми","order":"Спочатку вибрані матеріали","relevance":"За відповідністю запиту","fallback":"Усі матеріали доступні нижче. Пошук тимчасово недоступний.","hubs":["Путівник Мексикою","Путівник Домініканою","Путівник Карибськими островами"],"geo":{"mexico":"Мексика","egypt":"Єгипет","turkey":"Туреччина","dominican-republic":"Домінікана","caribbean":"Карибські острови","generic":"Загальні поради","riviera-maya":"Рив’єра-Мая","yucatan":"Юкатан","istanbul":"Стамбул","red-sea":"Червоне море","punta-cana":"Пунта-Кана","cancun":"Канкун","tulum":"Тулум","playa-del-carmen":"Плая-дель-Кармен","cozumel":"Косумель","isla-mujeres":"Ісла-Мухерес"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 

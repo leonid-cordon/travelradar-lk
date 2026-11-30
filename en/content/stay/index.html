@@ -355,7 +355,8 @@
 
     <script>
         (function () {
-            const theme = localStorage.getItem('theme') || 'dark';
+            let theme = 'dark';
+            try { theme = localStorage.getItem('theme') || theme; } catch {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -399,386 +400,370 @@
         </div>
     </section>
 
+<section class="content-section hub-top" data-content-hub data-lang="en" data-section="stay" data-index="/assets/data/content-index.en.json">
+    <div class="container">
+      <nav class="hub-guides" aria-label="Destination guides"><a href="/en/mexico/">Mexico guide</a><a href="/en/dominican-republic/">Dominican Republic guide</a><a href="/en/caribbean/">Caribbean guide</a></nav>
+      <div class="hub-controls" hidden>
+        <p id="hub-scope" class="hub-scope">Search in «Stay &amp; Hotels»</p>
+        <form role="search" aria-labelledby="hub-scope" class="hub-form">
+          <div class="hub-search"><label for="hub-query">Search guides</label><input id="hub-query" type="search" maxlength="200" autocomplete="off" placeholder="Try Cancun, family or eTicket" aria-describedby="hub-scope"></div>
+          <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-direction-panel">Filters</button>
+          <div id="hub-direction-panel" class="hub-direction"><label for="hub-direction">Destination</label><select id="hub-direction"><option value="">All destinations</option><option value="mexico">Mexico</option><option value="dominican-republic">Dominican Republic</option><option value="caribbean">Caribbean islands</option><option value="generic">General advice</option></select></div>
+        </form>
+      </div>
+      <p class="hub-fallback" hidden>Browse all guides below. Search is temporarily unavailable.</p>
+    </div>
+  </section>
+
     <!-- Section switcher -->
     <section class="quick-nav">
         <div class="container">
             <nav class="quick-nav-list" aria-label="Sections">
-                <a href="/en/content/" class="quick-nav-item">All</a>
-                <a href="/en/content/destinations/" class="quick-nav-item">Destinations</a>
-                <a href="/en/content/stay/" class="quick-nav-item active" aria-current="page">Stay &amp; Hotels</a>
-                <a href="/en/content/things-to-do/" class="quick-nav-item">Things to Do</a>
-                <a href="/en/content/weather/" class="quick-nav-item">Weather &amp; Seasons</a>
-                <a href="/en/content/planning/" class="quick-nav-item">Planning &amp; Budget</a>
-                <a href="/en/content/safety/" class="quick-nav-item">Safety</a>
-                <a href="/en/content/news/" class="quick-nav-item">News</a>
+                <a href="/en/content/" class="quick-nav-item" data-hub-link>All</a>
+                <a href="/en/content/destinations/" class="quick-nav-item" data-hub-link>Destinations</a>
+                <a href="/en/content/stay/" class="quick-nav-item active" data-hub-link aria-current="page">Stay &amp; Hotels</a>
+                <a href="/en/content/things-to-do/" class="quick-nav-item" data-hub-link>Things to Do</a>
+                <a href="/en/content/weather/" class="quick-nav-item" data-hub-link>Weather &amp; Seasons</a>
+                <a href="/en/content/planning/" class="quick-nav-item" data-hub-link>Planning &amp; Budget</a>
+                <a href="/en/content/safety/" class="quick-nav-item" data-hub-link>Safety</a>
+                <a href="/en/content/news/" class="quick-nav-item" data-hub-link>News</a>
             </nav>
+            <p class="hub-scroll-hint">Scroll for more topics</p>
         </div>
     </section>
 
 
-
-    <!-- Intro -->
-    <section class="content-section content-intro-section">
-        <div class="container">
-            <div class="article-summary--note">
-                <p>Hotels and zones across Cancun, Tulum and the Riviera Maya: all-inclusive, adults-only and family resorts, the neighborhoods worth booking — and the booking traps to avoid.</p>
-                <p>The largest section on the site; use it to choose where to stay before you lock in a hotel.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Cards -->
     <section class="content-section">
         <div class="container">
+            <div class="hub-results" hidden>
+    <div class="hub-result-line"><p role="status" aria-live="polite" aria-atomic="true"></p><span class="hub-order"></span></div>
+    <div class="hub-active-row"><div class="hub-active"></div><button type="button" class="hub-reset">Clear all</button></div>
+    <a class="hub-general" hidden href="#hub-direction=generic"></a>
+  </div>
+  <div class="hub-empty" hidden><h2>No guides match these choices.</h2><p>Try fewer words, clear the destination or search all guides.</p><div class="hub-empty-actions"><button type="button">All destinations</button><a data-hub-link href="/en/content/">Search all guides</a></div></div>
             <div class="destinations-grid">
-                <a href="/en/content/caribbean-hotel-booking-checklist" class="content-card">
+                <a href="/en/content/caribbean-hotel-booking-checklist" class="content-card" data-slug="caribbean-hotel-booking-checklist">
                     <div class="content-image">
                         <img src="/assets/images/content/caribbean-hotel-booking-checklist/card_1200x600.jpg" width="1200" height="600" alt="The Ultimate Caribbean Hotel Booking Checklist: Plans, Fees and Transfers" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Caribbean</span>
+                        <span class="content-category">Caribbean islands</span>
                         <h3 class="content-title">The Ultimate Caribbean Hotel Booking Checklist: Plans, Fees and Transfers</h3>
                         <p class="content-excerpt">Compare Caribbean hotels by real seven-night cost: AI vs EP fit by island, 20-32% tax and resort fee stacks, airport drive times, and hurricane cancellation terms.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/romantic-getaways-punta-cana-cap-cana" class="content-card">
+                <a href="/en/content/romantic-getaways-punta-cana-cap-cana" class="content-card" data-slug="romantic-getaways-punta-cana-cap-cana">
                     <div class="content-image">
                         <img src="/assets/images/content/romantic-getaways-punta-cana-cap-cana/card_1200x600.jpg" width="1200" height="600" alt="Romantic Getaways in Punta Cana: Cap Cana Hotels and Private Experiences" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Dominican Republic · Punta Cana</span>
                         <h3 class="content-title">Romantic Getaways in Punta Cana: Cap Cana Hotels and Private Experiences</h3>
                         <p class="content-excerpt">How to book a genuinely quiet couples trip in Punta Cana: Secrets and Sanctuary Cap Cana vs Zoëtry Agua and Excellence El Carmen, plus private beach dinners and marina charters.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/punta-cana-hotel-booking-checklist" class="content-card">
+                <a href="/en/content/punta-cana-hotel-booking-checklist" class="content-card" data-slug="punta-cana-hotel-booking-checklist">
                     <div class="content-image">
                         <img src="/assets/images/content/punta-cana-hotel-booking-checklist/card_1200x600.jpg" width="1200" height="600" alt="Punta Cana Hotel Booking Checklist: Avoid Seaweed, Hidden Fees, and Bad Locations" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Dominican Republic · Punta Cana</span>
                         <h3 class="content-title">Punta Cana Hotel Booking Checklist: Avoid Seaweed, Hidden Fees, and Bad Locations</h3>
                         <p class="content-excerpt">Five practical checks before you book a Punta Cana resort: coastal exposure, morning sargassum clearing, mega-resort walking distances, VIP club upcharges, and airport transfer math.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-stay-punta-cana-areas" class="content-card">
+                <a href="/en/content/where-to-stay-punta-cana-areas" class="content-card" data-slug="where-to-stay-punta-cana-areas">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-stay-punta-cana-areas/card_1200x600.jpg" width="1200" height="600" alt="Where to Stay in Punta Cana: Bavaro, Cap Cana or Uvero Alto?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Dominican Republic</span>
-                        <span class="content-category">Punta Cana</span>
+                        <span class="content-category">Dominican Republic · Punta Cana</span>
                         <h3 class="content-title">Where to Stay in Punta Cana: Bavaro, Cap Cana or Uvero Alto?</h3>
                         <p class="content-excerpt">Three Punta Cana districts create three different vacations. Compare beaches, atmosphere, transfers, prices and resort fit before booking.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/vacation-rentals-vs-hotels-tulum-playa-del-carmen" class="content-card">
+                <a href="/en/content/vacation-rentals-vs-hotels-tulum-playa-del-carmen" class="content-card" data-slug="vacation-rentals-vs-hotels-tulum-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/vacation-rentals-vs-hotels-tulum-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Vacation Rentals vs Hotels in Tulum and Playa del Carmen: When Airbnb Actually Makes Sense" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Vacation Rentals vs Hotels in Tulum and Playa del Carmen: When Airbnb Actually Makes Sense</h3>
                         <p class="content-excerpt">A condo looks cheaper until you add cleaning fees, service fees, lodging tax and four taxis a day. Here is where rentals genuinely win and where hotels quietly do.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-dive-resorts-cozumel" class="content-card">
+                <a href="/en/content/best-hotels-dive-resorts-cozumel" class="content-card" data-slug="best-hotels-dive-resorts-cozumel">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-dive-resorts-cozumel/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels and Dive Resorts in Cozumel: Choosing Your Island Base" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cozumel</span>
+                        <span class="content-category">Mexico · Cozumel</span>
                         <h3 class="content-title">Best Hotels and Dive Resorts in Cozumel: Choosing Your Island Base</h3>
                         <p class="content-excerpt">Waterfront dive resorts with house piers, boutique San Miguel stays or budget rooms near the ferry — how to pick a Cozumel base, with real dive-week cost math.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-holbox" class="content-card">
+                <a href="/en/content/best-hotels-holbox" class="content-card" data-slug="best-hotels-holbox">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-holbox/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels in Holbox: Eco-Stays, Boutique Casitas and What to Check Before Booking" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Yucatán</span>
+                        <span class="content-category">Mexico · Yucatán</span>
                         <h3 class="content-title">Best Hotels in Holbox: Eco-Stays, Boutique Casitas and What to Check Before Booking</h3>
                         <p class="content-excerpt">Pick a Holbox hotel by zone and stay type: eco-casitas, boutiques or luxury lodges. AC, power, mosquito screens and the booking checks that matter on a car-free island.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hostels-cancun-tulum-solo-travelers" class="content-card">
+                <a href="/en/content/best-hostels-cancun-tulum-solo-travelers" class="content-card" data-slug="best-hostels-cancun-tulum-solo-travelers">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hostels-cancun-tulum-solo-travelers/card_1200x600.jpg" width="1200" height="600" alt="Best Hostels in Cancun and Tulum: Party, Chill and Digital-Nomad Bases" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Hostels in Cancun and Tulum: Party, Chill and Digital-Nomad Bases</h3>
                         <p class="content-excerpt">Party hostel, quiet base near the bus station or a nomad stay with a pool: how to pick a hostel in Cancun and Tulum without regretting it.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-stay-puerto-morelos-hotels" class="content-card">
+                <a href="/en/content/where-to-stay-puerto-morelos-hotels" class="content-card" data-slug="where-to-stay-puerto-morelos-hotels">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-stay-puerto-morelos-hotels/card_1200x600.jpg" width="1200" height="600" alt="Where to Stay in Puerto Morelos: Quiet Beach Town vs Mega-Resorts" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Where to Stay in Puerto Morelos: Quiet Beach Town vs Mega-Resorts</h3>
                         <p class="content-excerpt">Two very different Puerto Morelos vacations: a boutique room a block from the town square, or a luxury all-inclusive north of town. How to pick the right one.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-near-cancun-airport" class="content-card">
+                <a href="/en/content/best-hotels-near-cancun-airport" class="content-card" data-slug="best-hotels-near-cancun-airport">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-near-cancun-airport/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels Near Cancun Airport: For Late Arrivals and Early Departures" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Hotels Near Cancun Airport: For Late Arrivals and Early Departures</h3>
                         <p class="content-excerpt">A midnight landing or a 5am flight is a logistics problem, not a vacation. Here is which hotel to sleep in near Cancun airport, which to walk to, and which shuttle to trust.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-resorts-akumal-snorkeling-turtles" class="content-card">
+                <a href="/en/content/best-resorts-akumal-snorkeling-turtles" class="content-card" data-slug="best-resorts-akumal-snorkeling-turtles">
                     <div class="content-image">
                         <img src="/assets/images/content/best-resorts-akumal-snorkeling-turtles/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts in Akumal for Snorkeling with Sea Turtles: Where to Stay on the Bay" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Resorts in Akumal for Snorkeling with Sea Turtles: Where to Stay on the Bay</h3>
                         <p class="content-excerpt">Staying on Akumal Bay buys one real thing: early-morning snorkeling with turtles before the tour buses. Beachfront picks, adults-only vs family, and when a day trip is enough.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-all-inclusive-resorts-cozumel" class="content-card">
+                <a href="/en/content/best-all-inclusive-resorts-cozumel" class="content-card" data-slug="best-all-inclusive-resorts-cozumel">
                     <div class="content-image">
                         <img src="/assets/images/content/best-all-inclusive-resorts-cozumel/card_1200x600.jpg" width="1200" height="600" alt="Best All-Inclusive Resorts in Cozumel: Diving, Beach and Staying on the Island" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cozumel</span>
+                        <span class="content-category">Mexico · Cozumel</span>
                         <h3 class="content-title">Best All-Inclusive Resorts in Cozumel: Diving, Beach and Staying on the Island</h3>
                         <p class="content-excerpt">Pick a Cozumel all-inclusive by dive access, beach type and traveler style, not star rating: coral-shore reality, on-site dive shops and San Miguel distance explained.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-budget-all-inclusive-playa-del-carmen" class="content-card">
+                <a href="/en/content/best-budget-all-inclusive-playa-del-carmen" class="content-card" data-slug="best-budget-all-inclusive-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/best-budget-all-inclusive-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Best Budget All-Inclusive Resorts in Playa del Carmen: Value and Walkable Town" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Mexico · Playa del Carmen</span>
                         <h3 class="content-title">Best Budget All-Inclusive Resorts in Playa del Carmen: Value and Walkable Town</h3>
                         <p class="content-excerpt">Pick a budget all-inclusive in Playa del Carmen by fit: quiet Playacar cluster, walkable-to-Fifth-Avenue value, and the honest limits on beach, room age and dining.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-eco-resorts-tulum-sustainable-luxury" class="content-card">
+                <a href="/en/content/best-eco-resorts-tulum-sustainable-luxury" class="content-card" data-slug="best-eco-resorts-tulum-sustainable-luxury">
                     <div class="content-image">
                         <img src="/assets/images/content/best-eco-resorts-tulum-sustainable-luxury/card_1200x600.jpg" width="1200" height="600" alt="Best Eco-Resorts in Tulum: Sustainable Luxury and What to Expect" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Best Eco-Resorts in Tulum: Sustainable Luxury and What to Expect</h3>
                         <p class="content-excerpt">Which Tulum eco-resorts have real AC, which are full solar-and-candlelight detox, and who should skip them. An honest booking guide by fit.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-luxury-resorts-riviera-maya" class="content-card">
+                <a href="/en/content/best-luxury-resorts-riviera-maya" class="content-card" data-slug="best-luxury-resorts-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-luxury-resorts-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Luxury Resorts in Riviera Maya: Mayakoba, Belmond and Real Five-Star" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Luxury Resorts in Riviera Maya: Mayakoba, Belmond and Real Five-Star</h3>
                         <p class="content-excerpt">Pick a true luxury resort by what it actually delivers: Mayakoba privacy, Belmond Maroma's beach or Nizuc's spa and lagoon, not just a high nightly rate.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-pet-friendly-hotels-cancun-tulum-playa-del-carmen" class="content-card">
+                <a href="/en/content/best-pet-friendly-hotels-cancun-tulum-playa-del-carmen" class="content-card" data-slug="best-pet-friendly-hotels-cancun-tulum-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/best-pet-friendly-hotels-cancun-tulum-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Best Pet-Friendly Hotels in Cancun, Tulum and Playa del Carmen" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Pet-Friendly Hotels in Cancun, Tulum and Playa del Carmen</h3>
                         <p class="content-excerpt">Not every hotel that says 'pet-friendly' actually is. Compare real pet policies, fees, beach access and heat reality across Cancun, Tulum and Playa del Carmen before booking.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-playa-del-carmen-couples" class="content-card">
+                <a href="/en/content/best-hotels-playa-del-carmen-couples" class="content-card" data-slug="best-hotels-playa-del-carmen-couples">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-playa-del-carmen-couples/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels in Playa del Carmen for Couples: Romance, Beach and Walkable Nights" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Mexico · Playa del Carmen</span>
                         <h3 class="content-title">Best Hotels in Playa del Carmen for Couples: Romance, Beach and Walkable Nights</h3>
                         <p class="content-excerpt">Pick a Playa del Carmen couples hotel by zone, noise, beach and walkability: Playacar calm, beach-strip balance or downtown boutique romance.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-swim-up-private-pool-resorts-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-swim-up-private-pool-resorts-cancun-riviera-maya" class="content-card" data-slug="best-swim-up-private-pool-resorts-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-swim-up-private-pool-resorts-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Swim-Up Suites and Private Pool Resorts in Cancun and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Swim-Up Suites and Private Pool Resorts in Cancun and Riviera Maya</h3>
                         <p class="content-excerpt">Swim-up suite, private plunge pool or a full private-pool villa? Compare the options by privacy, price premium and zone before you book.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-water-park-resorts-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-water-park-resorts-cancun-riviera-maya" class="content-card" data-slug="best-water-park-resorts-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-water-park-resorts-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts with Water Parks in Cancun and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Resorts with Water Parks in Cancun and Riviera Maya</h3>
                         <p class="content-excerpt">Pick a real water-park resort by park size, lazy river, minimum-height rules, airport distance and price, from Seadust in the Hotel Zone to Hotel Xcaret's All-Fun Inclusive.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-budget-all-inclusive-resorts-cancun-hotel-zone" class="content-card">
+                <a href="/en/content/best-budget-all-inclusive-resorts-cancun-hotel-zone" class="content-card" data-slug="best-budget-all-inclusive-resorts-cancun-hotel-zone">
                     <div class="content-image">
                         <img src="/assets/images/content/best-budget-all-inclusive-resorts-cancun-hotel-zone/card_1200x600.jpg" width="1200" height="600" alt="Best Budget All-Inclusive Resorts in Cancun Hotel Zone" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Budget All-Inclusive Resorts in Cancun Hotel Zone</h3>
                         <p class="content-excerpt">Pick a budget all-inclusive in Cancun by value tier and beach zone: what you give up, what you keep, and when the cheapest rate is a trap.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-resorts-snorkeling-access-riviera-maya" class="content-card">
+                <a href="/en/content/best-resorts-snorkeling-access-riviera-maya" class="content-card" data-slug="best-resorts-snorkeling-access-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-resorts-snorkeling-access-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts with Snorkeling Access in Riviera Maya: Swim from the Beach or Pier" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Resorts with Snorkeling Access in Riviera Maya: Swim from the Beach or Pier</h3>
                         <p class="content-excerpt">Pick a Riviera Maya resort where reef snorkeling is steps from your room — Puerto Morelos, Cozumel or Akumal, not Cancun Hotel Zone.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-wellness-spa-resorts-cancun-tulum-riviera-maya" class="content-card">
+                <a href="/en/content/best-wellness-spa-resorts-cancun-tulum-riviera-maya" class="content-card" data-slug="best-wellness-spa-resorts-cancun-tulum-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-wellness-spa-resorts-cancun-tulum-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Wellness and Spa Resorts in Cancun, Tulum and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Wellness and Spa Resorts in Cancun, Tulum and Riviera Maya</h3>
                         <p class="content-excerpt">Pick a wellness resort by retreat style, zone, beach, budget and what is actually included — not just a spa menu on the website.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-isla-mujeres" class="content-card">
+                <a href="/en/content/best-hotels-isla-mujeres" class="content-card" data-slug="best-hotels-isla-mujeres">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-isla-mujeres/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels on Isla Mujeres: Near Playa Norte, the Quiet Side and What to Know" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Isla Mujeres</span>
+                        <span class="content-category">Mexico · Isla Mujeres</span>
                         <h3 class="content-title">Best Hotels on Isla Mujeres: Near Playa Norte, the Quiet Side and What to Know</h3>
                         <p class="content-excerpt">Choose where to stay on Isla Mujeres by distance to Playa Norte, transport and price: beach-tip boutiques, walkable El Centro value, or the quiet west side.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-adults-only-resorts-playa-del-carmen" class="content-card">
+                <a href="/en/content/best-adults-only-resorts-playa-del-carmen" class="content-card" data-slug="best-adults-only-resorts-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/best-adults-only-resorts-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Best Adults-Only Resorts in Playa del Carmen: Quiet, Romantic and Close to Everything" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Mexico · Playa del Carmen</span>
                         <h3 class="content-title">Best Adults-Only Resorts in Playa del Carmen: Quiet, Romantic and Close to Everything</h3>
                         <p class="content-excerpt">Pick an adults-only resort in Playa del Carmen by zone, noise, beach and walkability: central beachfront, quiet Playacar or a secluded north-edge boutique.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-boutique-hotels-tulum-town" class="content-card">
+                <a href="/en/content/best-boutique-hotels-tulum-town" class="content-card" data-slug="best-boutique-hotels-tulum-town">
                     <div class="content-image">
                         <img src="/assets/images/content/best-boutique-hotels-tulum-town/card_1200x600.jpg" width="1200" height="600" alt="Best Boutique Hotels in Tulum Town: Walkable, No Car Needed and Under the Radar" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Best Boutique Hotels in Tulum Town: Walkable, No Car Needed and Under the Radar</h3>
                         <p class="content-excerpt">Pick a Tulum Town boutique stay by walkability, AC, avenida noise, cenote access and honest no-car trade-offs instead of Beach Zone prices.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-adults-only-resorts-playa-mujeres-costa-mujeres" class="content-card">
+                <a href="/en/content/best-adults-only-resorts-playa-mujeres-costa-mujeres" class="content-card" data-slug="best-adults-only-resorts-playa-mujeres-costa-mujeres">
                     <div class="content-image">
                         <img src="/assets/images/content/best-adults-only-resorts-playa-mujeres-costa-mujeres/card_1200x600.jpg" width="1200" height="600" alt="Best Adults-Only Resorts in Playa Mujeres and Costa Mujeres" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Adults-Only Resorts in Playa Mujeres and Costa Mujeres</h3>
                         <p class="content-excerpt">Pick an adults-only resort north of Cancun by calm, beach quality, transfer time and isolation: Playa Mujeres, Costa Mujeres or the livelier Hotel Zone.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-resorts-protected-beaches-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-resorts-protected-beaches-cancun-riviera-maya" class="content-card" data-slug="best-resorts-protected-beaches-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-resorts-protected-beaches-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts with Protected Beaches and Low Seaweed Risk in Cancun and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Resorts with Protected Beaches and Low Seaweed Risk in Cancun and Riviera Maya</h3>
                         <p class="content-excerpt">Lower your sargassum odds by zone: Playa Mujeres, the sheltered north Hotel Zone and reef-buffered Puerto Morelos, with the resorts that manage their beaches best.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/wellness-spa-travel-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/wellness-spa-travel-cancun-riviera-maya" class="content-card" data-slug="wellness-spa-travel-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/wellness-spa-travel-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Spa Day Passes and Wellness Retreats in Riviera Maya: Prices &amp; Reality 2026" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Spa Day Passes and Wellness Retreats in Riviera Maya: Prices &amp; Reality 2026</h3>
                         <p class="content-excerpt">Actual 2026 prices for Cancun spa day passes and Tulum jungle retreats. Learn how much a Riviera Maya wellness vacation really costs and how to avoid the tourist traps.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-lgbtq-friendly-resorts-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-lgbtq-friendly-resorts-cancun-riviera-maya" class="content-card" data-slug="best-lgbtq-friendly-resorts-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-lgbtq-friendly-resorts-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best LGBTQ+ Friendly Resorts in Cancun and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best LGBTQ+ Friendly Resorts in Cancun and Riviera Maya</h3>
                         <p class="content-excerpt">Social Playa del Carmen, quiet-romantic Cancun adults-only or boutique Tulum: pick an LGBTQ+ welcoming resort by atmosphere, zone and couple-friendly policy.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-riviera-maya-punta-cana-all-inclusive" class="content-card">
+                <a href="/en/content/cancun-riviera-maya-punta-cana-all-inclusive" class="content-card" data-slug="cancun-riviera-maya-punta-cana-all-inclusive">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-riviera-maya-punta-cana-all-inclusive/card_1200x600.jpg" width="1200" height="600" alt="Cancun, Riviera Maya or Punta Cana All-Inclusive: Which Fits You" loading="lazy">
                     </div>
@@ -789,175 +774,161 @@
                     </div>
                 </a>
 
-                <a href="/en/content/best-resorts-playa-mujeres" class="content-card">
+                <a href="/en/content/best-resorts-playa-mujeres" class="content-card" data-slug="best-resorts-playa-mujeres">
                     <div class="content-image">
                         <img src="/assets/images/content/best-resorts-playa-mujeres/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts in Playa Mujeres: Quiet Luxury and Better Beaches" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Resorts in Playa Mujeres: Quiet Luxury and Better Beaches</h3>
                         <p class="content-excerpt">Pick a Playa Mujeres resort by fit: calmer beaches, lower sargassum risk and a quieter resort-first week north of Cancun, with honest trade-offs vs the Hotel Zone.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-budget-mid-range-hotels-cancun-hotel-zone" class="content-card">
+                <a href="/en/content/best-budget-mid-range-hotels-cancun-hotel-zone" class="content-card" data-slug="best-budget-mid-range-hotels-cancun-hotel-zone">
                     <div class="content-image">
                         <img src="/assets/images/content/best-budget-mid-range-hotels-cancun-hotel-zone/card_1200x600.jpg" width="1200" height="600" alt="Best Budget and Mid-Range Hotels in Cancun Hotel Zone" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Budget and Mid-Range Hotels in Cancun Hotel Zone</h3>
                         <p class="content-excerpt">Choose a budget or mid-range Cancun Hotel Zone hotel by zone, beach access, breakfast and hidden resort fees, not just nightly rate.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-honeymoon-resorts-cancun-riviera-maya" class="content-card">
+                <a href="/en/content/best-honeymoon-resorts-cancun-riviera-maya" class="content-card" data-slug="best-honeymoon-resorts-cancun-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-honeymoon-resorts-cancun-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Honeymoon Resorts in Cancun and Riviera Maya" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Honeymoon Resorts in Cancun and Riviera Maya</h3>
                         <p class="content-excerpt">Pick a honeymoon resort by romance style, zone, beach, privacy and price: luxury all-inclusive, Playa Mujeres calm or eco-chic Tulum.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-tulum-beach-zone-town-aldea-zama" class="content-card">
+                <a href="/en/content/best-hotels-tulum-beach-zone-town-aldea-zama" class="content-card" data-slug="best-hotels-tulum-beach-zone-town-aldea-zama">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-tulum-beach-zone-town-aldea-zama/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels in Tulum: Beach Zone, Town and Aldea Zama Compared" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Best Hotels in Tulum: Beach Zone, Town and Aldea Zama Compared</h3>
                         <p class="content-excerpt">Pick Tulum hotels by beach access, AC, taxi dependency, seaweed risk, boutique style and real booking fit.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-playa-del-carmen" class="content-card">
+                <a href="/en/content/best-hotels-playa-del-carmen" class="content-card" data-slug="best-hotels-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels in Playa del Carmen: Areas, Styles and What to Avoid" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Mexico · Playa del Carmen</span>
                         <h3 class="content-title">Best Hotels in Playa del Carmen: Areas, Styles and What to Avoid</h3>
                         <p class="content-excerpt">Pick Playa del Carmen hotels by beach access, Fifth Avenue noise, Playacar calm and resort style.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-resorts-riviera-maya" class="content-card">
+                <a href="/en/content/best-resorts-riviera-maya" class="content-card" data-slug="best-resorts-riviera-maya">
                     <div class="content-image">
                         <img src="/assets/images/content/best-resorts-riviera-maya/card_1200x600.jpg" width="1200" height="600" alt="Best Resorts in Riviera Maya: Costa Mujeres, Puerto Morelos and Beyond" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Riviera Maya</span>
+                        <span class="content-category">Mexico · Riviera Maya</span>
                         <h3 class="content-title">Best Resorts in Riviera Maya: Costa Mujeres, Puerto Morelos and Beyond</h3>
                         <p class="content-excerpt">Compare resort areas beyond Cancun Hotel Zone by beach, vibe, transfer time, dining and booking risk.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-adults-only-resorts-cancun" class="content-card">
+                <a href="/en/content/best-adults-only-resorts-cancun" class="content-card" data-slug="best-adults-only-resorts-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/best-adults-only-resorts-cancun/card_1200x600.jpg" width="1200" height="600" alt="Best Adults-Only Resorts in Cancun" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Adults-Only Resorts in Cancun</h3>
                         <p class="content-excerpt">Pick Cancun adults-only resorts by quiet luxury, romance, beach, food, nightlife distance and booking risks.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-family-resorts-cancun" class="content-card">
+                <a href="/en/content/best-family-resorts-cancun" class="content-card" data-slug="best-family-resorts-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/best-family-resorts-cancun/card_1200x600.jpg" width="1200" height="600" alt="Best Family Resorts in Cancun" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Family Resorts in Cancun</h3>
                         <p class="content-excerpt">Pick Cancun family resorts by beach, kids club, room setup, food rhythm and the mistakes families make before booking.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-all-inclusive-resorts-cancun-hotel-zone" class="content-card">
+                <a href="/en/content/best-all-inclusive-resorts-cancun-hotel-zone" class="content-card" data-slug="best-all-inclusive-resorts-cancun-hotel-zone">
                     <div class="content-image">
                         <img src="/assets/images/content/best-all-inclusive-resorts-cancun-hotel-zone/card_1200x600.jpg" width="1200" height="600" alt="Best All-Inclusive Resorts in Cancun Hotel Zone" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best All-Inclusive Resorts in Cancun Hotel Zone</h3>
                         <p class="content-excerpt">North, central or south Hotel Zone? Choose Cancun all-inclusive resorts by beach, vibe and trip style.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-for-couples" class="content-card">
+                <a href="/en/content/cancun-for-couples" class="content-card" data-slug="cancun-for-couples">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-for-couples/card_1200x600.jpg" width="1200" height="600" alt="Cancun for Couples: Best Areas, Resorts and Mistakes" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun for Couples: Best Areas, Resorts and Mistakes</h3>
                         <p class="content-excerpt">Choose a Cancun couples trip by area, resort atmosphere, beach, nightlife, quiet time and booking risk.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-family-vacation-guide" class="content-card">
+                <a href="/en/content/cancun-family-vacation-guide" class="content-card" data-slug="cancun-family-vacation-guide">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-family-vacation-guide/card_1200x600.jpg" width="1200" height="600" alt="Cancun Family Vacation Guide: Where to Stay and What to Avoid" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Family Vacation Guide: Where to Stay and What to Avoid</h3>
                         <p class="content-excerpt">Choose a Cancun family trip by area, beach, resort setup, transfers, food, downtime and booking risk.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-stay-playa-del-carmen" class="content-card">
+                <a href="/en/content/where-to-stay-playa-del-carmen" class="content-card" data-slug="where-to-stay-playa-del-carmen">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-stay-playa-del-carmen/card_1200x600.jpg" width="1200" height="600" alt="Where to Stay in Playa del Carmen: Beach, Downtown or Playacar?" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Playa del Carmen</span>
+                        <span class="content-category">Mexico · Playa del Carmen</span>
                         <h3 class="content-title">Where to Stay in Playa del Carmen: Beach, Downtown or Playacar?</h3>
                         <p class="content-excerpt">A practical area guide to Playa del Carmen: central beach, Downtown, Fifth Avenue, Playacar, noise, ferry access and booking mistakes.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-hotel-mistakes" class="content-card">
+                <a href="/en/content/cancun-hotel-mistakes" class="content-card" data-slug="cancun-hotel-mistakes">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-hotel-mistakes/card_1200x600.jpg" width="1200" height="600" alt="Cancun Hotel Mistakes: What to Check Before Booking" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Hotel Mistakes: What to Check Before Booking</h3>
                         <p class="content-excerpt">The Cancun hotel mistakes that create regret: wrong beach, wrong area, hidden costs, weak reviews, and bad cancellation terms.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/adults-only-vs-family-resorts-cancun" class="content-card">
+                <a href="/en/content/adults-only-vs-family-resorts-cancun" class="content-card" data-slug="adults-only-vs-family-resorts-cancun">
                     <div class="content-image">
                         <img src="/assets/images/content/adults-only-vs-family-resorts-cancun/card_1200x600.jpg" width="1200" height="600" alt="Adults-Only vs Family Resorts in Cancun" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Adults-Only vs Family Resorts in Cancun</h3>
                         <p class="content-excerpt">Choose the right Cancun resort atmosphere before you compare rates: adults-only, family-friendly, or a hybrid resort.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-vs-riviera-maya-all-inclusive-resorts" class="content-card">
+                <a href="/en/content/cancun-vs-riviera-maya-all-inclusive-resorts" class="content-card" data-slug="cancun-vs-riviera-maya-all-inclusive-resorts">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-vs-riviera-maya-all-inclusive-resorts/card_1200x600.jpg" width="1200" height="600" alt="Cancun vs Riviera Maya All-Inclusive Resorts" loading="lazy">
                     </div>
@@ -968,43 +939,40 @@
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-all-inclusive-resorts" class="content-card">
+                <a href="/en/content/cancun-all-inclusive-resorts" class="content-card" data-slug="cancun-all-inclusive-resorts">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-all-inclusive-resorts/card_1200x600.jpg" width="1200" height="600" alt="Cancun All-Inclusive Resorts: When They Make Sense" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun All-Inclusive Resorts: When They Make Sense</h3>
                         <p class="content-excerpt">All-inclusive can be the smartest Cancun choice or an expensive mismatch. Use this guide before booking.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-hotel-booking-checklist" class="content-card">
+                <a href="/en/content/cancun-hotel-booking-checklist" class="content-card" data-slug="cancun-hotel-booking-checklist">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-hotel-booking-checklist/card_1200x600.jpg" width="1200" height="600" alt="Cancun Hotel Booking Checklist: What to Check First" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Cancun Hotel Booking Checklist: What to Check First</h3>
                         <p class="content-excerpt">Before you reserve a Cancun hotel, check the area, beach, reviews, final price, room type, resort style, and cancellation rules.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/best-hotels-cancun-2026" class="content-card">
+                <a href="/en/content/best-hotels-cancun-2026" class="content-card" data-slug="best-hotels-cancun-2026">
                     <div class="content-image">
                         <img src="/assets/images/content/best-hotels-cancun-2026/card_1200x600.jpg" width="1200" height="600" alt="Best Hotels in Cancun 2026: Where to Stay by Area" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Best Hotels in Cancun 2026: Where to Stay by Area</h3>
                         <p class="content-excerpt">A practical Cancun hotel guide: north, center and south Hotel Zone, Downtown, best hotel picks, prices, and mistakes to avoid.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay" class="content-card">
+                <a href="/en/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay" class="content-card" data-slug="cancun-vs-tulum-vs-playa-del-carmen-where-to-stay">
                     <div class="content-image">
                         <img src="/assets/images/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay/card_1200x600.jpg" width="1200" height="600" alt="Cancun vs Tulum vs Playa del Carmen: Where to Stay in Mexico" loading="lazy">
                     </div>
@@ -1015,47 +983,45 @@
                     </div>
                 </a>
 
-                <a href="/en/content/hotel-check-before-booking" class="content-card">
+                <a href="/en/content/hotel-check-before-booking" class="content-card" data-slug="hotel-check-before-booking">
                     <div class="content-image">
                         <img src="/assets/images/content/hotel-check-before-booking/card_1200x600.jpg" width="1200" height="600" alt="What to Check Before Booking a Hotel" loading="lazy">
                     </div>
                     <div class="content-body">
-
+                        <span class="content-category">General advice</span>
                         <h3 class="content-title">What to Check Before Booking a Hotel</h3>
                         <p class="content-excerpt">A practical hotel checklist before you pay: guest photos, map checks, room size, hidden fees, cancellation rules and red flags.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/hotel-rating-9-trap" class="content-card">
+                <a href="/en/content/hotel-rating-9-trap" class="content-card" data-slug="hotel-rating-9-trap">
                     <div class="content-image">
                         <img src="/assets/images/content/hotel-rating-9-trap/card_1200x600.jpg" width="1200" height="600" alt="Why a 9.2 Hotel Rating Can Ruin Your Vacation" loading="lazy">
                     </div>
                     <div class="content-body">
-
+                        <span class="content-category">General advice</span>
                         <h3 class="content-title">Why a 9.2 Hotel Rating Can Ruin Your Vacation</h3>
                         <p class="content-excerpt">A practical guide to reading hotel ratings without getting trapped by the number: guest type, location, beach format and review patterns.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-stay-in-cancun-hotel-zone-vs-downtown" class="content-card">
+                <a href="/en/content/where-to-stay-in-cancun-hotel-zone-vs-downtown" class="content-card" data-slug="where-to-stay-in-cancun-hotel-zone-vs-downtown">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-stay-in-cancun-hotel-zone-vs-downtown/card_1200x600.jpg" width="1200" height="600" alt="Where to Stay in Cancun: Hotel Zone vs Downtown" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Cancun</span>
+                        <span class="content-category">Mexico · Cancun</span>
                         <h3 class="content-title">Where to Stay in Cancun: Hotel Zone vs Downtown</h3>
                         <p class="content-excerpt">A practical, no-fluff guide to choosing between Cancun Hotel Zone and Downtown: beaches, budget, transport, safety, hotels, and trip style.</p>
                     </div>
                 </a>
 
-                <a href="/en/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama" class="content-card">
+                <a href="/en/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama" class="content-card" data-slug="where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama">
                     <div class="content-image">
                         <img src="/assets/images/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama/card_1200x600.jpg" width="1200" height="600" alt="Where to Stay in Tulum: Beach Zone vs Tulum Town vs Aldea Zama" loading="lazy">
                     </div>
                     <div class="content-body">
-                        <span class="content-category">Mexico</span>
-                        <span class="content-category">Tulum</span>
+                        <span class="content-category">Mexico · Tulum</span>
                         <h3 class="content-title">Where to Stay in Tulum: Beach Zone vs Tulum Town vs Aldea Zama</h3>
                         <p class="content-excerpt">Not all Tulum stays feel the same. A clear, no-hype breakdown of Beach Zone, Tulum Town, and Aldea Zama — with real prices — so you can book the right area the first time.</p>
                     </div>
@@ -1063,13 +1029,15 @@
             </div>
 
             <p style="margin:1.8rem 0 0;">
-                <a href="/en/content/" style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
+                <a href="/en/content/" data-hub-link style="color:var(--ci-accent);text-decoration:none;font-weight:500;">← All content</a>
             </p>
         </div>
     </section>
 
     <div id="site-footer"></div>
 
+    <script id="hub-copy" type="application/json">{"search":"Search guides","placeholder":"Try Cancun, family or eTicket","direction":"Destination","all":"All destinations","filters":"Filters","reset":"Clear all","remove":"Remove","results":"Results","scope":"Search in","allScope":"Search all guides","empty":"No guides match these choices.","emptyHelp":"Try fewer words, clear the destination or search all guides.","clearDirection":"All destinations","allContent":"Search all guides","general":"General advice on this topic","guides":"Destination guides","scroll":"Scroll for more topics","order":"Featured guides first","relevance":"Sorted by relevance","fallback":"Browse all guides below. Search is temporarily unavailable.","hubs":["Mexico guide","Dominican Republic guide","Caribbean guide"],"geo":{"mexico":"Mexico","egypt":"Egypt","turkey":"Turkey","dominican-republic":"Dominican Republic","caribbean":"Caribbean islands","generic":"General advice","riviera-maya":"Riviera Maya","yucatan":"Yucatán","istanbul":"Istanbul","red-sea":"Red Sea","punta-cana":"Punta Cana","cancun":"Cancun","tulum":"Tulum","playa-del-carmen":"Playa del Carmen","cozumel":"Cozumel","isla-mujeres":"Isla Mujeres"}}</script>
+    <script type="module" src="/assets/js/pages/content-hub.js"></script>
     <script src="/js/load-header.js"></script>
 </body>
 
