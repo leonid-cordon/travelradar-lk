@@ -1,0 +1,29 @@
+# Вывод устаревших разделов: сохраняем язык и направляем в действующие каталоги.
+# Точные адреса со слешем, без слеша и с index.html; статьи не затрагиваются.
+/en/content/flights/ /en/content/planning/ 301
+/en/content/flights /en/content/planning/ 301
+/en/content/flights/index.html /en/content/planning/ 301
+/en/content/lifehacks/ /en/content/stay/ 301
+/en/content/lifehacks /en/content/stay/ 301
+/en/content/lifehacks/index.html /en/content/stay/ 301
+/en/content/collections/ /en/content/ 301
+/en/content/collections /en/content/ 301
+/en/content/collections/index.html /en/content/ 301
+/ru/content/flights/ /ru/content/planning/ 301
+/ru/content/flights /ru/content/planning/ 301
+/ru/content/flights/index.html /ru/content/planning/ 301
+/ru/content/lifehacks/ /ru/content/stay/ 301
+/ru/content/lifehacks /ru/content/stay/ 301
+/ru/content/lifehacks/index.html /ru/content/stay/ 301
+/ru/content/collections/ /ru/content/ 301
+/ru/content/collections /ru/content/ 301
+/ru/content/collections/index.html /ru/content/ 301
+/ua/content/flights/ /ua/content/planning/ 301
+/ua/content/flights /ua/content/planning/ 301
+/ua/content/flights/index.html /ua/content/planning/ 301
+/ua/content/lifehacks/ /ua/content/stay/ 301
+/ua/content/lifehacks /ua/content/stay/ 301
+/ua/content/lifehacks/index.html /ua/content/stay/ 301
+/ua/content/collections/ /ua/content/ 301
+/ua/content/collections /ua/content/ 301
+/ua/content/collections/index.html /ua/content/ 301
