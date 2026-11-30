@@ -27,3 +27,21 @@
 /ua/content/collections/ /ua/content/ 301
 /ua/content/collections /ua/content/ 301
 /ua/content/collections/index.html /ua/content/ 301
+
+# Точные старые адреса с подходящими действующими заменами.
+# Исправления путей /uk/ ограничены перечисленными адресами.
+/uk/about /ua/about 301
+/ua/content/kuda-poehat-bez-vizy /ua/content/visa-free-travel-destinations 301
+/uk/content/ /ua/content/ 301
+/ru/content/puerto-morelos /ru/content/puerto-morelos-quiet-village-guide 301
+/ua/content/cozumel-day-trip-playa-del-carmen /ua/content/cozumel-day-trip-from-playa-del-carmen 301
+/en/content/cozumel-day-trip-playa-del-carmen /en/content/cozumel-day-trip-from-playa-del-carmen 301
+/ru/content/swimming-with-sea-turtles-akumal /ru/content/akumal-swim-with-sea-turtles 301
+/ua/content/swimming-with-sea-turtles-akumal /ua/content/akumal-swim-with-sea-turtles 301
+/ru/content/cozumel-day-trip-playa-del-carmen /ru/content/cozumel-day-trip-from-playa-del-carmen 301
+/en/content/cancun-budget /en/content/cancun-budget-2026 301
+/ua/content/kuda-poehat-bez-vizy.html /ua/content/visa-free-travel-destinations 301
+/en/content/kuda-poehat-bez-vizy.html /en/content/visa-free-travel-destinations 301
+/uk/content/cancun-vs-cabo-san-lucas /ua/content/cancun-vs-cabo-san-lucas 301
+/en/content/kuda-poehat-bez-vizy /en/content/visa-free-travel-destinations 301
+/uk/content/destinations/ /ua/content/destinations/ 301
