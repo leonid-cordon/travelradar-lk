@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-11-30T21:15:01.421Z",
-  "count": 138,
+  "generated_at": "2026-12-03T16:05:28.295Z",
+  "count": 139,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -8688,6 +8688,98 @@
         ]
       },
       "search_text": "puerto plata the north coast sosua cabarete where to base yourself atlantic water mountains real towns how the dominican north coast differs from puntacana which base fits your trip why you should fly into pop puerto plata north coast travel guide destinations dominican puntacana beach neighborhoods airport transfer budget best time day trips snorkeling first timer couples family solo"
+    },
+    {
+      "slug": "puerto-rico-usvi-travel-guide",
+      "lang": "en",
+      "primary_section": "destinations",
+      "section_label": "Destinations",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "snorkeling",
+        "island-trip",
+        "visa-entry"
+      ],
+      "audience": [
+        "first-timer"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Puerto Rico & USVI Travel Guide: No-Passport Caribbean (San Juan, St. Thomas & St. John)",
+      "description": "Choose Puerto Rico or the USVI: San Juan bases, El Yunque, Culebra and Vieques, St. John ferries, REAL ID rules, phone plans and real transfer costs.",
+      "url": "https://travelradarlk.com/en/content/puerto-rico-usvi-travel-guide",
+      "image": "https://travelradarlk.com/assets/images/content/puerto-rico-usvi-travel-guide/card_1200x600.jpg",
+      "date_published": "2026-12-03T12:00:00+00:00",
+      "date_modified": "2026-12-03T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "puerto",
+          "rico",
+          "usvi",
+          "travel",
+          "guide",
+          "no",
+          "passport",
+          "caribbean",
+          "san",
+          "juan",
+          "st",
+          "thomas",
+          "john"
+        ],
+        "description": [
+          "choose",
+          "puerto",
+          "rico",
+          "or",
+          "the",
+          "usvi",
+          "san",
+          "juan",
+          "bases",
+          "el",
+          "yunque",
+          "culebra",
+          "vieques",
+          "st",
+          "john",
+          "ferries",
+          "real",
+          "id",
+          "rules",
+          "phone",
+          "plans",
+          "transfer",
+          "costs"
+        ],
+        "metadata": [
+          "puerto",
+          "rico",
+          "usvi",
+          "travel",
+          "guide",
+          "destinations",
+          "caribbean",
+          "beach",
+          "snorkeling",
+          "island",
+          "trip",
+          "visa",
+          "entry",
+          "first",
+          "timer",
+          "islands"
+        ]
+      },
+      "search_text": "puerto rico usvi travel guide no passport caribbean san juan st thomas john choose puerto rico or the usvi san juan bases el yunque culebra vieques st john ferries real id rules phone plans transfer costs puerto rico usvi travel guide destinations caribbean beach snorkeling island trip visa entry first timer islands"
     },
     {
       "slug": "punta-cana-airport-arrival-guide",

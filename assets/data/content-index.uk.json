@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-11-30T21:15:01.831Z",
-  "count": 138,
+  "generated_at": "2026-12-03T16:05:28.729Z",
+  "count": 139,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -8774,6 +8774,100 @@
         ]
       },
       "search_text": "пуерто плата північне узбережжя сосуа кабарете і де зупинитися атлантичнии океан гори живі міста чим північ dominican відрізняється від puntacana яку базу обрати скільки коштує тиждень відпочинку чому варто летіти в pop puerto plata north coast travel guide destinations напрямки dominican puntacana beach neighborhoods airport transfer budget best time day trips snorkeling first timer couples family solo"
+    },
+    {
+      "slug": "puerto-rico-usvi-travel-guide",
+      "lang": "uk",
+      "primary_section": "destinations",
+      "section_label": "Напрямки",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "snorkeling",
+        "island-trip",
+        "visa-entry"
+      ],
+      "audience": [
+        "first-timer"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Путівник Пуерто-Рико та Американськими Віргінськими островами: Кариби без закордонного паспорта (Сан-Хуан, Сент-Томас і Сент-Джон)",
+      "description": "Оберіть Пуерто-Рико чи USVI: райони Сан-Хуана, Ель-Юнке, Кулебра та В'єкес, пороми на Сент-Джон, REAL ID, зв'язок і витрати на трансфери.",
+      "url": "https://travelradarlk.com/ua/content/puerto-rico-usvi-travel-guide",
+      "image": "https://travelradarlk.com/assets/images/content/puerto-rico-usvi-travel-guide/card_1200x600.jpg",
+      "date_published": "2026-12-03T12:00:00+00:00",
+      "date_modified": "2026-12-03T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "путівник",
+          "пуерто",
+          "рико",
+          "американськими",
+          "віргінськими",
+          "островами",
+          "caribbean",
+          "без",
+          "закордонного",
+          "паспорта",
+          "сан",
+          "хуан",
+          "сент",
+          "томас",
+          "і",
+          "джон"
+        ],
+        "description": [
+          "оберіть",
+          "пуерто",
+          "рико",
+          "чи",
+          "usvi",
+          "раиони",
+          "сан",
+          "хуана",
+          "ель",
+          "юнке",
+          "кулебра",
+          "вєкес",
+          "пороми",
+          "на",
+          "сент",
+          "джон",
+          "real",
+          "id",
+          "звязок",
+          "і",
+          "витрати",
+          "трансфери"
+        ],
+        "metadata": [
+          "puerto",
+          "rico",
+          "usvi",
+          "travel",
+          "guide",
+          "destinations",
+          "напрямки",
+          "caribbean",
+          "beach",
+          "snorkeling",
+          "island",
+          "trip",
+          "visa",
+          "entry",
+          "first",
+          "timer"
+        ]
+      },
+      "search_text": "путівник пуерто рико американськими віргінськими островами caribbean без закордонного паспорта сан хуан сент томас і джон оберіть пуерто рико чи usvi раиони сан хуана ель юнке кулебра вєкес пороми на сент джон real id звязок і витрати трансфери puerto rico usvi travel guide destinations напрямки caribbean beach snorkeling island trip visa entry first timer"
     },
     {
       "slug": "punta-cana-airport-arrival-guide",
