@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-04T23:48:56.003Z",
-  "count": 140,
+  "generated_at": "2026-12-05T17:39:29.341Z",
+  "count": 141,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9499,6 +9499,101 @@
         ]
       },
       "search_text": "romantic getaways in puntacana cap cana hotel private experiences how to book a genuinely quiet couples trip in puntacana secrets sanctuary cap cana vs zoetry agua excellence el carmen plus private beach dinners marina charters romantic getaways puntacana cap cana stay hotel dominican punta adultsonly honeymoon allinclusive boutique beach mistakes couples"
+    },
+    {
+      "slug": "samana-peninsula-dominican-republic-guide",
+      "lang": "en",
+      "primary_section": "destinations",
+      "section_label": "Destinations",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "day-trips",
+        "airport-transfer",
+        "budget",
+        "best-time",
+        "neighborhoods"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "solo"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Samaná Peninsula: Beyond the Whales — Beaches, El Limón, and Hidden Bays",
+      "description": "Compare Las Terrenas, Las Galeras, and Samaná town: beaches, El Limón, Los Haitises, whale trips, AZS/SDQ transfers, and a four-night budget for two.",
+      "url": "https://travelradarlk.com/en/content/samana-peninsula-dominican-republic-guide",
+      "image": "https://travelradarlk.com/assets/images/content/samana-peninsula-dominican-republic-guide/card_1200x600.jpg",
+      "image_alt": "Palm trees and white sand along the curving shore of Playa Rincón on the Samaná Peninsula",
+      "date_published": "2026-12-05T12:00:00+00:00",
+      "date_modified": "2026-12-05T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "samana",
+          "peninsula",
+          "beyond",
+          "the",
+          "whales",
+          "beach",
+          "el",
+          "limon",
+          "hidden",
+          "bays"
+        ],
+        "description": [
+          "compare",
+          "las",
+          "terrenas",
+          "galeras",
+          "samana",
+          "town",
+          "beach",
+          "el",
+          "limon",
+          "los",
+          "haitises",
+          "whale",
+          "trips",
+          "azs",
+          "sdq",
+          "transfers",
+          "a",
+          "four",
+          "night",
+          "budget",
+          "for",
+          "two"
+        ],
+        "metadata": [
+          "samana",
+          "peninsula",
+          "dominican",
+          "guide",
+          "destinations",
+          "beach",
+          "day",
+          "trips",
+          "airport",
+          "transfer",
+          "budget",
+          "best",
+          "time",
+          "neighborhoods",
+          "first",
+          "timer",
+          "couples",
+          "solo"
+        ]
+      },
+      "search_text": "samana peninsula beyond the whales beach el limon hidden bays compare las terrenas galeras samana town beach el limon los haitises whale trips azs sdq transfers a four night budget for two samana peninsula dominican guide destinations beach day trips airport transfer budget best time neighborhoods first timer couples solo"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",

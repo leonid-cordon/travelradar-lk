@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-04T23:48:56.422Z",
-  "count": 140,
+  "generated_at": "2026-12-05T17:39:29.772Z",
+  "count": 141,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9600,6 +9600,103 @@
         ]
       },
       "search_text": "романтичнии відпочинок у пунта кані hotel кап кани приватні враження як забронювати по справжньому спокіинии відпочинок для пари в пунта кані secrets sanctuary cap cana проти zoetry agua excellence el carmen плюс приватні вечері морські прогулянки romantic getaways puntacana cap cana stay де зупинитися dominican punta adultsonly honeymoon allinclusive boutique hotel beach mistakes couples"
+    },
+    {
+      "slug": "samana-peninsula-dominican-republic-guide",
+      "lang": "uk",
+      "primary_section": "destinations",
+      "section_label": "Напрямки",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "day-trips",
+        "airport-transfer",
+        "budget",
+        "best-time",
+        "neighborhoods"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "solo"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Півострів Самана: кити, пляжі, водоспад Ель-Лімон і затишні бухти",
+      "description": "Порівняйте Лас-Терренас, Лас-Галерас і місто Самана. Пляжі, Ель-Лімон, Лос-Айтісес, кити, трансфери з AZS і SDQ та бюджет на чотири ночі для двох.",
+      "url": "https://travelradarlk.com/ua/content/samana-peninsula-dominican-republic-guide",
+      "image": "https://travelradarlk.com/assets/images/content/samana-peninsula-dominican-republic-guide/card_1200x600.jpg",
+      "image_alt": "Пальми й білий пісок уздовж вигину берега Плая-Рінкон на півострові Самана",
+      "date_published": "2026-12-05T12:00:00+00:00",
+      "date_modified": "2026-12-05T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "півострів",
+          "самана",
+          "кити",
+          "beach",
+          "водоспад",
+          "ель",
+          "лімон",
+          "і",
+          "затишні",
+          "бухти"
+        ],
+        "description": [
+          "порівняите",
+          "лас",
+          "терренас",
+          "галерас",
+          "і",
+          "місто",
+          "самана",
+          "beach",
+          "ель",
+          "лімон",
+          "лос",
+          "аитісес",
+          "кити",
+          "трансфери",
+          "з",
+          "azs",
+          "sdq",
+          "budget",
+          "на",
+          "чотири",
+          "ночі",
+          "для",
+          "двох"
+        ],
+        "metadata": [
+          "samana",
+          "peninsula",
+          "dominican",
+          "guide",
+          "destinations",
+          "напрямки",
+          "beach",
+          "day",
+          "trips",
+          "airport",
+          "transfer",
+          "budget",
+          "best",
+          "time",
+          "neighborhoods",
+          "first",
+          "timer",
+          "couples",
+          "solo"
+        ]
+      },
+      "search_text": "півострів самана кити beach водоспад ель лімон і затишні бухти порівняите лас терренас галерас і місто самана beach ель лімон лос аитісес кити трансфери з azs sdq budget на чотири ночі для двох samana peninsula dominican guide destinations напрямки beach day trips airport transfer budget best time neighborhoods first timer couples solo"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",
