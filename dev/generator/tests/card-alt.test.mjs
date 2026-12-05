@@ -16,9 +16,10 @@ test('явное согласование передаётся дословно 
   }
 });
 
-test('без явного согласования сохраняется прежний заголовок', () => {
-  assert.equal(approvedCardAlt(fixture(), 'other-guide', 'en', '/other.jpg'), undefined);
-  assert.equal(cardImageAlt({ title: 'Нынешний ALT', og_image_alt: 'Не согласовано' }), 'Нынешний ALT');
+test('для старой статьи без согласования сохраняется прежний заголовок', () => {
+  const slug = '7-day-riviera-maya-itinerary';
+  assert.equal(approvedCardAlt(fixture(), slug, 'en', '/other.jpg'), undefined);
+  assert.equal(cardImageAlt({ slug, title: 'Нынешний ALT', og_image_alt: 'Не согласовано' }), 'Нынешний ALT');
   assert.deepEqual(validateCardAltApprovals({ version: 1, records: {} }, []), { version: 1, records: {} });
 });
 
@@ -41,4 +42,13 @@ test('замена фотографии или неверный язык тре�
   assert.throws(() => approvedCardAlt(fixture(), 'example-guide', 'ua', image));
   assert.throws(() => cardImageAlt({ title: 'Заголовок', image_alt: '' }));
   assert.throws(() => cardImageAlt({ title: 'Заголовок', image_alt: null }));
+});
+
+test('новая статья без согласования останавливает построение индекса и карточки', () => {
+  const empty = { version: 1, records: {} };
+  const slug = 'example-guide';
+  const missing = /example-guide.*нет согласованного ALT/;
+  assert.throws(() => validateCardAltApprovals(empty, [slug]), missing);
+  assert.throws(() => approvedCardAlt(empty, slug, 'en', image), missing);
+  assert.throws(() => cardImageAlt({ slug, title: 'Заголовок' }), missing);
 });
