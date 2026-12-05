@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { LANGS } from './i18n.mjs';
+import { cardImageAlt } from './card-alt.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -40,7 +41,7 @@ function renderCard(r, code) {
     .map((c) => `${INDENT}        <span class="content-category">${esc(c)}</span>`).join('\n');
   return `${INDENT}<a href="content/${r.slug}" class="content-card">
 ${INDENT}    <div class="content-image">
-${INDENT}        <img src="../assets/images/content/${r.slug}/card_1200x600.jpg" width="1200" height="600" alt="${esc(r.title)}" loading="lazy">
+${INDENT}        <img src="../assets/images/content/${r.slug}/card_1200x600.jpg" width="1200" height="600" alt="${esc(cardImageAlt(r))}" loading="lazy">
 ${INDENT}    </div>
 
 ${INDENT}    <div class="content-body">

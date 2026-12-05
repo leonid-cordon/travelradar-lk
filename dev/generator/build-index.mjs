@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { LANGS, HUB } from './i18n.mjs';
 import { catalogDirections } from './catalog-directions.mjs';
+import { validateCardAltApprovals, approvedCardAlt } from './card-alt.mjs';
 import { searchFields } from '../../assets/js/pages/content-hub-search.mjs';
 
 const SITE = 'https://travelradarlk.com';
@@ -159,6 +160,10 @@ try {
 }
 
 const slugs = Object.keys(registry.records).sort();
+const cardAltApprovals = validateCardAltApprovals(
+  JSON.parse(readFileSync(join(REPO_ROOT, 'dev', 'generator', 'card-alt-approvals.v1.json'), 'utf8')),
+  slugs,
+);
 const records = [];
 
 for (const slug of slugs) {
@@ -195,6 +200,7 @@ for (const slug of slugs) {
 
   const title = decodeEntities(ogTitle).trim();
   const description = decodeEntities(ogDesc).trim();
+  const imageAlt = approvedCardAlt(cardAltApprovals, slug, langCfg.code, image);
 
   records.push({
     slug,
@@ -215,6 +221,7 @@ for (const slug of slugs) {
     description,
     url: canonical,
     image,
+    ...(imageAlt === undefined ? {} : { image_alt: imageAlt }),
     date_published: ld.datePublished,
     date_modified: dateModified,
     search_fields: searchFields({ ...r, slug, title, description, section_label: SECTION_LABELS[r.primary_section] }, HUB[langCfg.code].geo),

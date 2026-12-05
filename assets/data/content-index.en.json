@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-03T16:05:28.295Z",
-  "count": 139,
+  "generated_at": "2026-12-04T23:48:56.003Z",
+  "count": 140,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -10260,6 +10260,105 @@
         ]
       },
       "search_text": "tulum vs playadelcarmen which one should you choose bohemian eco chic or walkable beach town a practical side by on logistics food budget to choose your rivieramaya base tulum vs playadelcarmen destinations mexico rivieramaya riviera maya beach budget"
+    },
+    {
+      "slug": "turks-and-caicos-travel-guide",
+      "lang": "en",
+      "primary_section": "destinations",
+      "section_label": "Destinations",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "snorkeling",
+        "neighborhoods",
+        "budget",
+        "airport-transfer",
+        "day-trips",
+        "island-trip",
+        "all-inclusive"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Turks & Caicos Travel Guide: Grace Bay, Providenciales, Costs & Reefs",
+      "description": "Compare four Providenciales bases, check a seven-night budget for two, find shore reefs and plan the ferry to North and Middle Caicos.",
+      "url": "https://travelradarlk.com/en/content/turks-and-caicos-travel-guide",
+      "image": "https://travelradarlk.com/assets/images/content/turks-and-caicos-travel-guide/card_1200x600.jpg",
+      "image_alt": "White sand and turquoise water along Grace Bay on Providenciales",
+      "date_published": "2026-12-04T12:00:00+00:00",
+      "date_modified": "2026-12-04T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "turks",
+          "caicos",
+          "travel",
+          "guide",
+          "grace",
+          "bay",
+          "providenciales",
+          "costs",
+          "reefs"
+        ],
+        "description": [
+          "compare",
+          "four",
+          "providenciales",
+          "bases",
+          "check",
+          "a",
+          "seven",
+          "night",
+          "budget",
+          "for",
+          "two",
+          "find",
+          "shore",
+          "reefs",
+          "plan",
+          "the",
+          "ferry",
+          "to",
+          "north",
+          "middle",
+          "caicos"
+        ],
+        "metadata": [
+          "turks",
+          "caicos",
+          "travel",
+          "guide",
+          "destinations",
+          "caribbean",
+          "beach",
+          "snorkeling",
+          "neighborhoods",
+          "budget",
+          "airport",
+          "transfer",
+          "day",
+          "trips",
+          "island",
+          "trip",
+          "allinclusive",
+          "first",
+          "timer",
+          "couples",
+          "family",
+          "islands"
+        ]
+      },
+      "search_text": "turks caicos travel guide grace bay providenciales costs reefs compare four providenciales bases check a seven night budget for two find shore reefs plan the ferry to north middle caicos turks caicos travel guide destinations caribbean beach snorkeling neighborhoods budget airport transfer day trips island trip allinclusive first timer couples family islands"
     },
     {
       "slug": "vacation-rentals-vs-hotels-tulum-playa-del-carmen",

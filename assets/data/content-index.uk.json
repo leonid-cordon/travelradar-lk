@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-03T16:05:28.729Z",
-  "count": 139,
+  "generated_at": "2026-12-04T23:48:56.422Z",
+  "count": 140,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -10347,6 +10347,103 @@
         ]
       },
       "search_text": "tulum чи playadelcarmen що вибрати богемнии еко шик чи пішохідне пляжне місто практичне порівняння пляжів логістики іжі бюджету для вибору бази на ривєрі маия tulum vs playadelcarmen destinations напрямки mexico rivieramaya riviera maya beach budget ривєра мая"
+    },
+    {
+      "slug": "turks-and-caicos-travel-guide",
+      "lang": "uk",
+      "primary_section": "destinations",
+      "section_label": "Напрямки",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "beaches",
+        "snorkeling",
+        "neighborhoods",
+        "budget",
+        "airport-transfer",
+        "day-trips",
+        "island-trip",
+        "all-inclusive"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Теркс і Кайкос: Грейс-Бей, Провіденсьялес, витрати та рифи",
+      "description": "Порівняйте чотири райони Провіденсьялеса, розрахуйте бюджет на сім ночей удвох, оберіть риф біля берега й сплануйте поїздку на Норт- і Мідл-Кайкос.",
+      "url": "https://travelradarlk.com/ua/content/turks-and-caicos-travel-guide",
+      "image": "https://travelradarlk.com/assets/images/content/turks-and-caicos-travel-guide/card_1200x600.jpg",
+      "image_alt": "Білий пісок і бірюзова вода вздовж Грейс-Бей на Провіденсьялесі",
+      "date_published": "2026-12-04T12:00:00+00:00",
+      "date_modified": "2026-12-04T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "теркс",
+          "і",
+          "каикос",
+          "греис",
+          "беи",
+          "провіденсьялес",
+          "витрати",
+          "рифи"
+        ],
+        "description": [
+          "порівняите",
+          "чотири",
+          "раиони",
+          "провіденсьялеса",
+          "розрахуите",
+          "budget",
+          "на",
+          "сім",
+          "ночеи",
+          "удвох",
+          "оберіть",
+          "риф",
+          "біля",
+          "берега",
+          "сплануите",
+          "поіздку",
+          "норт",
+          "і",
+          "мідл",
+          "каикос"
+        ],
+        "metadata": [
+          "turks",
+          "caicos",
+          "travel",
+          "guide",
+          "destinations",
+          "напрямки",
+          "caribbean",
+          "beach",
+          "snorkeling",
+          "neighborhoods",
+          "budget",
+          "airport",
+          "transfer",
+          "day",
+          "trips",
+          "island",
+          "trip",
+          "allinclusive",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "теркс і каикос греис беи провіденсьялес витрати рифи порівняите чотири раиони провіденсьялеса розрахуите budget на сім ночеи удвох оберіть риф біля берега сплануите поіздку норт і мідл каикос turks caicos travel guide destinations напрямки caribbean beach snorkeling neighborhoods budget airport transfer day trips island trip allinclusive first timer couples family"
     },
     {
       "slug": "vacation-rentals-vs-hotels-tulum-playa-del-carmen",

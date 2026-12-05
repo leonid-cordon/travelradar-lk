@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "records": {
+    "turks-and-caicos-travel-guide": {
+      "image": "/assets/images/content/turks-and-caicos-travel-guide/card_1200x600.jpg",
+      "alt": {
+        "en": "White sand and turquoise water along Grace Bay on Providenciales",
+        "ru": "Белый песок и бирюзовая вода вдоль Грейс-Бей на Провиденсьялесе",
+        "uk": "Білий пісок і бірюзова вода вздовж Грейс-Бей на Провіденсьялесі"
+      }
+    }
+  }
+}
