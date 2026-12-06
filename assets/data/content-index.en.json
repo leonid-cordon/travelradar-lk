@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-05T17:39:29.341Z",
-  "count": 141,
+  "generated_at": "2026-12-06T09:51:41.001Z",
+  "count": 142,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9594,6 +9594,98 @@
         ]
       },
       "search_text": "samana peninsula beyond the whales beach el limon hidden bays compare las terrenas galeras samana town beach el limon los haitises whale trips azs sdq transfers a four night budget for two samana peninsula dominican guide destinations beach day trips airport transfer budget best time neighborhoods first timer couples solo"
+    },
+    {
+      "slug": "santo-domingo-day-trip-punta-cana",
+      "lang": "en",
+      "primary_section": "destinations",
+      "section_label": "Destinations",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "day-trips",
+        "itinerary",
+        "airport-transfer",
+        "budget"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "solo"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Santo Domingo Travel Guide: Is the Colonial City Worth a Visit from Punta Cana?",
+      "description": "Compare the guided day from Punta Cana with a city stay via SDQ, including a walk through Zona Colonial and a budget for two.",
+      "url": "https://travelradarlk.com/en/content/santo-domingo-day-trip-punta-cana",
+      "image": "https://travelradarlk.com/assets/images/content/santo-domingo-day-trip-punta-cana/card_1200x600.jpg",
+      "image_alt": "Plaza de España and the arcades of Alcázar de Colón in Santo Domingo",
+      "date_published": "2026-12-06T12:00:00+00:00",
+      "date_modified": "2026-12-06T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "santo",
+          "domingo",
+          "travel",
+          "guide",
+          "is",
+          "the",
+          "colonial",
+          "city",
+          "worth",
+          "a",
+          "visit",
+          "from",
+          "puntacana"
+        ],
+        "description": [
+          "compare",
+          "the",
+          "guided",
+          "day",
+          "from",
+          "puntacana",
+          "with",
+          "a",
+          "city",
+          "stay",
+          "via",
+          "sdq",
+          "including",
+          "walk",
+          "through",
+          "zona",
+          "colonial",
+          "budget",
+          "for",
+          "two"
+        ],
+        "metadata": [
+          "santo",
+          "domingo",
+          "day",
+          "trip",
+          "puntacana",
+          "destinations",
+          "dominican",
+          "trips",
+          "itinerary",
+          "airport",
+          "transfer",
+          "budget",
+          "first",
+          "timer",
+          "couples",
+          "solo"
+        ]
+      },
+      "search_text": "santo domingo travel guide is the colonial city worth a visit from puntacana compare the guided day from puntacana with a city stay via sdq including walk through zona colonial budget for two santo domingo day trip puntacana destinations dominican trips itinerary airport transfer budget first timer couples solo"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",

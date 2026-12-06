@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-05T17:39:29.772Z",
-  "count": 141,
+  "generated_at": "2026-12-06T09:51:41.484Z",
+  "count": 142,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9697,6 +9697,95 @@
         ]
       },
       "search_text": "півострів самана кити beach водоспад ель лімон і затишні бухти порівняите лас терренас галерас і місто самана beach ель лімон лос аитісес кити трансфери з azs sdq budget на чотири ночі для двох samana peninsula dominican guide destinations напрямки beach day trips airport transfer budget best time neighborhoods first timer couples solo"
+    },
+    {
+      "slug": "santo-domingo-day-trip-punta-cana",
+      "lang": "uk",
+      "primary_section": "destinations",
+      "section_label": "Напрямки",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "day-trips",
+        "itinerary",
+        "airport-transfer",
+        "budget"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "solo"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Санто-Домінго: чи варто їхати до колоніального міста з Пунта-Кани?",
+      "description": "День із гідом з Пунта-Кани чи зупинка в столиці після прильоту в SDQ: прогулянка Zona Colonial і бюджет на двох.",
+      "url": "https://travelradarlk.com/ua/content/santo-domingo-day-trip-punta-cana",
+      "image": "https://travelradarlk.com/assets/images/content/santo-domingo-day-trip-punta-cana/card_1200x600.jpg",
+      "image_alt": "Площа Іспанії та аркади Алькасар-де-Колон у Санто-Домінго",
+      "date_published": "2026-12-06T12:00:00+00:00",
+      "date_modified": "2026-12-06T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "санто",
+          "домінго",
+          "чи",
+          "варто",
+          "іхати",
+          "до",
+          "колоніального",
+          "міста",
+          "з",
+          "puntacana"
+        ],
+        "description": [
+          "день",
+          "із",
+          "гідом",
+          "з",
+          "puntacana",
+          "чи",
+          "зупинка",
+          "в",
+          "столиці",
+          "після",
+          "прильоту",
+          "sdq",
+          "прогулянка",
+          "zona",
+          "colonial",
+          "і",
+          "budget",
+          "на",
+          "двох"
+        ],
+        "metadata": [
+          "santo",
+          "domingo",
+          "day",
+          "trip",
+          "puntacana",
+          "destinations",
+          "напрямки",
+          "dominican",
+          "trips",
+          "itinerary",
+          "airport",
+          "transfer",
+          "budget",
+          "first",
+          "timer",
+          "couples",
+          "solo"
+        ]
+      },
+      "search_text": "санто домінго чи варто іхати до колоніального міста з puntacana день із гідом з puntacana чи зупинка в столиці після прильоту sdq прогулянка zona colonial і budget на двох santo domingo day trip puntacana destinations напрямки dominican trips itinerary airport transfer budget first timer couples solo"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",

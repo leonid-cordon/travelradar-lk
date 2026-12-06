@@ -16,6 +16,14 @@
         "ru": "Пальмы и белый песок вдоль изогнутого берега Плайя-Ринкон на полуострове Самана",
         "uk": "Пальми й білий пісок уздовж вигину берега Плая-Рінкон на півострові Самана"
       }
+    },
+    "santo-domingo-day-trip-punta-cana": {
+      "image": "/assets/images/content/santo-domingo-day-trip-punta-cana/card_1200x600.jpg",
+      "alt": {
+        "en": "Plaza de España and the arcades of Alcázar de Colón in Santo Domingo",
+        "ru": "Площадь Испании и аркады Алькасар-де-Колон в Санто-Доминго",
+        "uk": "Площа Іспанії та аркади Алькасар-де-Колон у Санто-Домінго"
+      }
     }
   }
 }
