@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-06T09:51:41.001Z",
-  "count": 142,
+  "generated_at": "2026-12-07T04:35:42.698Z",
+  "count": 143,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9686,6 +9686,94 @@
         ]
       },
       "search_text": "santo domingo travel guide is the colonial city worth a visit from puntacana compare the guided day from puntacana with a city stay via sdq including walk through zona colonial budget for two santo domingo day trip puntacana destinations dominican trips itinerary airport transfer budget first timer couples solo"
+    },
+    {
+      "slug": "sargassum-forecast-2026-caribbean-beaches",
+      "lang": "en",
+      "primary_section": "weather",
+      "section_label": "Weather & Seasons",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "sargassum",
+        "hurricane-season",
+        "best-time",
+        "beaches"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Sargassum Forecast 2026: Which Caribbean Beaches Are Clearest?",
+      "description": "Compare Caribbean coasts for seaweed, winter swimming and hurricane season. Use the December 2026 outlook, monthly beach picks and a pre-booking check.",
+      "url": "https://travelradarlk.com/en/content/sargassum-forecast-2026-caribbean-beaches",
+      "image": "https://travelradarlk.com/assets/images/content/sargassum-forecast-2026-caribbean-beaches/card_1200x600.jpg",
+      "image_alt": "An exposed Caribbean shoreline with brown sargassum along the water's edge",
+      "date_published": "2026-12-06T12:00:00+00:00",
+      "date_modified": "2026-12-06T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "sargassum",
+          "forecast",
+          "2026",
+          "which",
+          "caribbean",
+          "beach",
+          "are",
+          "clearest"
+        ],
+        "description": [
+          "compare",
+          "caribbean",
+          "coasts",
+          "for",
+          "sargassum",
+          "winter",
+          "swimming",
+          "hurricane",
+          "season",
+          "use",
+          "the",
+          "december",
+          "2026",
+          "outlook",
+          "monthly",
+          "beach",
+          "picks",
+          "a",
+          "pre",
+          "booking",
+          "check"
+        ],
+        "metadata": [
+          "sargassum",
+          "forecast",
+          "2026",
+          "caribbean",
+          "beach",
+          "weather",
+          "seasons",
+          "hurricane",
+          "season",
+          "best",
+          "time",
+          "first",
+          "timer",
+          "couples",
+          "family",
+          "islands"
+        ]
+      },
+      "search_text": "sargassum forecast 2026 which caribbean beach are clearest compare caribbean coasts for sargassum winter swimming hurricane season use the december 2026 outlook monthly beach picks a pre booking check sargassum forecast 2026 caribbean beach weather seasons hurricane season best time first timer couples family islands"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",

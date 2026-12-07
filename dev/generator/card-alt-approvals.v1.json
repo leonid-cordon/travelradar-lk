@@ -24,6 +24,14 @@
         "ru": "Площадь Испании и аркады Алькасар-де-Колон в Санто-Доминго",
         "uk": "Площа Іспанії та аркади Алькасар-де-Колон у Санто-Домінго"
       }
+    },
+    "sargassum-forecast-2026-caribbean-beaches": {
+      "image": "/assets/images/content/sargassum-forecast-2026-caribbean-beaches/card_1200x600.jpg",
+      "alt": {
+        "en": "An exposed Caribbean shoreline with brown sargassum along the water's edge",
+        "ru": "Открытый карибский берег с коричневым саргассумом у кромки воды",
+        "uk": "Відкрите карибське узбережжя з коричневим саргасумом біля краю води"
+      }
     }
   }
 }

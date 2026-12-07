@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-06T09:51:41.484Z",
-  "count": 142,
+  "generated_at": "2026-12-07T04:35:56.290Z",
+  "count": 143,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -9786,6 +9786,94 @@
         ]
       },
       "search_text": "санто домінго чи варто іхати до колоніального міста з puntacana день із гідом з puntacana чи зупинка в столиці після прильоту sdq прогулянка zona colonial і budget на двох santo domingo day trip puntacana destinations напрямки dominican trips itinerary airport transfer budget first timer couples solo"
+    },
+    {
+      "slug": "sargassum-forecast-2026-caribbean-beaches",
+      "lang": "uk",
+      "primary_section": "weather",
+      "section_label": "Погода і сезони",
+      "country": "caribbean",
+      "catalog_directions": [
+        "caribbean"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "sargassum",
+        "hurricane-season",
+        "best-time",
+        "beaches"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Саргасум на Карибах у 2026 році: де чистіші пляжі?",
+      "description": "Порівняйте узбережжя Карибів за саргасумом, зимовим купанням і сезоном ураганів. Прогноз на грудень 2026 року та перевірка пляжу перед бронюванням.",
+      "url": "https://travelradarlk.com/ua/content/sargassum-forecast-2026-caribbean-beaches",
+      "image": "https://travelradarlk.com/assets/images/content/sargassum-forecast-2026-caribbean-beaches/card_1200x600.jpg",
+      "image_alt": "Відкрите карибське узбережжя з коричневим саргасумом біля краю води",
+      "date_published": "2026-12-06T12:00:00+00:00",
+      "date_modified": "2026-12-06T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "sargassum",
+          "на",
+          "карибах",
+          "у",
+          "2026",
+          "році",
+          "де",
+          "чистіші",
+          "beach"
+        ],
+        "description": [
+          "порівняите",
+          "узбережжя",
+          "карибів",
+          "за",
+          "саргасумом",
+          "зимовим",
+          "купанням",
+          "і",
+          "сезоном",
+          "ураганів",
+          "прогноз",
+          "на",
+          "грудень",
+          "2026",
+          "року",
+          "checklist",
+          "пляжу",
+          "перед",
+          "бронюванням"
+        ],
+        "metadata": [
+          "sargassum",
+          "forecast",
+          "2026",
+          "caribbean",
+          "beach",
+          "weather",
+          "погода",
+          "і",
+          "сезони",
+          "hurricane",
+          "season",
+          "best",
+          "time",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "sargassum на карибах у 2026 році де чистіші beach порівняите узбережжя карибів за саргасумом зимовим купанням і сезоном ураганів прогноз на грудень 2026 року checklist пляжу перед бронюванням sargassum forecast 2026 caribbean beach weather погода і сезони hurricane season best time first timer couples family"
     },
     {
       "slug": "solo-travel-cancun-riviera-maya",
