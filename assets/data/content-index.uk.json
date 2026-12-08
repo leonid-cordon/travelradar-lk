@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-07T04:35:56.290Z",
-  "count": 143,
+  "generated_at": "2026-12-08T01:01:01.477Z",
+  "count": 144,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -3870,6 +3870,93 @@
         ]
       },
       "search_text": "наикращии час для поіздки в tulum погода sargassum і ціни чеснии розбір tulum по сезонах сухі дощові місяці реальність саргасуму 2026 стрибки цін і вікно що пасує саме вашіи поіздці best time to visit tulum weather погода і сезони mexico rivieramaya sargassum"
+    },
+    {
+      "slug": "best-time-visit-dominican-republic",
+      "lang": "uk",
+      "primary_section": "weather",
+      "section_label": "Погода і сезони",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "best-time",
+        "rainy-season",
+        "hurricane-season",
+        "sargassum",
+        "beaches",
+        "budget"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Коли краще їхати до Домінікани: погода, туристи й ціни",
+      "description": "Порівняйте погоду, море, саргасум, ціни й туристичний потік у Пунта-Кані, Баяїбе, Пуерто-Платі та Самані за місяцями.",
+      "url": "https://travelradarlk.com/ua/content/best-time-visit-dominican-republic",
+      "image": "https://travelradarlk.com/assets/images/content/best-time-visit-dominican-republic/card_1200x600.jpg",
+      "image_alt": "Пляж Баваро в Пунта-Кані: світлий пісок, бірюзовий прибій і похилена пальма біля берега",
+      "date_published": "2026-12-07T12:00:00+00:00",
+      "date_modified": "2026-12-08T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "коли",
+          "краще",
+          "іхати",
+          "до",
+          "dominican",
+          "погода",
+          "туристи",
+          "ціни"
+        ],
+        "description": [
+          "порівняите",
+          "погоду",
+          "море",
+          "sargassum",
+          "ціни",
+          "туристичнии",
+          "потік",
+          "у",
+          "пунта",
+          "кані",
+          "баяібе",
+          "пуерто",
+          "платі",
+          "самані",
+          "за",
+          "місяцями"
+        ],
+        "metadata": [
+          "best",
+          "time",
+          "visit",
+          "dominican",
+          "weather",
+          "погода",
+          "і",
+          "сезони",
+          "rainy",
+          "season",
+          "hurricane",
+          "sargassum",
+          "beach",
+          "budget",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "коли краще іхати до dominican погода туристи ціни порівняите погоду море sargassum ціни туристичнии потік у пунта кані баяібе пуерто платі самані за місяцями best time visit dominican weather погода і сезони rainy season hurricane sargassum beach budget first timer couples family"
     },
     {
       "slug": "best-travel-cards-credit-cards-mexico",

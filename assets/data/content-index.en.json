@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-07T04:35:42.698Z",
-  "count": 143,
+  "generated_at": "2026-12-08T01:01:01.032Z",
+  "count": 144,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -3802,6 +3802,92 @@
         ]
       },
       "search_text": "best time to visit tulum weather sargassum prices an honest season by read on tulum dry vs rainy months the 2026 sargassum reality price spikes which window fits your trip best time to visit tulum weather seasons mexico rivieramaya sargassum"
+    },
+    {
+      "slug": "best-time-visit-dominican-republic",
+      "lang": "en",
+      "primary_section": "weather",
+      "section_label": "Weather & Seasons",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": null,
+      "destination": null,
+      "related_destinations": [],
+      "content_type": "guide",
+      "tags": [
+        "best-time",
+        "rainy-season",
+        "hurricane-season",
+        "sargassum",
+        "beaches",
+        "budget"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "plan",
+      "title": "Best Time to Visit Dominican Republic: Weather, Crowds and Prices",
+      "description": "Compare Dominican Republic seasons by coast: Punta Cana, Bayahibe, Puerto Plata and Samana. Monthly weather, seaweed, crowds and booking trade-offs.",
+      "url": "https://travelradarlk.com/en/content/best-time-visit-dominican-republic",
+      "image": "https://travelradarlk.com/assets/images/content/best-time-visit-dominican-republic/card_1200x600.jpg",
+      "image_alt": "Bavaro Beach in Punta Cana with pale sand, turquoise surf and a leaning palm along the shoreline",
+      "date_published": "2026-12-07T12:00:00+00:00",
+      "date_modified": "2026-12-08T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "best",
+          "time",
+          "to",
+          "visit",
+          "dominican",
+          "weather",
+          "crowds",
+          "prices"
+        ],
+        "description": [
+          "compare",
+          "dominican",
+          "seasons",
+          "by",
+          "coast",
+          "puntacana",
+          "bayahibe",
+          "puerto",
+          "plata",
+          "samana",
+          "monthly",
+          "weather",
+          "sargassum",
+          "crowds",
+          "booking",
+          "trade",
+          "offs"
+        ],
+        "metadata": [
+          "best",
+          "time",
+          "visit",
+          "dominican",
+          "weather",
+          "seasons",
+          "rainy",
+          "season",
+          "hurricane",
+          "sargassum",
+          "beach",
+          "budget",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "best time to visit dominican weather crowds prices compare dominican seasons by coast puntacana bayahibe puerto plata samana monthly weather sargassum crowds booking trade offs best time visit dominican weather seasons rainy season hurricane sargassum beach budget first timer couples family"
     },
     {
       "slug": "best-travel-cards-credit-cards-mexico",
