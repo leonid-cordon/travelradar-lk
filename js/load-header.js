@@ -70,7 +70,8 @@ async function loadPartials() {
             return;
         }
 
-        headerPlaceholder.innerHTML = await headerRes.text();
+        const headerHtml = await headerRes.text();
+        headerPlaceholder.innerHTML = headerHtml;
         footerPlaceholder.innerHTML = await footerRes.text();
 
         fixNavigationLinks();
@@ -87,6 +88,11 @@ async function loadPartials() {
         }
 
         loadContentMenu(lang);
+
+        // Enhance the existing services menu; the original remains the fallback.
+        import(`${BASE}/js/services-preview.js`).then(module => {
+            return module.initServicesPreview({ base: BASE, lang, headerHtml });
+        }).catch(error => console.error('Services menu:', error));
 
     } catch (err) {
         console.error('❌ Partials error:', err);
