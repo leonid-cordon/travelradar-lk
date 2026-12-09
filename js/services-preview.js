@@ -74,11 +74,12 @@ export async function initServicesPreview({ base = '', lang = 'en', headerHtml }
         group.partners = group.links.map(link => {
             const slug = link.name.toLowerCase().replace(/\s+/g, '-');
             const key = slug === 'booking.com' ? 'booking' : slug;
-            if (key === 'expedia' || key === 'booking') return { ...link, key, ...t[key], logo: true };
+            const logo = `${key}-logo.${key === 'visitorscoverage' ? 'png' : 'svg'}`;
+            if (key === 'expedia' || key === 'booking') return { ...link, key, ...t[key], logo };
             const copy = SERVICE_CARDS[key];
             if (!copy) return null;
             const [tag, title, text] = copy[lang] || copy.en;
-            return { ...link, key, tag, title, text };
+            return { ...link, key, tag, title, text, logo };
         });
         if (group.partners.includes(null)) return;
     }
@@ -118,7 +119,7 @@ export async function initServicesPreview({ base = '', lang = 'en', headerHtml }
               <div class="sp-cards">
                 ${partners.map(p=>`<article class="sp-card" data-card="${p.key}" aria-label="${esc(p.name)}">
                   <div class="sp-cover"><img class="sp-photo" data-src="${asset(p.key+'-cover-v1.webp')}" alt="" width="1536" height="1024" decoding="async">
-                    <span class="sp-brand">${p.logo ? `<img src="${asset(p.key+'-logo.svg')}" alt="${esc(p.name)}" width="156" height="35">` : esc(p.name)}</span>
+                    <span class="sp-brand"><img src="${asset(p.logo)}" alt="${esc(p.name)}" width="156" height="35"></span>
                     <span class="sp-image-note">${t.illustration}</span>
                   </div>
                   <div class="sp-card-body"><p class="sp-label">${p.tag}</p><h3>${p.title}</h3><p class="sp-description">${p.text}</p>

@@ -200,6 +200,9 @@
     box-shadow: 0 4px 16px #0002;
 }
 .sp-brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sp-card[data-card="getyourguide"] .sp-brand { width: 92px; height: 64px; }
+.sp-card[data-card="welcome-pickups"] .sp-brand { background: #2d3b4e; }
+.sp-card[data-card="economybookings"] .sp-brand { height: 56px; }
 .sp-image-note {
     position: absolute;
     top: 12px;
