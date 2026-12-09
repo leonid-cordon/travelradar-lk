@@ -53,7 +53,7 @@
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
-    <link rel="stylesheet" href="../assets/css/pages/home-index.css">
+    <link rel="stylesheet" href="../assets/css/pages/home-premium.css">
     <script>
         // Early theme initialization
         (function () {
@@ -173,7 +173,7 @@
 </script>
 </head>
 
-<body data-page="home">
+<body data-page="home" class="home-premium">
 
     <div id="site-header" data-lang="en"></div>
 
@@ -192,42 +192,92 @@
         </picture>
         <div class="container hero-container">
             <div class="hero-content">
+                <p class="hp-eyebrow">Independent travel research</p>
                 <h1 class="hero-title">
                     <span class="hero-plane">✈</span>Travel Radar LK
                 </h1>
                 <p class="hero-subtitle">
-                    A mindful choice of destinations, hotels and holiday format — without mistakes or overpaying.
+                    Mexico, the Dominican Republic &amp; the Caribbean — choose your base, compare real costs, and plan a better trip.
                 </p>
-                <a href="#destinations" class="btn-primary">
-                    Choose a country
-                    <span class="btn-arrow">→</span>
+                <div class="hp-hero-actions">
+                    <a href="#destinations" class="btn-primary">
+                        Choose a country
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#content" class="hp-text-link">Explore the guides <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Destinations -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <p class="hp-eyebrow">01 / Find your place</p>
+                <h2 class="section-title">Three destinations. A world of possibility.</h2>
+                <p class="section-subtitle">A coast, a resort, an island. Start with the place that feels right for your journey.</p>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Mexico -->
+                <a href="mexico/" class="destination-card active" data-country="mexico">
+                    <div class="card-image"><div class="card-overlay"></div></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mexico</h3>
+                        <p class="card-description">Cancun, Riviera Maya &amp; Tulum</p>
+                        <span class="hp-card-link">Explore the destination <span aria-hidden="true">↗</span></span>
+                    </div>
                 </a>
+
+                <!-- Dominican Republic -->
+                <a href="dominican-republic/" class="destination-card active" data-country="dominican">
+                    <div class="card-image"><div class="card-overlay"></div></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Dominican Republic</h3>
+                        <p class="card-description">Punta Cana, Bayahibe &amp; beyond</p>
+                        <span class="hp-card-link">Explore the destination <span aria-hidden="true">↗</span></span>
+                    </div>
+                </a>
+
+                <!-- Caribbean -->
+                <a href="caribbean/" class="destination-card active" data-country="caribbean">
+                    <div class="card-image"><div class="card-overlay"></div></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Caribbean</h3>
+                        <p class="card-description">Find the island that fits your trip</p>
+                        <span class="hp-card-link">Explore the destination <span aria-hidden="true">↗</span></span>
+                    </div>
+                </a>
+
             </div>
         </div>
     </section>
 
     <!-- How We Analyse Travel -->
-    <section class="content-section">
+    <section class="content-section hp-method">
         <div class="container">
             <div class="section-header">
+                <p class="hp-eyebrow">02 / The way we travel</p>
                 <h2 class="section-title">How We Analyse Travel</h2>
                 <p class="section-subtitle">Three principles that help you choose your holiday consciously.</p>
             </div>
             <div class="tips-grid">
                 <div class="tip-card">
-                    <div class="tip-icon">🔎</div>
+                    <div class="tip-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5m-13-10 2 2 4-4"/></svg></div>
                     <h3 class="tip-title">We Analyse Real Reviews</h3>
                     <p class="tip-text">We look for recurring complaints and patterns in reviews, rather than relying
                         solely on the overall rating.</p>
                 </div>
                 <div class="tip-card">
-                    <div class="tip-icon">📍</div>
+                    <div class="tip-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
                     <h3 class="tip-title">We Check Location and Logistics</h3>
                     <p class="tip-text">We assess terrain, distance to the beach and the actual position of the hotel
                         using maps and guest photos.</p>
                 </div>
                 <div class="tip-card">
-                    <div class="tip-icon">💰</div>
+                    <div class="tip-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h2M7 3v4"/></svg></div>
                     <h3 class="tip-title">We Compare the Final Cost</h3>
                     <p class="tip-text">We check taxes, resort fees and cancellation terms so you can see the true
                         price of your holiday.</p>
@@ -236,68 +286,12 @@
         </div>
     </section>
 
-    <!-- Destinations -->
-    <section class="destinations" id="destinations">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Popular Destinations</h2>
-                <p class="section-subtitle">Explore Mexico, the Dominican Republic, and the Caribbean with expert travel guides.</p>
-            </div>
-
-            <div class="destinations-grid">
-                <!-- Mexico -->
-                <a href="mexico/" class="destination-card active" data-country="mexico">
-                    <div class="card-image">
-                        <div class="card-overlay"></div>
-                        <div class="card-badge">Focus</div>
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Mexico</h3>
-                        <p class="card-description">Mexico resort &amp; hotel guides</p>
-                        <p class="card-detail">Cancun, Playa del Carmen &amp; Tulum</p>
-                        <p class="card-bottom-text">Real travel planning without booking mistakes</p>
-                    </div>
-                    <div class="card-arrow">→</div>
-                </a>
-
-                <!-- Dominican Republic -->
-                <a href="dominican-republic/" class="destination-card active" data-country="dominican">
-                    <div class="card-image">
-                        <div class="card-overlay"></div>
-                        <div class="card-badge">COUNTRY HUB</div>
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Dominican Republic</h3>
-                        <p class="card-description">Punta Cana &amp; beyond</p>
-                        <p class="card-detail">Resorts • Beaches • Trip planning</p>
-                        <p class="card-bottom-text">Hotels, flights &amp; vacation planning</p>
-                    </div>
-                    <div class="card-arrow">→</div>
-                </a>
-
-                <!-- Caribbean -->
-                <a href="caribbean/" class="destination-card active" data-country="caribbean">
-                    <div class="card-image">
-                        <div class="card-overlay"></div>
-                        <div class="card-badge">REGIONAL HUB</div>
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Caribbean</h3>
-                        <p class="card-description">Explore Caribbean islands</p>
-                        <p class="card-detail">Routes • Cruises • Beach destinations</p>
-                        <p class="card-bottom-text">Find the best island for your trip</p>
-                    </div>
-                    <div class="card-arrow">→</div>
-                </a>
-
-            </div>
-        </div>
-    </section>
 
     <!-- Start here — curated (manual, NOT generated; lives outside AUTO:latest) -->
     <section class="latest-content" id="start-here">
         <div class="container">
             <div class="section-header">
+                <p class="hp-eyebrow">03 / The Riviera Maya edit</p>
                 <h2 class="section-title">Start Here</h2>
                 <p class="section-subtitle">New to the Riviera Maya? Read the hub first — it organizes every guide by the decision you're making. Then pick a starting point below.</p>
                 <a href="content/riviera-maya-travel-hub" class="btn-primary">
@@ -430,6 +424,7 @@
     <section class="latest-content" id="content">
         <div class="container">
             <div class="section-header">
+                <p class="hp-eyebrow">04 / Fresh perspectives</p>
                 <h2 class="section-title">Latest Content</h2>
                 <p class="section-subtitle">Fresh reviews and useful tips</p>
                 <a href="content/" class="btn-view-all">View all content →</a>
@@ -608,6 +603,7 @@
     <section class="about-section" id="about">
         <div class="container">
             <div class="about-content">
+                <p class="hp-eyebrow">05 / Behind the guides</p>
                 <h2 class="section-title">About the Project</h2>
                 <p class="about-text">
                     Travel Radar LK is an independent project for travelers who want to plan trips more consciously.
