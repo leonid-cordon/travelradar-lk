@@ -152,3 +152,28 @@
     transition: none;
   }
 }
+
+/* Keep CTA treatment above the article's general editorial-link rules. */
+[data-theme] .article-wrap article a.trl-affiliate-link--cta,
+[data-theme] .article-wrap article a.trl-affiliate-link--cta:visited,
+[data-theme] .article-wrap article a.trl-affiliate-link--cta:hover {
+  color: var(--trl-cta-ink);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.article-wrap article a.trl-affiliate-link--cta:focus-visible {
+  outline: 3px solid #fff7d6;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+[data-theme="light"] .article-wrap article a.trl-affiliate-link--cta:focus-visible {
+  outline-color: #5c3700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] .article-wrap article a.trl-affiliate-link--cta {
+    transition: none;
+  }
+}

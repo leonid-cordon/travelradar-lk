@@ -1,0 +1,49 @@
+/* Generated from cta-thin-outline-v2; edit the saved profile/renderer. */
+html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{
+    box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;
+    gap:12px;width:fit-content;max-width:100%;min-height:42px;
+    margin-top:1rem;padding:9px 16px;
+    border:1px solid #a58a55;border-radius:10px;
+    background:transparent;background-image:none;color:#e3c181;
+    font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;
+    text-align:center;text-decoration:none;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;
+    box-shadow:none;text-shadow:none;transform:none;filter:none;isolation:auto;
+    transition:filter .15s ease;cursor:pointer;
+  }
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-affiliate-link__label{min-width:0;white-space:normal;overflow-wrap:anywhere;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]::before{display:none;content:none;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]::after{content:"→";position:static;display:block;flex:0 0 auto;
+    width:auto;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;
+    color:inherit;font-size:16px;font-weight:500;line-height:1;transform:none;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:visited{color:#e3c181;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:hover,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:active{color:#e3c181;background:transparent;
+    background-image:none;box-shadow:none;text-shadow:none;transform:none;filter:brightness(1.05);}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:focus-visible{outline:2px solid currentColor;outline-offset:4px;box-shadow:none;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]{color:#78561a;border-color:#a17c3c;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:visited,
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:hover,
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:active{color:#78561a;}
+  @media(max-width:600px){
+    html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{width:100%;min-height:48px;
+      padding:11px 12px;
+      background:#28251e;border-color:#b39965;}
+    html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:hover,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:active{background:#28251e;}
+    html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]{background:#f0e6d1;border-color:#b69a65;}
+    html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:hover,
+    html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:active{background:#f0e6d1;}
+  }
+  @media(prefers-reduced-motion:reduce){html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{transition:none;}}html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{--trl-hover-ink:#ffe3a8;--trl-hover-edge:#e9c477;--trl-press-bg:#3c3221;
+    font-weight:500;touch-action:manipulation;transition:color .15s ease,border-color .15s ease,background-color .15s ease;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]{--trl-hover-ink:#4c3109;--trl-hover-edge:#78561a;--trl-press-bg:#e6d5ae;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-affiliate-link__label{display:inline-grid;align-items:center;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-cta-text,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-cta-reserve{grid-area:1/1;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-cta-reserve{visibility:hidden;font-weight:700;pointer-events:none;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"] .trl-cta-reserve::after{content:attr(data-label);}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:hover,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:hover{filter:none;}
+  @media (hover:hover) and (pointer:fine){html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:hover,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:hover{font-weight:700;color:var(--trl-hover-ink);border-color:var(--trl-hover-edge);filter:none;}}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:focus-visible,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:focus-visible{font-weight:700;color:var(--trl-hover-ink);border-color:var(--trl-hover-edge);filter:none;}
+  html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]:active,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"]:active,html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-pressed="true"],html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"][data-cta-surface="light"][data-cta-pressed="true"]{font-weight:700;color:var(--trl-hover-ink);border-color:var(--trl-hover-edge);filter:none;background:var(--trl-press-bg);}
+  @media(prefers-reduced-motion:reduce){html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{transition:none;}}
+html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]{text-transform:none;overflow:visible;}
+html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"]::after{opacity:1;}
+@media(min-width:768px){html body .article-wrap article a:is(.trl-affiliate-link--cta,.mobile-highlight-button,.hotel-card-cta,.related-link)[href^="https://"][rel~="sponsored"].mobile-highlight-button{display:none;}}
