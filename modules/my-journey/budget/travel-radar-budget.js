@@ -387,6 +387,28 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
     if (profile.currency !== 'USD') errors.push(issue('profileCurrencyUnsupported', 'stayProfile.currency'));
   }
   if (!Array.isArray(raw.rates) || raw.rates.length > MAX_ROWS) errors.push(issue('ratesInvalid', 'rates'));
+  if (raw.exactStays !== undefined) {
+    if (scope !== 'internal-preview' || !Array.isArray(raw.exactStays) || raw.exactStays.length > MAX_ROWS) {
+      errors.push(issue('ratesInvalid', 'exactStays'));
+    } else {
+      const windows = new Set();
+      raw.exactStays.forEach((stay, index) => {
+        const path = `exactStays[${index}]`;
+        const start = stamp(stay?.checkIn), end = stamp(stay?.checkOut), observed = stamp(stay?.observedOn);
+        if (!object(stay) || typeof stay.area !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(stay.area)
+            || !Number.isInteger(profile?.nights) || end - start !== profile.nights * DAY
+            || stay.checkIn.slice(0, 7) !== new Date(end - DAY).toISOString().slice(0, 7)
+            || !Number.isFinite(observed) || observed > stamp(checkedOn) || observed > start
+            || !Number.isSafeInteger(stay.totalCents) || stay.totalCents < profile.nights || stay.totalCents > MAX_CENTS) {
+          errors.push(issue('rateInvalid', path));
+          return;
+        }
+        const key = `${stay.area}|${stay.checkIn}|${stay.checkOut}`;
+        if (windows.has(key)) errors.push(issue('duplicateRate', path));
+        windows.add(key);
+      });
+    }
+  }
   const seen = new Set();
   if (Array.isArray(raw.rates) && raw.rates.length <= MAX_ROWS) raw.rates.forEach((rate, index) => {
     const path = `rates[${index}]`;
@@ -420,10 +442,9 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
       if (!object(window) || !Number.isFinite(stamp(window.checkIn)) || !Number.isFinite(stamp(window.checkOut)) || stamp(window.checkOut) <= stamp(window.checkIn) || !windowMatchesPeriod(window, rate.period)) errors.push(issue('stayWindowInvalid', `${path}.stayWindows[${wi}]`));
     });
     if (rate.status === 'research-estimate') {
-      if (sourceKind(raw, rate) !== 'hotel-direct') errors.push(issue('researchSourceUnconfirmed', path + '.sourceKind'));
+      if (!['hotel-direct', 'lodging-observed'].includes(sourceKind(raw, rate))) errors.push(issue('researchSourceUnconfirmed', path + '.sourceKind'));
       if (!publicationConfirmed(raw, rate)) errors.push(issue('publicationUnconfirmed', path + '.publicationStatus'));
       if (!Number.isInteger(rate.hotelCount) || !Number.isInteger(rate.observationCount) || !Array.isArray(rate.stayWindows) || !rate.stayWindows.length) errors.push(issue('researchEvidenceIncomplete', path));
-      if (profile?.board === 'unknown') errors.push(issue('researchBoardUnconfirmed', 'stayProfile.board'));
     }
     for (const code of staleReasons(rate, raw, checkedOn, maxAgeDays)) warnings.push(issue(code, path));
   });
@@ -441,9 +462,14 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
     asOf: raw.asOf || null, unit: LODGING_UNIT, sourceKind: raw.sourceKind || (scope === 'test-only' ? 'synthetic' : 'unspecified'),
     publicationStatus: raw.publicationStatus === 'confirmed' ? 'confirmed' : 'unconfirmed',
     validThrough: raw.validThrough || null,
+    planningRange: ['hotel', 'area'].includes(raw.planningRange) ? raw.planningRange : null,
     stayProfile: { style: profile.style, adults: profile.adults, children: profile.children, rooms: profile.rooms, nights: profile.nights, board: profile.board, cancellation: profile.cancellation, currency: 'USD',
+      ...(profile.children === 1 && Number.isInteger(profile.childAge) && profile.childAge >= 0 && profile.childAge <= 17 ? { childAge: profile.childAge } : {}),
       ...(previewBoardConfirmed ? { boardConfirmed: true } : {}) },
     caveat: raw.caveat || '',
+    ...(scope === 'internal-preview' && raw.exactStays ? { exactStays: raw.exactStays.map(({ area, checkIn, checkOut, observedOn, totalCents }) => ({
+      area, checkIn, checkOut, observedOn, totalCents,
+    })) } : {}),
     rates: raw.rates.map(rate => rate.status === 'unknown' ? { area: rate.area, period: rate.period, status: 'unknown' } : {
       area: rate.area, period: rate.period, status: rate.status,
       lowCents: rate.lowCents, midCents: rate.midCents, highCents: rate.highCents,
@@ -475,10 +501,10 @@ function profileReasons(input, profile) {
   const adult = Number(input.adults ?? input.guests ?? 2);
   const children = Number(input.children ?? (input.hasChildren ? 1 : 0));
   const rooms = Number(input.rooms ?? 1), reasons = [];
-  if (profile.style !== 'comfort' || profile.adults !== 2 || profile.children !== 0 || profile.rooms !== 1) reasons.push('referenceProfileUnsupported');
+  if (profile.style !== 'comfort' || profile.adults !== 2 || ![0, 1].includes(profile.children) || profile.rooms !== 1) reasons.push('referenceProfileUnsupported');
   if ((input.style || 'comfort') !== profile.style) reasons.push('styleNotCovered');
   if (!Number.isInteger(adult) || adult !== profile.adults || !Number.isInteger(rooms) || rooms !== profile.rooms) reasons.push('occupancyNotCovered');
-  if (!Number.isInteger(children) || children !== 0) reasons.push('familyQuoteRequired');
+  if (!Number.isInteger(children) || children !== profile.children) reasons.push('familyQuoteRequired');
   if ((input.board || 'room-only') !== profile.board) reasons.push('boardNotCovered');
   if (input.cancellation && input.cancellation !== profile.cancellation) reasons.push('cancellationNotCovered');
   return reasons;
@@ -505,17 +531,22 @@ function getLodgingEstimate(input = {}, raw = null, options = {}) {
   if (dataset?.scope === 'internal-preview') warnings.push('publicationUnconfirmed');
   if (uncertainPreviewBoard) warnings.push('boardUncertain');
   if (dataset?.scope === 'test-only') warnings.push('syntheticData');
+  const exactStay = dates && !mismatches.length && dataset?.exactStays?.find(stay =>
+    stay.area === input.area && stay.checkIn === input.checkIn && stay.checkOut === input.checkOut);
+  const exactRate = exactStay && {
+    status: 'preview-estimate', observedOn: exactStay.observedOn, hotelCount: 1, observationCount: 1,
+    stayWindows: [{ checkIn: exactStay.checkIn, checkOut: exactStay.checkOut }],
+  };
   const months = (dates?.months || []).map(segment => {
-    const rate = dataset?.rates.find(row => row.area === input.area && row.period === segment.period);
+    const rate = exactRate || dataset?.rates.find(row => row.area === input.area && row.period === segment.period);
     const unavailable = !dataset ? ['datasetUnavailable'] : mismatches.length ? mismatches : !rate ? ['monthNotCovered'] : rate.status === 'unknown' ? ['rateUnknown'] : staleReasons(rate, dataset, validation.checkedOn, maxAgeDays);
     const priced = unavailable.length === 0;
+    const amount = field => priced ? exactStay?.totalCents ?? rate[field] * segment.nights : 0;
     return {
       period: segment.period, nights: segment.nights, status: priced ? rate.status : 'unknown',
       priced, reason: unavailable[0] || null, reasons: unavailable,
-      lowCents: priced ? rate.lowCents * segment.nights : 0,
-      midCents: priced ? rate.midCents * segment.nights : 0,
-      highCents: priced ? rate.highCents * segment.nights : 0,
-      perNight: priced ? { lowCents: rate.lowCents, midCents: rate.midCents, highCents: rate.highCents } : null,
+      lowCents: amount('lowCents'), midCents: amount('midCents'), highCents: amount('highCents'),
+      perNight: priced && !exactStay ? { lowCents: rate.lowCents, midCents: rate.midCents, highCents: rate.highCents } : null,
       observedOn: rate?.observedOn || null, validThrough: rate?.validThrough || dataset?.validThrough || null,
       hotelCount: rate?.hotelCount ?? null, observationCount: rate?.observationCount ?? null,
       stayWindows: rate?.stayWindows || []
@@ -543,12 +574,14 @@ function getLodgingEstimate(input = {}, raw = null, options = {}) {
     sourceKind: dataset?.sourceKind || 'unavailable', scope: dataset?.scope || null, asOf: dataset?.asOf || null,
     observedOn, checkedOn: validation.checkedOn, maxAgeDays,
     publicationStatus: sourceVerified ? 'confirmed' : 'unconfirmed',
+    planningRange: dataset?.planningRange || null,
     verification: sourceVerified ? 'declared-in-dataset' : 'not-confirmed', caveat: dataset?.caveat || ''
   };
   const coverage = {
     totalNights, pricedNights, unpricedNights, coveredNights: pricedNights, uncoveredNights: unpricedNights,
     complete, months, segments: months, profile,
     observedOn, observedDates: observedOn, stayWindows,
+    ...(exactStay && complete ? { exactStay: true } : {}),
     sampleSizes: months.filter(month => month.priced).map(month => ({ period: month.period, hotelCount: month.hotelCount, observationCount: month.observationCount })),
     hotelCount: months.length === 1 ? months[0].hotelCount : null,
     observationCount: months.length === 1 ? months[0].observationCount : null,
@@ -908,6 +941,15 @@ function calendarStamp(value) {
 function calendarDaysBetween(start, end) { return (calendarStamp(end) - calendarStamp(start)) / DAY; }
 function journeyNeedsDeparture(input) { return !['unknown', 'zero'].includes(input.flightMode) || input.baggageIncluded === false; }
 function integer(value) { if (typeof value === 'number') return value; if (typeof value !== 'string' || !/^[+]?\d+(?:\.0+)?$/.test(value.trim())) return NaN; return Number(value); }
+function selectJourneyLodging(input, profiles) {
+  const candidates = profiles.filter(data => data.stayProfile.children === Number(input.children));
+  const start = calendarStamp(input.checkIn), end = calendarStamp(input.checkOut);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return candidates[0] || null;
+  const periods = new Set();
+  for (let day = start; day < end; day += DAY) periods.add(new Date(day).toISOString().slice(0, 7));
+  return candidates.find(data => [...periods].every(period => data.rates.some(rate => rate.period === period && rate.status !== 'unknown')))
+    || candidates[0] || null;
+}
 function option(errors, value, key, allowed) { if (!allowed.includes(value)) errors[key] = 'unsupportedOption'; }
 function activeMoneyFields(input) {
   const fields = ['budget', 'deposit', 'reservePercent'];
@@ -992,11 +1034,11 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
   if (!Number.isFinite(now.getTime())) return freeze({ valid: false, errors: { assessmentDate: 'dateInvalid' } });
   const adults = integer(x.guests), children = integer(x.children), guests = adults + children, rooms = integer(x.rooms);
   const nights = calendarDaysBetween(x.checkIn, x.checkOut), days = nights + 1, family = children > 0, fx = config.fx.rates[x.currency];
+  const familyPlanning = options.context === 'journey' && adults === 2 && children === 1;
   if (!Number.isFinite(fx) || fx <= 0) return freeze({ valid: false, errors: { currency: 'currencyUnsupported' } });
   const money = field => resolveMoneyInput(x, field, options).value;
   const lines = [], warnings = [], included = [], exclusions = ['insurance', 'passportsVisas', 'shopping', 'tips', 'rentalCar', 'originAirportTravel', 'mobileData', 'transitNights'];
   if (family) warnings.push('familyQuoteRequired', 'childAgesAtBooking');
-  if (guests > rooms * 2) { warnings.push('roomOccupancy'); exclusions.push('extraOccupancy'); }
   if (calendarDaysBetween(x.departureDate, x.checkIn) > 0) warnings.push('overnightFlight');
   warnings.push(...(config.arrivalWarnings?.[x.arrivalAirport] || []));
   function add(id, range, status, unit, quantity = 1, sourceIds = [], assumptionKeys = [], details = {}) {
@@ -1023,15 +1065,19 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
   else if (x.flightMode === 'custom') {
     if (family && x.flightPriceBasis !== 'group') unknownLine('flights', ['familyGroupQuoteRequired'], { enteredUnitPrice: money('flightPrice') });
     else custom('flights', 'flightPrice', x.flightPriceBasis === 'person' ? 'personRoundTrip' : 'groupTrip', x.flightPriceBasis === 'person' ? adults : 1);
-  } else if (family) unknownLine('flights', ['familyGroupQuoteRequired']);
+  } else if (family && !familyPlanning) unknownLine('flights', ['familyGroupQuoteRequired']);
   else if (!flightRange) unknownLine('flights', ['routeNotPriced']);
-  else { const factor = seasonFor(x.departureDate, config).flight; demo('flights', multiply(flightRange, factor), 'personRoundTrip', adults, 'demo-flights', ['roundTrip', 'scheduleUnconfirmed'], { seasonMultiplier: factor }); }
+  else { const factor = seasonFor(x.departureDate, config).flight; demo('flights', multiply(flightRange, factor), 'personRoundTrip', familyPlanning ? guests : adults, 'demo-flights', ['roundTrip', 'scheduleUnconfirmed'], { seasonMultiplier: factor, ...(familyPlanning ? { childAtAdultRate: true } : {}) }); }
 
-  const lodgingData = options.lodgingData === undefined ? publicLodgingDataset : options.lodgingData;
-  const lodging = getLodgingEstimate({ ...x, adults }, lodgingData, { mode: dataMode, now, maxAgeDays: options.maxLodgingAgeDays ?? 90 });
+  const lodgingData = config.journeyLodgingProfiles
+    ? selectJourneyLodging(x, config.journeyLodgingProfiles)
+    : options.lodgingData === undefined ? publicLodgingDataset : options.lodgingData;
   const guide = config.planningStay;
+  const dataset = lodgingData?.dataset || lodgingData;
+  const lodgingBoard = (guide || config.journeyLodgingProfiles) && x.stayMode === 'estimate' ? dataset?.stayProfile?.board || x.board : x.board;
+  const lodging = getLodgingEstimate({ ...x, adults, board: lodgingBoard }, lodgingData, { mode: dataMode, now, maxAgeDays: options.maxLodgingAgeDays ?? 90 });
   const guideCanEstimate = guide && x.stayMode === 'estimate' && lodging.status === 'unknown'
-    && !family && adults <= rooms * 2 && x.board === guide.board;
+    && !family && adults <= rooms * 2;
   let stayLine;
   if (x.stayMode === 'zero') stayLine = zeroLine('stay');
   else if (x.stayMode === 'unknown') stayLine = unknownLine('stay', ['stayUnknown']);
@@ -1040,7 +1086,7 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
     else stayLine = custom('stay', 'stayPrice', x.stayPriceBasis === 'roomNight' ? 'roomNight' : 'groupTrip', x.stayPriceBasis === 'roomNight' ? rooms * nights : 1);
   } else if (guideCanEstimate) {
     stayLine = demo('stay', guide.range, 'roomNight', nights * rooms, 'district-lodging-guide', [], {
-      guideUrl: guide.url, board: guide.board, taxesIncluded: false,
+      guideUrl: guide.url, guideBoard: guide.board, guideScope: guide.scope, taxesIncluded: false,
     });
   } else {
     stayLine = add('stay', [lodging.lowUSD * fx, lodging.amountUSD * fx, lodging.highUSD * fx], lodging.status, 'roomNight', nights * rooms,
@@ -1053,15 +1099,21 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
   const lodgingCoverage = monthlyEstimate ? lodging.coverage : manualCoverage(x, nights, stayLine.status);
   stayLine.details.coverage = lodgingCoverage;
   stayLine.details.observedDates ||= [];
-  stayLine.details.board = monthlyEstimate ? lodging.board : x.board;
+  stayLine.details.board = guideCanEstimate ? 'unknown' : monthlyEstimate ? lodging.board : x.board;
+  const familyRoomPriced = familyPlanning && rooms === 1
+    && (['research-estimate', 'preview-estimate'].includes(stayLine.status)
+      || (stayLine.status === 'custom' && x.stayPriceBasis === 'total'));
+  if (guests > rooms * 2 && !familyRoomPriced) {
+    warnings.push('roomOccupancy'); exclusions.push('extraOccupancy');
+  }
 
   if (x.transferMode === 'included') includedLine('transfer');
   else if (x.transferMode === 'zero') zeroLine('transfer');
   else if (x.transferMode === 'unknown') unknownLine('transfer', ['transferUnknown']);
   else if (x.transferMode === 'custom') custom('transfer', 'transferPrice', 'groupTrip');
-  else if (family) unknownLine('transfer', ['familyTransferQuoteRequired']);
+  else if (family && !familyPlanning) unknownLine('transfer', ['familyTransferQuoteRequired']);
   else {
-    const quantity = x.transferMode === 'private' ? Math.ceil(adults / config.vehicleCapacity) : adults, range = config.transfers[x.arrivalAirport]?.[x.area]?.[x.transferMode];
+    const quantity = x.transferMode === 'private' ? Math.ceil(guests / config.vehicleCapacity) : guests, range = config.transfers[x.arrivalAirport]?.[x.area]?.[x.transferMode];
     if (!range) unknownLine('transfer', ['routeNotPriced']);
     else demo('transfer', range, x.transferMode === 'private' ? 'vehicleRoundTrip' : 'personRoundTrip', quantity, 'demo-transfer', ['returnTransfer', 'arrivalUsesCheckIn'], { arrivalDate: x.checkIn, returnDate: x.checkOut, arrivalAirport: x.arrivalAirport, area: x.area, vehicleCapacity: config.vehicleCapacity });
   }
@@ -1080,9 +1132,9 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
     else if (x[modeKey] === 'unknown') unknownLine(id, ['dailyCostUnknown'], details);
     else if (x[modeKey] === 'custom') custom(id, priceKey, dailyUnit(x[basisKey]), dailyQuantity(x[basisKey]), details);
     else if (!range) unknownLine(id, ['dailyCostUnknown'], details);
-    else if (family) unknownLine(id, ['familyAllowanceRequired'], details);
-    else if (id === 'food') demo(id, multiply(range, foodDays / days), 'personDay', adults * days, source, ['arrivalDepartureFood', appliedBoard === 'unknown' ? 'boardUnknownFullFoodAssumption' : 'mealCoverageApplied'], details);
-    else demo(id, range, 'personDay', adults * days, source, id === 'localTransport' ? ['airportTransferExcluded'] : [], details);
+    else if (family && !familyPlanning) unknownLine(id, ['familyAllowanceRequired'], details);
+    else if (id === 'food') demo(id, multiply(range, foodDays / days), 'personDay', guests * days, source, ['arrivalDepartureFood', appliedBoard === 'unknown' ? 'boardUnknownFullFoodAssumption' : 'mealCoverageApplied'], details);
+    else demo(id, range, 'personDay', guests * days, source, id === 'localTransport' ? ['airportTransferExcluded'] : [], details);
   }
   if (foodCoverage > 0) included.push('mealPackage');
   if (appliedBoard === 'unknown') warnings.push('boardUnknownFullFoodAssumption');
@@ -1131,6 +1183,7 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
     metadata: {
       calculationVersion: config.calculationVersion, modelVersion: config.modelVersion, ratesVersion: config.version,
       datasetVersion: lodging.datasetVersion, lodgingDatasetVersion: lodging.datasetVersion, lodgingSource: lodging.source,
+      ...(familyPlanning ? { referenceChildAge: 7 } : {}),
       assessedAt: now.toISOString(), releaseDate: config.releaseDate, rateReviewDate: null, dataMode,
       dataStatus: containsDemo ? 'demo' : containsPreview ? 'preview' : containsResearch ? 'research' : 'own-prices', containsDemo, containsPreview, containsResearch,
       categorySources: Object.fromEntries(lines.map(line => [line.id, line.status])), fx: clone(config.fx), sources: { ...clone(config.sources), 'monthly-lodging': clone(lodging.source), 'user-zero': { type: 'user-decision' } },
@@ -1408,6 +1461,7 @@ exports["journeyNeedsDeparture"] = journeyNeedsDeparture;
 exports["activeMoneyFields"] = activeMoneyFields;
 exports["validateInput"] = validateInput;
 exports["calculate"] = calculate;
+exports["selectJourneyLodging"] = selectJourneyLodging;
 exports["convertInputCurrency"] = convertInputCurrency;
 exports["roundedBreakdown"] = roundedBreakdown;
 exports["validateSnapshot"] = validateSnapshot;
@@ -1443,11 +1497,20 @@ const compactMessages = {
   familyAction: ['Check a family price', 'Проверить цену для семьи', 'Перевірити ціну для родини'],
   mealPlanShort: ['Meals: {plan}', 'Питание: {plan}', 'Харчування: {plan}'],
   familyQuoteHint: ['Enter the full family price; confirm children and their ages with the provider.', 'Введите полную цену на семью; детей и их возраст подтвердите у поставщика.', 'Введіть повну ціну для родини; дітей та їхній вік підтвердьте у постачальника.'],
+  familyPlanningHint: ['Planning example for 2 adults and a 7-year-old. Airfare and daily allowances use the adult rate for all three. Check the room’s age and occupancy rules.', 'Пример для двоих взрослых и ребёнка 7 лет. Перелёт и ежедневные расходы посчитаны по взрослому ориентиру на троих. Вместимость и возрастные условия номера уточните при бронировании.', 'Приклад для двох дорослих і дитини 7 років. Переліт і щоденні витрати розраховано за дорослим орієнтиром на трьох. Уточніть місткість і вікові умови номера.'],
+  familyObservedProfile: ['Observed prices for 2 adults, a 7-year-old, and one room. Meals follow the room rate shown.', 'Цены собраны на двоих взрослых и ребёнка 7 лет, один номер. Питание учитывается по условиям показанного тарифа.', 'Ціни зібрано на двох дорослих і дитину 7 років, один номер. Харчування враховано за умовами тарифу.'],
+  coupleObservedProfile: ['Observed prices for 2 adults in one room. Meals follow the room rate shown.', 'Цены собраны на двоих взрослых, один номер. Питание учитывается по условиям показанного тарифа.', 'Ціни зібрано на двох дорослих, один номер. Харчування враховано за умовами тарифу.'],
+  journeyRatesHelp: ['The estimate uses the selected hotel’s monthly observations when available, then observations for the area. A family rate covers 2 adults and a 7-year-old in one room. Prices can change. Confirm your dates, guest ages, meals, taxes, and cancellation terms before booking. Missing costs are listed separately.', 'Если есть собранные цены выбранного отеля на нужный месяц, используем их. Иначе показываем ориентир по району. Семейный тариф собран на двоих взрослых и ребёнка 7 лет в одном номере. Перед бронированием уточните цену на свои даты, возрастные условия, питание, сборы и отмену. Неучтённые расходы перечислены отдельно.', 'Використовуємо зібрані ціни обраного готелю на потрібний місяць, а за їх відсутності — орієнтир за районом. Сімейний тариф зібрано на двох дорослих і дитину 7 років в одному номері. Перед бронюванням уточніть ціну на свої дати, вікові умови, харчування, збори та скасування. Невраховані витрати перелічено окремо.'],
+  observedHotelPrice: ['Hotel price observations', 'Ориентир по ценам отеля', 'Орієнтир за цінами готелю'],
+  observedAreaPrice: ['Area price observations', 'Ориентир по ценам района', 'Орієнтир за цінами району'],
   publicData: ['Public table', 'Публичная таблица', 'Публічна таблиця'],
   previewData: ['Collected hotel rates · local review', 'Собранные цены отелей · локальный просмотр', 'Зібрані ціни готелів · локальний перегляд'],
   previewCaveat: ['Estimates from observed rates. Publication permission is not confirmed.', 'Ориентиры по собранным ценам. Основание для публикации пока не подтверждено.', 'Орієнтири за зібраними цінами. Підставу для публікації поки не підтверджено.'],
   previewProfile: ['Prices for 2 adults and 1 room. Food is budgeted separately.', 'Цены на двоих взрослых за один номер. Питание считается отдельно.', 'Ціни на двох дорослих за один номер. Харчування рахується окремо.'],
   previewMealSummary: ['Food budgeted separately', 'Питание отдельно', 'Харчування окремо'],
+  previewNonrefundable: ['Nonrefundable rate', 'Невозвратный тариф', 'Тариф без повернення'],
+  previewExactStay: ['Observed rate for these dates', 'Цена, которую отель показывал на эти даты', 'Ціна, яку готель показував на ці дати'],
+  previewExactStayNote: ['The hotel showed this price for these dates. Check the current total and availability before booking.', 'Отель показывал эту цену на выбранные даты. Проверьте текущую сумму и наличие перед бронированием.', 'Готель показував цю ціну на вибрані дати. Перевірте актуальну суму й наявність перед бронюванням.'],
   observedMeals: ['Rates without meals: {roomOnly}. Rates with meals unspecified: {unspecified}.', 'Тарифов без питания: {roomOnly}. Тарифов, где питание не указано: {unspecified}.', 'Тарифів без харчування: {roomOnly}. Тарифів, де харчування не вказано: {unspecified}.'],
   observedMealExample: ['{plan} · {price} for 7 nights for two adults. Hotels: {hotels}.', '{plan} · {price} за 7 ночей на двоих. Отелей: {hotels}.', '{plan} · {price} за 7 ночей на двох. Готелів: {hotels}.'],
   observedMealExampleNote: ['These examples are shown separately from the monthly estimate. To budget with a specific offer, select “Enter my price”.', 'Это отдельные примеры найденных цен. Для расчёта по конкретному тарифу выберите «Ввести свою цену».', 'Це окремі приклади знайдених цін. Для розрахунку за конкретним тарифом виберіть «Ввести власну ціну».'],
@@ -1463,7 +1526,12 @@ const compactMessages = {
   status_included: ['Already included', 'Уже включено', 'Уже включено'],
   status_temporary: ['Temporary funds', 'Временно нужные деньги', 'Тимчасово потрібні кошти'],
   monthlyEstimate: ['Estimate for your dates', 'Ориентир по датам', 'Орієнтир за датами'],
+  journeyStayEstimate: ['Use an estimate', 'Использовать ориентир', 'Використати орієнтир'],
   guideEstimate: ['Guide-based estimate', 'Ориентир по путеводителю', 'Орієнтир за путівником'],
+  areaStayEstimate: ['Area price range', 'Ориентир по району', 'Орієнтир за районом'],
+  hotelStayEstimate: ['Hotel guide estimate', 'Ориентир по отелю из путеводителя', 'Орієнтир за готелем із путівника'],
+  journeyGuideNote: ['Nightly guide range for two adults. Rates and availability for your dates haven’t been checked.', 'Диапазон за ночь для двоих. Цены и наличие на выбранные даты не проверены.', 'Діапазон за ніч для двох. Ціни й наявність на вибрані дати не перевірено.'],
+  journeyGuideMeals: ['This range references all-inclusive rates. Confirm the meal plan before subtracting food costs.', 'Диапазон взят из тарифов «Всё включено». Уточните питание в своём тарифе перед пересчётом расходов на еду.', 'Діапазон узято з тарифів «Усе включено». Уточніть харчування у своєму тарифі перед перерахунком витрат на їжу.'],
   guideEstimateNote: ['Planning range for one room for two adults. Check the final rate and fees for your dates.', 'Приблизительный диапазон за номер для двоих. Итоговую цену и сборы проверьте на свои даты.', 'Орієнтовний діапазон за номер для двох. Перевірте остаточну ціну й збори на свої дати.'],
   guideEstimateSource: ['See the price guide', 'Источник', 'Джерело'],
   demoChoice: ['Use a planning estimate', 'Демонстрационный ориентир', 'Демонстраційний орієнтир'],
@@ -1545,6 +1613,7 @@ const compactMessages = {
   budgetBelowNew: ['The priced part already exceeds your budget by {amount}.', 'Учтённая часть уже превышает бюджет на {amount}.', 'Врахована частина вже перевищує бюджет на {amount}.'],
   budgetCompleteNew: ['After the listed costs: {amount} remains. Personal costs outside this list may still apply.', 'После учтённых расходов остаётся {amount}. Личные расходы вне списка могут добавиться.', 'Після врахованих витрат залишається {amount}. Особисті витрати поза списком можуть додатися.'],
   compare: ['Compare an option', 'Сравнить вариант', 'Порівняти варіант'],
+  journeyCompare: ['Compare with saved estimate', 'Сравнить с сохранённой сметой', 'Порівняти зі збереженим кошторисом'],
   keepComparison: ['Keep this estimate for comparison', 'Зафиксировать для сравнения', 'Зафіксувати для порівняння'],
   comparisonKept: ['Baseline kept. Change the trip to compare.', 'Оценка зафиксирована. Измените поездку для сравнения.', 'Оцінку зафіксовано. Змініть подорож для порівняння.'],
   compareTitle: ['Two estimates, side by side', 'Две оценки рядом', 'Дві оцінки поруч'],
@@ -2072,7 +2141,7 @@ exports["createStayLinks"] = createStayLinks;
 "src/calculator.js": function(exports, require) {
 'use strict';
 
-const { calculate, createDefaultInput, validateInput, convertInputCurrency, roundedBreakdown, compareSnapshots, validateSnapshot, journeyNeedsDeparture } = require("src/engine.js");
+const { calculate, createDefaultInput, validateInput, convertInputCurrency, roundedBreakdown, compareSnapshots, validateSnapshot, journeyNeedsDeparture, selectJourneyLodging } = require("src/engine.js");
 
 
 const { parseMoney, confirmMoneyInput } = require("src/money.js");
@@ -2191,6 +2260,7 @@ class TravelBudgetCalculator {
     return this.tr('status_'+(keys[status]||(['unknown','recheck','custom','partial','demo','zero','included','temporary'].includes(status)?status:'unknown')));
   }
   recalculate() {
+    if (this.config.journeyLodgingProfiles) this.lodgingData=selectJourneyLodging(this.input,this.config.journeyLodgingProfiles);
     this.result=calculate(this.input,this.config,{lodgingData:this.lodgingData,dataMode:this.dataMode,now:this.now(),language:this.language,context:this.options.context});
     if (this.result.valid) this.lastValid=this.result;
     return this.result;
@@ -2243,7 +2313,7 @@ class TravelBudgetCalculator {
   }
   stayFields() {
     const tr=this.tr.bind(this);
-    return this.select('stayMode',tr('stay'),this.choices([...(this.manualPricing&&!this.config.planningStay?[]:[['estimate','monthlyEstimate']]),['custom','custom'],['unknown','unknown'],['zero','zeroChoice']]))+
+    return this.select('stayMode',tr('stay'),this.choices([...(this.manualPricing&&!this.config.planningStay?[]:[['estimate',this.journey?'journeyStayEstimate':'monthlyEstimate']]),['custom','custom'],['unknown','unknown'],['zero','zeroChoice']]))+
       '<div data-visible="stay-custom"><div class="tc-grid">'+this.inputField('stayPrice',tr('stayPrice'))+this.select('stayPriceBasis',tr('priceBasis'),this.choices([['roomNight','roomNight'],['total','wholeStay']]))+'</div>'+this.select('board',tr('board'),this.choices([['room-only','board_roomOnly'],['breakfast','board_breakfast'],['all-inclusive','board_all'],['unknown','board_unknown']]))+this.quoteBlock('stay')+'</div>'+
       '<div data-lodging-details></div><p class="tc-hint" data-family-note hidden>'+e(tr('familyQuoteHint'))+'</p>'+
       (this.config.updateStayQuote?'<div data-stay-quote></div>':'')+'<div data-stay-links></div>';
@@ -2261,48 +2331,44 @@ class TravelBudgetCalculator {
     if (!node) return;
 
     const ferry = this.config.ferry;
-    const { pier, route, operator, fareUrl, adultReturn, childReturn, childNote, fareNote, ground } = this.language === 'en'
+    const { pier, route, operator, fareUrl, adultReturn, childNote, ground } = this.language === 'en'
       ? { ...ferry, ...ferry.english } : ferry;
-    const { arrivalAirport, guests, children } = this.input;
+    const { arrivalAirport, guests, children, currency } = this.input;
     const adults = Number(guests);
     const kids = Number(children || 0);
     const party = adults + kids;
+    const english = this.language === 'en';
     const validParty = Number.isInteger(adults) && adults > 0 && adults <= this.config.limits.guests
       && Number.isInteger(kids) && kids >= 0 && kids <= this.config.limits.children;
-    const number = new Intl.NumberFormat(localeCodes[this.language]);
     const road = ground[arrivalAirport];
-    const roadFare = validParty && road?.fares.find(([capacity]) => party <= capacity);
-    if (this.language === 'en') {
-      const roadText = roadFare
-        ? `Budget about USD ${number.format(roadFare[1])} for a round-trip vehicle for your group.`
-        : 'Ask the operator for a fare that covers your group and luggage.';
-      const adultsText = validParty ? ` That’s MXN ${number.format(adultReturn * adults)} for the adults in your group.` : '';
-      const kidsText = kids > 0 ? ` A child’s round-trip fare is MXN ${number.format(childReturn)}. ${childNote}` : '';
-      node.innerHTML = `<p><strong>Getting to your hotel and back</strong></p>
-        <p><strong>Airport to the ${e(pier)} ferry terminal.</strong> ${e(roadText)}
-        ${road ? `<a href="${e(road.url)}" target="_blank" rel="noopener noreferrer">See transfer rates</a>` : ''}</p>
-        <p><strong>Ferry: ${e(route)}.</strong> Round trip is MXN ${e(number.format(adultReturn))} per adult.${e(adultsText + kidsText)}
-        ${e(fareNote || '')} <a href="${e(fareUrl)}" target="_blank" rel="noopener noreferrer">${e(operator)} fares and schedules</a></p>
-        <p><strong>Ferry terminal to your hotel.</strong> Check the fare for your ride on the island. Add all three legs in your budget currency and enter the total under Transfers.</p>`;
-      return;
-    }
-    const roadText = roadFare
-      ? `Ориентир за машину на вашу группу туда и обратно — ${number.format(roadFare[1])} USD.`
-      : 'Уточните цену машины для вашего состава и багажа.';
-    const adultText = validParty
-      ? `За взрослых в вашей группе — ${number.format(adultReturn * adults)} MXN.`
-      : '';
-    const childText = kids > 0
-      ? ` Детский билет туда и обратно — ${number.format(childReturn)} MXN. ${childNote}`
-      : '';
-
-    node.innerHTML = '<p><strong>Дорога до отеля · туда и обратно</strong></p>' +
-      '<p><strong>Аэропорт → причал ' + e(pier) + '.</strong> ' + e(roadText) +
-      (road ? ' <a href="' + e(road.url) + '" target="_blank" rel="noopener noreferrer">Тариф перевозчика</a>' : '') + '</p>' +
-      '<p><strong>Паром · ' + e(route) + '.</strong> Взрослый билет — ' + e(number.format(adultReturn)) +
-      ' MXN туда и обратно. ' + e(adultText + childText) + ' ' + e(fareNote || '') + ' <a href="' + e(fareUrl) +
-      '" target="_blank" rel="noopener noreferrer">Тарифы и расписание ' + e(operator) + '</a></p>' +
-      '<p><strong>Причал → отель.</strong> Уточните стоимость дороги на острове. Сложите три участка в валюте сметы и внесите итог в поле «Трансфер».</p>';
+    const roadUSD = validParty ? road?.fares.find(([capacity]) => party <= capacity)?.[1] : undefined;
+    const ferryMXN = validParty && Number.isFinite(adultReturn) ? adultReturn * adults : undefined;
+    const fx = this.config.transferMxnFx;
+    const canConvert = fx && ['USD', 'CAD'].includes(currency);
+    const roadAmount = canConvert && roadUSD != null ? roadUSD * (currency === 'CAD' ? fx.cadPerDollar : 1) : 0;
+    const ferryAmount = canConvert && ferryMXN != null ? ferryMXN * fx.cadPerPeso / (currency === 'USD' ? fx.cadPerDollar : 1) : 0;
+    const subtotal = roadAmount + ferryAmount;
+    const money = (value, code) => new Intl.NumberFormat(localeCodes[this.language], {
+      style: 'currency', currency: code, currencyDisplay: 'code', maximumFractionDigits: 0,
+    }).format(value);
+    const link = (url, label) => `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
+    const roadText = roadUSD == null
+      ? (english ? 'Ask for a quote for your group.' : 'Уточните цену для вашей группы.')
+      : money(roadUSD, 'USD');
+    const ferryText = ferryMXN == null
+      ? (english ? 'Check the fare and fees with the operator.' : 'Уточните тариф и сборы у перевозчика.')
+      : (english ? `${money(ferryMXN, 'MXN')} for the adults.` : `${money(ferryMXN, 'MXN')} за взрослых.`);
+    const rateSource = subtotal && (ferryAmount || currency === 'CAD')
+      ? ` · ${link(this.config.fx.url, (english ? 'Exchange rate: ' : 'Курс от ') + fx.date)}` : '';
+    node.innerHTML = `<p><strong>${english ? 'Round trip to the hotel' : 'До отеля и обратно'}</strong></p>
+      <p><strong>${english ? 'Airport to ' : 'Аэропорт → '}${e(pier)}.</strong> ${e(roadText)}
+      ${road ? link(road.url, english ? 'Transfer rates' : 'Тариф перевозчика') : ''}</p>
+      <p><strong>${english ? 'Ferry: ' : 'Паром · '}${e(route)}.</strong> ${e(ferryText)}
+      ${validParty && kids > 0 ? e(childNote) : ''} ${link(fareUrl, operator)}</p>
+      <p><strong>${english ? 'Pier to hotel.' : 'Причал → отель.'}</strong>
+      ${english ? 'Check local transportation costs.' : 'Уточните цену дороги на острове.'}</p>
+      ${subtotal ? `<p data-ferry-subtotal><strong>${english ? 'Known legs: ' : 'Известные участки: '}${e(money(subtotal, currency))}</strong>${rateSource}</p>` : ''}
+      <p>${english ? 'Enter the full round-trip cost under Transfers once you have the remaining prices.' : 'Когда уточните остальные цены, внесите полную сумму туда и обратно в раздел «Трансфер».'}</p>`;
   }
   dailyFields() {
     const tr=this.tr.bind(this);
@@ -2381,7 +2447,7 @@ class TravelBudgetCalculator {
       '<div class="tc-summary-actions"><button type="button" class="tc-button '+(primary?'tc-secondary':'tc-primary')+'" data-action="edit-trip" aria-expanded="'+this.tripOpen+'" aria-controls="'+this.id('trip')+'">'+e(tr('editTrip'))+'</button>'+primary+
       (Number(this.input.children)>0?'<button type="button" class="tc-text-button" data-action="family">'+e(tr('familyAction'))+'</button>':'')+
       (this.options.onBack?'<button type="button" class="tc-text-button" data-action="back">'+e(tr('backToOption'))+'</button>':'')+'</div>'+
-      '<div class="tc-utility-actions"><button type="button" class="tc-text-button" data-action="help">'+icon('info',15)+e(tr('helpLink'))+'</button><button type="button" class="tc-text-button" data-action="compare"'+(!current.valid?' disabled':'')+'>'+e(tr('compare'))+'</button>'+
+      '<div class="tc-utility-actions"><button type="button" class="tc-text-button" data-action="help">'+icon('info',15)+e(tr('helpLink'))+'</button><button type="button" class="tc-text-button" data-action="compare"'+(!current.valid?' disabled':'')+'>'+e(tr(this.journey?'journeyCompare':'compare'))+'</button>'+
       '<button type="button" class="tc-text-button" data-action="download"'+(!current.valid?' disabled':'')+'>'+icon('download',15)+e(tr('saveJSON'))+'</button></div>';
   }
   update() {
@@ -2398,7 +2464,11 @@ class TravelBudgetCalculator {
     visible['journey-departure']=journeyNeedsDeparture(x)||Boolean(x.departureDate);
     for (const mode of ['foodMode','transportMode','activitiesMode']) visible[mode+'-custom']=x[mode]==='custom';
     for (const node of this.root.querySelectorAll('[data-visible]')) node.hidden=!visible[node.dataset.visible];
-    for (const node of this.root.querySelectorAll('[data-family-note]')) node.hidden=!(Number(x.children)>0);
+    for (const node of this.root.querySelectorAll('[data-family-note]')) {
+      node.hidden=!(Number(x.children)>0);
+      if(this.journey&&Number(x.guests)===2&&Number(x.children)===1)node.textContent=this.tr('familyPlanningHint');
+      else node.textContent=this.tr('familyQuoteHint');
+    }
   }
   updateErrors() {
     const errors=this.result.valid?(this.result.fieldErrors||{}):this.result.errors;
@@ -2467,13 +2537,19 @@ class TravelBudgetCalculator {
       );
       if (id==='stay') {
         const line=lines[0], detail=line?.details||{}, dates=detail.observedDates||r.coverage?.observedDates||[];
-        if (detail.guideUrl && this.journey) texts[0]=this.tr('guideEstimate');
+        if (detail.guideUrl && this.journey) texts[0]=this.tr(detail.guideScope==='hotel'?'hotelStayEstimate':'areaStayEstimate');
+        if (line?.status==='research-estimate' && this.journey) texts[0]=this.tr(detail.source?.planningRange==='area'?'observedAreaPrice':'observedHotelPrice');
+        if (line?.status==='research-estimate' && detail.coverage?.profile?.cancellation==='nonrefundable') texts.push(this.tr('previewNonrefundable'));
+        if (detail.coverage?.exactStay) texts[0]=this.tr('previewExactStay');
         const periods=(detail.coverage?.months||[]).map(row=>row.period);
         if(this.hub&&allUnknown) texts[0]=this.stayMessage(r);
         if(this.config.updateStayQuote&&allUnknown&&this.input.stayMode!=='custom') texts[0]=this.tr('directStayAvailable');
         if(periods.length&&['preview-estimate','research-estimate','test-estimate'].includes(line?.status)) texts.push(periods.join(' / '));
         if (dates.length&&(!this.hub||!allUnknown)) texts.push(this.tr('checkedOn',{date:dates.map(v=>dateText(v,this.language)).join(', ')}));
-        if (line?.status==='preview-estimate') texts.push(this.tr('previewMealSummary'));
+        if (line?.status==='preview-estimate') {
+          if (detail.coverage?.profile?.cancellation==='nonrefundable') texts.push(this.tr('previewNonrefundable'));
+          if (detail.board!=='all-inclusive') texts.push(this.tr('previewMealSummary'));
+        }
         else if (line && ['custom','research-estimate','test-estimate'].includes(line.status)) texts.push(this.tr('mealPlanShort',{plan:this.tr({'room-only':'board_roomOnly',breakfast:'board_breakfast','all-inclusive':'board_all',unknown:'board_unknown'}[line.details?.board||this.input.board]||'board_unknown')}));
       }
       const source = this.root.querySelector('[data-row-source="'+id+'"]');
@@ -2502,6 +2578,7 @@ class TravelBudgetCalculator {
   }
   selectedLodgingRecords() {
     const data=this.lodgingData?.dataset||this.lodgingData;
+    if (this.result?.lodgingCoverage?.exactStay) return this.result.lodgingCoverage.months;
     const checkout=Date.parse(String(this.input.checkOut)+'T00:00:00Z');
     if(!Number.isFinite(checkout))return [];
     const lastPaidMonth=new Date(checkout-86400000).toISOString().slice(0,7);
@@ -2543,7 +2620,8 @@ class TravelBudgetCalculator {
       if(this.hub&&!r){node.innerHTML='<p class="tc-hint">'+e(this.stayMessage(null))+'</p>';return;}
     }
     if (line?.details?.guideUrl && this.journey) {
-      node.innerHTML='<p class="tc-hint">'+e(tr('guideEstimateNote'))+' <a href="'+e(line.details.guideUrl)+'" target="_blank" rel="noopener">'+e(tr('guideEstimateSource'))+'</a></p>';
+      node.innerHTML='<p class="tc-hint">'+e(tr('journeyGuideNote'))+' <a href="'+e(line.details.guideUrl)+'" target="_blank" rel="noopener">'+e(tr('guideEstimateSource'))+'</a></p>'+
+        (line.details.guideBoard==='all-inclusive'?'<p class="tc-hint">'+e(tr('journeyGuideMeals'))+'</p>':'');
       return;
     }
     if (this.input.stayMode==='custom') {
@@ -2553,7 +2631,7 @@ class TravelBudgetCalculator {
     }
     const coverage=r?.lodgingCoverage || r?.coverage || line?.details?.coverage;
     if(this.journey&&this.config.directStayBooking&&!coverage?.coveredNights){node.textContent='';return;}
-    let content='<p class="tc-hint">'+e(tr(this.dataMode==='preview'?'previewProfile':'researchProfile'))+'</p>';
+    let content='<p class="tc-hint">'+e(tr(this.journey?(Number(this.input.children)===1?'familyObservedProfile':'coupleObservedProfile'):this.dataMode==='preview'?'previewProfile':'researchProfile'))+'</p>';
     if (!line || line.status==='unknown') {
       content+='<p class="tc-notice">'+e(this.hub?this.stayMessage(r):tr('noLodgingRate'))+'</p>';
       if(this.hub) content+='<button type="button" class="tc-button tc-secondary" data-action="own-stay-price">'+e(tr('enterStayPrice'))+'</button>';
@@ -2564,7 +2642,7 @@ class TravelBudgetCalculator {
       content+='<p class="tc-hint">'+e(tr('coveredNights',{covered:coverage.coveredNights??0,total:coverage.totalNights??r.nights}))+'</p>';
       if (!this.hub&&coverage.uncoveredNights>0) content+='<p class="tc-notice">'+e(tr('unknownNights',{missing:coverage.uncoveredNights,total:coverage.totalNights}))+'</p>';
     }
-    if (this.dataMode==='preview' && this.options.context!=='hub') content+='<p class="tc-notice">'+e(tr('previewCaveat'))+'</p>';
+    if (this.dataMode==='preview' && this.options.context!=='hub') content+='<p class="tc-notice">'+e(tr(coverage?.exactStay?'previewExactStayNote':'previewCaveat'))+'</p>';
     if(!this.hub||coverage?.coveredNights>0&&this.input.stayMode==='estimate') content+=this.observationHTML();
     if (line && ['research-estimate','preview-estimate','test-estimate','partial'].includes(line.status)) content+='<p class="tc-hint">'+e(tr('taxesIncludedResearch'))+'</p>';
     if (r && r.nights!==7 && line && line.status!=='unknown') content+='<p class="tc-hint">'+e(tr('extrapolated'))+'</p>';
@@ -2632,7 +2710,7 @@ class TravelBudgetCalculator {
     const tr=this.tr.bind(this), data=this.lodgingData?.dataset||this.lodgingData;
     const links=Object.values((this.config.stayLinks||createStayLinks)({area:this.input.area,language:this.language}));
     return '<section><h3>'+e(tr('helpStartTitle'))+'</h3><p>'+e(tr('helpStart'))+'</p><button class="tc-button tc-secondary" type="button" data-action="help-edit">'+e(tr('editTrip'))+'</button></section>'+
-      '<section><h3>'+e(tr('helpRatesTitle'))+'</h3><p>'+e(tr(this.dataMode==='preview'?'helpRatesPreview':'helpRatesPublic'))+'</p><p>'+e(tr(this.dataMode==='preview'?'previewProfile':'researchProfile'))+'</p>'+this.observationHTML()+'<p>'+e(tr('observationExpiry'))+'</p></section>'+
+      '<section><h3>'+e(tr('helpRatesTitle'))+'</h3><p>'+e(tr(this.journey?'journeyRatesHelp':this.dataMode==='preview'?'helpRatesPreview':'helpRatesPublic'))+'</p>'+(!this.journey?'<p>'+e(tr(this.dataMode==='preview'?'previewProfile':'researchProfile'))+'</p>':'')+this.observationHTML()+'<p>'+e(tr('observationExpiry'))+'</p></section>'+
       '<section><h3>'+e(tr('helpSumTitle'))+'</h3><p>'+e(tr(this.hub?'helpSumHub':'helpSum'))+'</p><p>'+e(tr('helpDeposit'))+'</p></section>'+
       '<section><h3>'+e(tr('helpRefineTitle'))+'</h3><p>'+e(tr('helpRefine'))+'</p><p>'+e(tr('familyNote'))+'</p><div class="tc-stay-actions">'+links.map(link=>'<a class="tc-button tc-secondary" href="'+e(link.url)+'" target="_blank" rel="noopener noreferrer" data-external>'+e(link.label||link.name||link.provider)+'</a>').join('')+'</div><p class="tc-hint">'+e(tr('providerNote'))+'</p></section>'+
       '<section><h3>'+e(tr('helpVersionsTitle'))+'</h3><p>'+e(tr('helpVersions'))+'</p><dl class="tc-version-grid"><dt>'+e(tr('engineVersion'))+'</dt><dd>'+e(this.config.calculationVersion)+'</dd><dt>'+e(tr('datasetVersion'))+'</dt><dd>'+e(data?.datasetVersion||this.result?.metadata?.lodgingDatasetVersion||'—')+'</dd><dt>'+e(tr('buildDate'))+'</dt><dd>'+e(dateText(this.config.releaseDate,this.language))+'</dd></dl><p>'+e(tr('statusPerCategory'))+'</p><p class="tc-hint">USD/CAD · '+e(this.config.fx.source)+' · '+e(dateText(this.config.fx.date,this.language))+'</p></section>'+

@@ -25,15 +25,16 @@ const districtTransfers = {
 };
 const playaTransportAreas = new Set(['playacar', 'playa-inland']);
 const paradiseRates = 'https://www.paradisetransfers.com/rates.html';
-const ultramarRates = 'https://www.ultramarferry.com/es/rutas-y-horarios';
+const ultramarRates = 'https://www.ultramarferry.com/es/tarifas';
+// Indicative daily averages for both currencies from the same Bank of Canada observation.
+const transferMxnFx = { date: '2026-12-21', cadPerPeso: 0.07213, cadPerDollar: 1.4394 };
 const islandFerries = {
   holbox: {
     pier: 'Чикила́',
     route: 'Чикила́ → Хольбош',
     operator: 'Holbox Express',
-    fareUrl: 'https://www.holboxexpressferry.com/es/fares-departures',
+    fareUrl: 'https://www.holboxexpressferry.com/es',
     adultReturn: 660,
-    childReturn: 340,
     childNote: 'У Holbox Express детская категория зависит от возраста и роста. Проверьте её перед покупкой.',
     english: {
       pier: 'Chiquilá', route: 'Chiquilá to Holbox',
@@ -49,8 +50,6 @@ const islandFerries = {
     route: 'Пуэрто-Хуарес → Исла-Мухерес',
     operator: 'Ultramar',
     fareUrl: ultramarRates,
-    adultReturn: 798,
-    childReturn: 578,
     childNote: 'У Ultramar детская категория зависит от роста. Проверьте её перед покупкой.',
     english: {
       pier: 'Puerto Juárez', route: 'Puerto Juárez to Isla Mujeres',
@@ -66,13 +65,10 @@ const islandFerries = {
     route: 'Плая-дель-Кармен → Косумель',
     operator: 'Ultramar',
     fareUrl: ultramarRates,
-    adultReturn: 840,
-    childReturn: 680,
     childNote: 'У Ultramar детская категория зависит от роста.',
-    fareNote: 'В форме покупки проверьте итог со сборами.',
     english: {
       pier: 'Playa del Carmen', route: 'Playa del Carmen to Cozumel',
-      childNote: 'Ultramar bases child fares on height.', fareNote: 'Check the total with fees at checkout.',
+      childNote: 'Ultramar bases child fares on height.',
     },
     ground: {
       CUN: { fares: [[7, 218.08]], url: 'https://canadatransfers.com/transfers-rate/cancun-airport/playa-del-carmen' },
@@ -96,7 +92,7 @@ export function journeyBudgetDestination(config, { id, name }) {
     return [language, { ...existing, area: { ...existing?.area, [id]: name } }];
   }));
   const island = id === 'holbox' ? id : id.startsWith('isla-mujeres-') ? 'isla-mujeres' : id.startsWith('cozumel-') ? 'cozumel' : '';
-  return { ...config, areas: { [id]: area }, labels, transfers, ferry: islandFerries[island] };
+  return { ...config, areas: { [id]: area }, labels, transfers, ferry: islandFerries[island], transferMxnFx };
 }
 
 function flightSources(budgets, variantId) {
@@ -117,9 +113,13 @@ function copyQuote(input, source, category, priceField, fields) {
   return copy;
 }
 
-export function initialBudgetInput({ draft, variantId, previous, area, destination, board, prefillVersion, hasSnapshot, engine }) {
+export function initialBudgetInput({ draft, variantId, previous, area, destination, mealPlanReviewed, prefillVersion, hasSnapshot, engine }) {
   const shared = draft.budgetTrip || {};
   const previousSettings = { ...previous };
+  // Earlier Journey drafts could inherit a meal plan from the district.
+  if (!mealPlanReviewed && (previousSettings.stayMode !== 'custom' || !previousSettings.quoteContexts?.stay)) {
+    delete previousSettings.board;
+  }
   const district = destination.areas[area];
   const localCosts = ['transfer', 'food', 'transport', 'activities'];
   // Earlier drafts opened these districts with all four costs unset. Keep any entered local costs or choices.
@@ -139,7 +139,7 @@ export function initialBudgetInput({ draft, variantId, previous, area, destinati
     departureAirport: 'OTHER', departureDate: '', checkIn: '', checkOut: '', transferMode: 'unknown',
     ...(district.manualPricing ? { stayMode: destination.planningStay ? 'estimate' : 'unknown', feesMode: 'unknown' } : {}),
     ...(Number.isFinite(district.transportFactor) ? {} : { transportMode: 'unknown' }),
-    ...(board ? { board } : {}),
+    board: 'unknown',
     ...previousSettings, ...shared, currency: previousSettings.currency || shared.currency || destination.baseCurrency, area,
   }, destination);
 
@@ -170,11 +170,11 @@ export function initialBudgetInput({ draft, variantId, previous, area, destinati
 
   const arrivalGap = engine.calendarDaysBetween(input.departureDate, input.checkIn);
   if (!Object.hasOwn(previousSettings, 'flightMode') && input.flightMode === 'unknown'
-      && Number(input.children) === 0 && (destination.journeyFlightEstimate
+      && (destination.journeyFlightEstimate
         || (arrivalGap >= 0 && arrivalGap <= 2 && destination.flightRanges[input.arrivalAirport]?.[input.departureAirport]))) {
     input.flightMode = 'estimate';
   }
-  if (!Object.hasOwn(previousSettings, 'transferMode') && Number(input.children) === 0
+  if (!Object.hasOwn(previousSettings, 'transferMode')
       && destination.transfers[input.arrivalAirport]?.[area]?.private) {
     input.transferMode = 'private';
   }

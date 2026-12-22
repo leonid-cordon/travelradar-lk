@@ -253,6 +253,7 @@ function mount(root) {
     button.setAttribute('aria-disabled', String(saved));
     button.textContent = saved ? copy.districtSaved : copy.saveDistrict;
     scope.querySelector('[data-variant-feedback]').textContent = '';
+    scope.querySelector('[data-mj-after-save]').hidden = true;
   }
 
   function renderResults() {
@@ -414,6 +415,8 @@ function mount(root) {
     root.querySelectorAll('[data-district-area]').forEach(syncSaveButton);
     syncPlanNavigation();
     feedback.textContent = (stored ? copy.variantSaved : copy.savedInSession)(variantLabel(variant));
+    scope.querySelector('[data-mj-keep-browsing]').textContent = mode === 'direct' ? copy.chooseAnotherArea : copy.keepComparing;
+    scope.querySelector('[data-mj-after-save]').hidden = false;
   }
 
   function editHotel(input) {
@@ -496,6 +499,25 @@ function mount(root) {
   });
 
   layout.addEventListener('click', event => {
+    const savedHotel = event.target.closest('[data-mj-saved-hotel]');
+    if (savedHotel) {
+      const area = savedHotel.closest('[data-district-area]').dataset.districtArea;
+      browseMode = mode;
+      activeSavedArea = area;
+      switchMode('plan', false);
+      const card = [...planList.querySelectorAll('[data-result]')].find(item => item.dataset.result === area);
+      const editor = card.querySelector('[data-hotel-editor]');
+      editor.open = true;
+      const summary = editor.querySelector('summary');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+      return;
+    }
+    if (event.target.closest('[data-mj-keep-browsing]')) {
+      const next = mode === 'direct' ? areaSelect : resultList.querySelector('[data-save-district][aria-disabled="false"]');
+      (next || guidedButton).focus();
+      return;
+    }
     const preview = event.target.closest('[data-mj-preview], [data-mj-thumbnail]');
     if (preview) {
       showPlacePreview(preview, event);

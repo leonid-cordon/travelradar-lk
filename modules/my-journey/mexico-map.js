@@ -18,9 +18,9 @@ const mapLocale = {
   'NavigationControl.ZoomIn': 'Увеличить',
   'NavigationControl.ZoomOut': 'Уменьшить',
   'AttributionControl.ToggleAttribution': 'Источники карты',
-  'ScrollZoomBlocker.CtrlMessage': 'Масштаб: Ctrl и колёсико мыши',
-  'ScrollZoomBlocker.CmdMessage': 'Масштаб: ⌘ и колёсико мыши',
-  'TouchPanBlocker.Message': 'Перемещайте карту двумя пальцами',
+  'CooperativeGesturesHandler.WindowsHelpText': 'Для масштаба удерживайте Ctrl и прокручивайте колесо мыши',
+  'CooperativeGesturesHandler.MacHelpText': 'Для масштаба удерживайте ⌘ и прокручивайте колесо мыши',
+  'CooperativeGesturesHandler.MobileHelpText': 'Перемещайте карту двумя пальцами',
 };
 
 export function createTripMap(panel) {

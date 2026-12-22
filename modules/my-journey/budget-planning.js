@@ -1,6 +1,6 @@
 import { intlLocale, language } from './locale.js';
 
-const guide = name => `https://travelradarlk.com/en/content/${name}`;
+const guide = name => `https://travelradarlk.com/${language === 'ru' ? 'ru' : 'en'}/content/${name}`;
 
 const cancunBudget = guide('cancun-budget-2026');
 const cancunHotels = guide('best-budget-mid-range-hotels-cancun-hotel-zone');
@@ -53,7 +53,7 @@ export function journeyStayGuide(area, hotel) {
   const record = comparable || (Object.hasOwn(districts, area) ? districts[area] : null);
   if (!record) return null;
   const [low, high, url, board] = record;
-  return { range: [low, (low + high) / 2, high], url, board };
+  return { range: [low, (low + high) / 2, high], url, board, scope: comparable ? 'hotel' : 'area' };
 }
 
 export function journeyBudgetExample(lodging, flightRange) {

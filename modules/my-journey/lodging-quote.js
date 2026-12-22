@@ -52,6 +52,13 @@ export function hotelBooking(hotel, input) {
     });
     return { url: site.href, withTrip: true };
   }
+  if (query && hotel.bookingSite === 'hotel-caribe' && query.guests === 2) {
+    const hotelDate = value => new Date(value).toUTCString().slice(5, 16).replaceAll(' ', '-');
+    site.search = new URLSearchParams({
+      check_in: hotelDate(query.checkIn), check_out: hotelDate(query.checkOut),
+    });
+    return { url: site.href, withTrip: true };
+  }
   if (query && hotel.liveLodgingQuote) {
     site.search = new URLSearchParams({
       checkin: query.checkIn, checkout: query.checkOut, adults: String(query.guests), children: '0',

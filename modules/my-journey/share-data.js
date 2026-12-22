@@ -52,6 +52,8 @@ function estimateFields(value) {
     complete: !unknown.length, empty: value.total === 0, unknown, recheck, input,
     metadata: {
       assessedAt: new Date(assessed).toISOString(), containsDemo: value.metadata.containsDemo === true,
+      containsResearch: value.metadata.containsResearch === true || value.metadata.containsPreview === true,
+      ...(value.metadata.referenceChildAge === 7 && input.children === 1 ? { referenceChildAge: 7 } : {}),
       calculationVersion: typeof calculationVersion === 'string' && /^[\w.-]{1,40}$/.test(calculationVersion) ? calculationVersion : null,
       lodgingDatasetVersion: typeof lodgingDatasetVersion === 'string' && /^[\w.-]{1,80}$/.test(lodgingDatasetVersion) ? lodgingDatasetVersion : null,
     },
@@ -84,7 +86,7 @@ export function shareDraftData(draft, variants) {
     trip: tripFields(draft.budgetTrip),
     variants: variants.map(variant => {
       const estimate = draft.budgets?.[`${variant.area}:${variant.hotel}`]?.snapshot;
-      return { ...variant, estimate: estimate?.metadata?.containsPreview ? null : estimateFields(estimate) };
+      return { ...variant, estimate: estimateFields(estimate) };
     }),
   });
 }

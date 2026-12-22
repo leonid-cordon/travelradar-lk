@@ -75,7 +75,8 @@ export async function mountSharedPlan(root, code) {
     const shared = sharedPlanData(plan);
     if (!shared) throw new Error('invalid plan');
     const { trip, variants } = shared;
-    const tripMarkup = trip ? `<p class="mj-shared-trip"><strong>${dateFormat.formatRange(new Date(trip.checkIn), new Date(trip.checkOut))}</strong> · ${copy.budget.group(trip.guests, trip.children, trip.rooms)}</p>` : '';
+    const familyExample = variants.some(variant => variant.estimate?.metadata?.referenceChildAge === 7);
+    const tripMarkup = trip ? `<p class="mj-shared-trip"><strong>${dateFormat.formatRange(new Date(trip.checkIn), new Date(trip.checkOut))}</strong> · ${copy.budget.group(trip.guests, trip.children, trip.rooms)}${familyExample ? ` · ${copy.budget.familyExample}` : ''}</p>` : '';
     content.innerHTML = `${tripMarkup}<div class="mj-shared-variants">${variants.map(variant => variantMarkup(variant, trip)).join('')}</div>`;
     content.hidden = false;
     status.hidden = true;

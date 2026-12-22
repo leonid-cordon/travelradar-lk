@@ -1,0 +1,1648 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "mj-jan-feb-2027-2026-12-22",
+  "childAge": 7,
+  "hotels": {
+    "hyatt-ziva-cancun": [],
+    "krystal-cancun": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-krystal-cancun-2026-12-21",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-21",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "refundable",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 17429,
+            "midCents": 17450,
+            "highCents": 17471,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          },
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 20429,
+            "midCents": 20571,
+            "highCents": 20714,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          }
+        ],
+        "caveat": "Ориентир по наблюдениям для выбранного отеля. Проверьте стоимость и отмену на свои даты у отеля.",
+        "planningRange": "hotel"
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-krystal-cancun-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 17429,
+            "midCents": 17450,
+            "highCents": 17471,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              },
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              }
+            ]
+          },
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 21457,
+            "midCents": 21607,
+            "highCents": 21757,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "emporio-cancun": [],
+    "ambiance-suites-cancun": [],
+    "ibis-cancun-centro": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-ibis-cancun-centro-2026-12-21",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-21",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "refundable",
+          "currency": "USD",
+          "boardConfirmed": true
+        },
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 6106,
+            "midCents": 6106,
+            "highCents": 6106,
+            "observedOn": "2026-12-21",
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          },
+          {
+            "area": "cancun-downtown",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 6106,
+            "midCents": 6735,
+            "highCents": 7364,
+            "observedOn": "2026-12-21",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          }
+        ],
+        "caveat": "Отель показал цены в EUR. Ориентир пересчитан по справочному курсу ЕЦБ. Фактическую сумму и валюту оплаты проверьте у отеля.",
+        "planningRange": "hotel"
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-ibis-cancun-centro-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 6158,
+            "midCents": 6158,
+            "highCents": 6158,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-fives-downtown": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-the-fives-downtown-2026-12-15",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "refundable",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 16812,
+            "midCents": 17313,
+            "highCents": 17814,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 14461,
+            "midCents": 15906,
+            "highCents": 17352,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          }
+        ],
+        "caveat": "Ориентир по наблюдениям для выбранного отеля. Проверьте стоимость и отмену на свои даты у отеля.",
+        "planningRange": "hotel"
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-the-fives-downtown-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 18022,
+            "midCents": 18523,
+            "highCents": 19024,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 15369,
+            "midCents": 16360,
+            "highCents": 17352,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "aloft-playa": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-aloft-playa-2026-12-15",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "refundable",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 15457,
+            "midCents": 15907,
+            "highCents": 16357,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 12443,
+            "midCents": 12914,
+            "highCents": 13386,
+            "observedOn": "2026-12-15",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          }
+        ],
+        "caveat": "Ориентир по наблюдениям для выбранного отеля. Проверьте стоимость и отмену на свои даты у отеля.",
+        "planningRange": "hotel"
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-aloft-playa-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 15457,
+            "midCents": 15907,
+            "highCents": 16357,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 12443,
+            "midCents": 12914,
+            "highCents": 13386,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "una-vida-tulum": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-una-vida-tulum-2026-12-22",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "tulum-town",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 15956,
+            "midCents": 16230,
+            "highCents": 16503,
+            "observedOn": "2026-12-22",
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-11",
+                "checkOut": "2027-01-18"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2
+          },
+          {
+            "area": "tulum-town",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 14980,
+            "midCents": 15086,
+            "highCents": 16882,
+            "observedOn": "2026-12-22",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-08"
+              },
+              {
+                "checkIn": "2027-02-15",
+                "checkOut": "2027-02-22"
+              },
+              {
+                "checkIn": "2027-02-22",
+                "checkOut": "2027-03-01"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 3
+          }
+        ],
+        "caveat": "Monthly observations for the nonrefundable Holiday Warm-Up NR rate in a Tropical + Terrace room.",
+        "planningRange": "hotel"
+      }
+    ],
+    "mimosa-tulum": [],
+    "la-zebra-tulum": [],
+    "la-valise-tulum": [],
+    "kimpton-aluna-tulum": [],
+    "copal-tulum": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-copal-tulum-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "tulum-aldea",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 16888,
+            "midCents": 25915,
+            "highCents": 34941,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-copal-tulum-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "tulum-aldea",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 18519,
+            "midCents": 27778,
+            "highCents": 37038,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dreams-playa-mujeres": [],
+    "excellence-playa-mujeres": [],
+    "majestic-elegance-costa-mujeres": [],
+    "catalonia-grand-costa-mujeres": [],
+    "iberostar-waves-tucan": [],
+    "viva-maya-playacar": [],
+    "hotel-plaza-playa": [],
+    "hotel-12-bees-playa": [],
+    "hacienda-morelos": [],
+    "amar-inn-puerto-morelos": [],
+    "fairmont-mayakoba": [],
+    "banyan-tree-mayakoba": [],
+    "hotel-akumal-caribe": [],
+    "secrets-akumal": [],
+    "na-balam": [],
+    "ixchel-beach-hotel": [],
+    "posada-del-mar-isla-mujeres": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-posada-del-mar-isla-mujeres-2026-12-22",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "refundable",
+          "currency": "USD",
+          "boardConfirmed": true
+        },
+        "rates": [
+          {
+            "area": "isla-mujeres-centro",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 17538,
+            "midCents": 17538,
+            "highCents": 17538,
+            "observedOn": "2026-12-22",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-08",
+                "checkOut": "2027-02-15"
+              },
+              {
+                "checkIn": "2027-02-15",
+                "checkOut": "2027-02-22"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2,
+            "mealEvidence": {
+              "roomOnly": 2,
+              "unspecified": 0,
+              "examples": []
+            }
+          }
+        ],
+        "caveat": "Flexible room-only totals include VAT, lodging tax, and the city tax paid at the hotel.",
+        "planningRange": "hotel"
+      }
+    ],
+    "rocamar-isla-mujeres": [],
+    "casa-las-tortugas-holbox": [],
+    "villas-flamingos-holbox": [],
+    "casa-mexicana-cozumel": [],
+    "hotel-caribe-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mx-lodging-planning-hotel-caribe-cozumel-2026-12-22",
+        "scope": "public",
+        "publicationStatus": "confirmed",
+        "sourceKind": "hotel-direct",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "refundable",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "cozumel-san-miguel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 4961,
+            "midCents": 4961,
+            "highCents": 4961,
+            "observedOn": "2026-12-22",
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-08"
+              },
+              {
+                "checkIn": "2027-02-08",
+                "checkOut": "2027-02-15"
+              }
+            ],
+            "hotelCount": 1,
+            "observationCount": 2
+          }
+        ],
+        "caveat": "Standard Rate totals in MXN converted at the December 21, 2026 Bank of Canada reference rate.",
+        "planningRange": "hotel"
+      }
+    ],
+    "zel-cozumel": [],
+    "westin-cozumel": [],
+    "iberostar-waves-cozumel": [],
+    "allegro-cozumel": []
+  },
+  "areas": {
+    "cancun-hotel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-cancun-hotel-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 8780,
+            "midCents": 17812,
+            "highCents": 23200,
+            "observedOn": "2026-12-15",
+            "hotelCount": 4,
+            "observationCount": 8,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              },
+              {
+                "checkIn": "2027-01-11",
+                "checkOut": "2027-01-18"
+              }
+            ]
+          },
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 7836,
+            "midCents": 19054,
+            "highCents": 23200,
+            "observedOn": "2026-12-15",
+            "hotelCount": 4,
+            "observationCount": 8,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              },
+              {
+                "checkIn": "2027-02-20",
+                "checkOut": "2027-02-27"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-cancun-hotel-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 8780,
+            "midCents": 17812,
+            "highCents": 23200,
+            "observedOn": "2026-12-15",
+            "hotelCount": 4,
+            "observationCount": 8,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              },
+              {
+                "checkIn": "2027-01-11",
+                "checkOut": "2027-01-18"
+              }
+            ]
+          },
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 7836,
+            "midCents": 19569,
+            "highCents": 23200,
+            "observedOn": "2026-12-15",
+            "hotelCount": 4,
+            "observationCount": 8,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              },
+              {
+                "checkIn": "2027-02-20",
+                "checkOut": "2027-02-27"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cancun-downtown": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-cancun-downtown-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 3464,
+            "midCents": 7315,
+            "highCents": 11143,
+            "observedOn": "2026-12-15",
+            "hotelCount": 8,
+            "observationCount": 16,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "cancun-downtown",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 6364,
+            "midCents": 8512,
+            "highCents": 13343,
+            "observedOn": "2026-12-15",
+            "hotelCount": 4,
+            "observationCount": 8,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-cancun-downtown-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 6083,
+            "midCents": 9709,
+            "highCents": 13146,
+            "observedOn": "2026-12-15",
+            "hotelCount": 8,
+            "observationCount": 15,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "cancun-downtown",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 7387,
+            "midCents": 12206,
+            "highCents": 17889,
+            "observedOn": "2026-12-15",
+            "hotelCount": 3,
+            "observationCount": 6,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              },
+              {
+                "checkIn": "2027-02-14",
+                "checkOut": "2027-02-21"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "playa": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-playa-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 9290,
+            "midCents": 11686,
+            "highCents": 17814,
+            "observedOn": "2026-12-15",
+            "hotelCount": 5,
+            "observationCount": 10,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 8600,
+            "midCents": 12914,
+            "highCents": 17352,
+            "observedOn": "2026-12-15",
+            "hotelCount": 3,
+            "observationCount": 6,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-playa-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "playa",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 11229,
+            "midCents": 15907,
+            "highCents": 19024,
+            "observedOn": "2026-12-15",
+            "hotelCount": 3,
+            "observationCount": 6,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "playa",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 9686,
+            "midCents": 12914,
+            "highCents": 17352,
+            "observedOn": "2026-12-15",
+            "hotelCount": 3,
+            "observationCount": 6,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              },
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tulum-town": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-town-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "tulum-town",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 6775,
+            "midCents": 9377,
+            "highCents": 11075,
+            "observedOn": "2026-12-15",
+            "hotelCount": 2,
+            "observationCount": 3,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-08",
+                "checkOut": "2027-01-15"
+              },
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-town-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "tulum-town",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 15457,
+            "midCents": 19017,
+            "highCents": 24093,
+            "observedOn": "2026-12-15",
+            "hotelCount": 2,
+            "observationCount": 4,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tulum-beach": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-beach-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "tulum-beach",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 12561,
+            "midCents": 39935,
+            "highCents": 64889,
+            "observedOn": "2026-12-15",
+            "hotelCount": 3,
+            "observationCount": 6,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-beach-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "tulum-beach",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 53654,
+            "midCents": 59271,
+            "highCents": 64889,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tulum-aldea": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-aldea-couple-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "tulum-aldea",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 16888,
+            "midCents": 25915,
+            "highCents": 34941,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-tulum-aldea-family-2026-12-15",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-15",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "rates": [
+          {
+            "area": "tulum-aldea",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 18519,
+            "midCents": 27778,
+            "highCents": 37038,
+            "observedOn": "2026-12-15",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              },
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "playa-mujeres": [],
+    "costa-mujeres": [],
+    "playacar": [],
+    "playa-inland": [],
+    "puerto-morelos": [],
+    "mayakoba": [],
+    "akumal-bay": [],
+    "isla-mujeres-norte": [],
+    "isla-mujeres-centro": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-isla-mujeres-centro-couple-2026-12-22",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "isla-mujeres-centro",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 17538,
+            "midCents": 17538,
+            "highCents": 17538,
+            "observedOn": "2026-12-22",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-08",
+                "checkOut": "2027-02-15"
+              },
+              {
+                "checkIn": "2027-02-15",
+                "checkOut": "2027-02-22"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "holbox": [],
+    "cozumel-san-miguel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-cozumel-san-miguel-couple-2026-12-22",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "planningRange": "area",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 0,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD"
+        },
+        "rates": [
+          {
+            "area": "cozumel-san-miguel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 4961,
+            "midCents": 4961,
+            "highCents": 4961,
+            "observedOn": "2026-12-22",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          },
+          {
+            "area": "cozumel-san-miguel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 4961,
+            "midCents": 4961,
+            "highCents": 4961,
+            "observedOn": "2026-12-22",
+            "hotelCount": 1,
+            "observationCount": 2,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-08"
+              },
+              {
+                "checkIn": "2027-02-08",
+                "checkOut": "2027-02-15"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cozumel-north": [],
+    "cozumel-south": []
+  }
+}

@@ -3,7 +3,8 @@ import { getHotel } from './mexico-hotels.js';
 import { copy, intlLocale, language } from './locale.js';
 import { budgetTripFields, initialBudgetInput, journeyBudgetDestination, journeyPrefillVersion } from './budget-input.js';
 import { journeyBudgetExample, journeyStayGuide } from './budget-planning.js';
-import { createLodgingQuoteView, hotelBooking, previewLodgingEstimate, previewLodgingQuotesAvailable } from './lodging-quote.js';
+import { createLodgingQuoteView, hotelBooking, previewLodgingQuotesAvailable } from './lodging-quote.js';
+import { journeyLodgingProfiles } from './lodging-catalog.js';
 
 const words = copy.budget;
 const formatDate = new Intl.DateTimeFormat(intlLocale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -56,8 +57,10 @@ export function snapshotSummary(snapshot, trip) {
     <p>${datesText}${datesText ? ' · ' : ''}${words.group(Number(snapshot.adults), Number(snapshot.children), Number(snapshot.rooms))}</p>
     ${unknown ? `<p class="mj-budget-gap"><strong>${words.open}</strong> ${unknown}</p>` : ''}
     ${recheck ? `<p class="mj-budget-gap"><strong>${words.recheck}</strong> ${recheck}</p>` : ''}
-    ${snapshot.metadata?.containsDemo ? `<p>${words.demo}</p>` : ''}
+    ${snapshot.metadata?.containsDemo || snapshot.metadata?.containsResearch ? `<p>${words.demo}</p>` : ''}
     ${snapshot.metadata?.containsPreview ? `<p>${words.localEstimate}</p>` : ''}
+    ${snapshot.breakdown?.stay?.details?.guideUrl && snapshot.breakdown?.food?.details?.coverageFraction > 0
+      ? `<p class="mj-budget-gap">${words.mealsRecheck}</p>` : ''}
     ${tripChanged ? `<p class="mj-budget-gap">${words.tripChanged}</p>` : ''}`;
 }
 
@@ -148,36 +151,51 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
     dialog.scrollTop = 0;
 
     try {
-      const [, canCheckPrice, preview] = await Promise.all([
+      const [, canCheckPrice, profiles] = await Promise.all([
         loadBudgetAssets(),
         hotel?.liveLodgingQuote && previewLodgingQuotesAvailable(),
-        previewLodgingEstimate(hotel),
+        journeyLodgingProfiles(hotel, district.id),
       ]);
       if (active !== session || !dialog.open) return;
       const engine = window.TravelRadarBudget;
       const destination = { ...journeyBudgetDestination(engine.mexicoConfig, district) };
       destination.planningStay = journeyStayGuide(district.id, hotel);
       destination.journeyFlightEstimate = true;
-      const validated = preview?.scope === 'internal-preview' && engine.validateLodgingDataset(preview, { mode: 'preview' });
-      const previewDataset = validated?.valid && validated.dataset.rates.some(rate => rate.area === variant.area)
+      const selectedProfile = profiles.find(data => data.stayProfile.children === Number(draft.budgetTrip?.children || 0));
+      const validated = selectedProfile && engine.validateLodgingDataset(selectedProfile);
+      const selectedDataset = validated?.valid && (validated.dataset.rates.some(rate => rate.area === variant.area)
+          || validated.dataset.exactStays?.some(stay => stay.area === variant.area))
         ? validated.dataset : undefined;
-      if (previewDataset) {
+      if (selectedDataset) {
         if (destination.areas[variant.area].manualPricing) {
           destination.areas = {
             ...destination.areas,
             [variant.area]: { ...destination.areas[variant.area], manualPricing: false },
           };
         }
-        const inclusive = previewDataset.stayProfile.boardConfirmed === true && previewDataset.stayProfile.board === 'all-inclusive';
+        const inclusive = selectedDataset.stayProfile.boardConfirmed === true && selectedDataset.stayProfile.board === 'all-inclusive';
+        const nonRefundable = selectedDataset.stayProfile.cancellation === 'nonrefundable';
+        const variesByMonth = hotel?.id === 'posada-del-mar-isla-mujeres';
+        const priceCurrency = { 'hotel-caribe': 'MXN', 'accor-ibis-centro': 'EUR' }[hotel?.bookingSite];
         destination.messages = { en: {
           monthlyEstimate: 'Monthly lodging estimate',
-          previewCaveat: 'This estimate is based on rates observed for this hotel. Confirm the final price and cancellation terms for your dates.',
-          ...(inclusive ? { previewProfile: 'The all-inclusive rate covers two adults in one room, with meals.' } : {}),
+          previewCaveat: priceCurrency ? `This estimate converts rates quoted in ${priceCurrency}. Check the total and cancellation terms for your dates with the hotel.`
+            : 'This estimate is based on rates observed for this hotel. Confirm the final price and cancellation terms for your dates.',
+          ...(inclusive ? { previewProfile: 'The all-inclusive rate covers two adults in one room, with meals.' } : nonRefundable ? {
+            previewProfile: 'Nonrefundable promotional rate for two adults in one room. Meals are budgeted separately.',
+          } : variesByMonth ? {
+            previewProfile: 'Flexible rates without meals for two adults in one room. The room category can vary by month.',
+          } : {}),
         }, ru: {
           monthlyEstimate: 'Ориентир за месяц',
-          previewCaveat: previewDataset.caveat || 'Ориентир по наблюдениям для выбранного отеля. Проверьте стоимость и отмену на свои даты у отеля.',
+          previewCaveat: priceCurrency ? `Ориентир пересчитан из ${priceCurrency}. Проверьте цену и условия отмены на свои даты у отеля.`
+            : 'Ориентир по наблюдениям для выбранного отеля. Проверьте цену и условия отмены на свои даты.',
           ...(inclusive ? {
             previewProfile: 'Два взрослых, один номер. Питание входит в тариф «Всё включено».',
+          } : nonRefundable ? {
+            previewProfile: 'Невозвратный тариф по акции, на двоих в одном номере. Питание считается отдельно.',
+          } : variesByMonth ? {
+            previewProfile: 'Гибкие тарифы без питания на двоих в одном номере. Категория номера может отличаться по месяцам.',
           } : {}),
         } };
       }
@@ -187,12 +205,14 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
         };
       }
       const updateExample = input => {
-        const knownRoute = destination.flightRanges[input.arrivalAirport]?.[input.departureAirport];
-        example.hidden = !example.innerHTML || Boolean(
-          input.checkIn && input.checkOut && input.departureDate && knownRoute && Number(input.children) === 0
-        );
+        const hasTrip = Boolean(input.checkIn || input.checkOut || input.departureDate)
+          || input.departureAirport !== 'OTHER' || input.arrivalAirport !== 'CUN'
+          || Number(input.guests) !== 2 || Number(input.children) !== 0 || Number(input.rooms) !== 1
+          || input.currency !== destination.baseCurrency;
+        example.hidden = !example.innerHTML || hasTrip;
       };
       if (hotel) destination.directStayBooking = input => hotelBooking(hotel, input);
+      destination.journeyLodgingProfiles = profiles;
       if (canCheckPrice) {
         session.lodgingQuote = createLodgingQuoteView(hotel.id, () => session.adapter.getCalculator(), engine);
         destination.updateStayQuote = session.lodgingQuote.update;
@@ -201,7 +221,7 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
         element: editor,
         language,
         destination,
-        lodgingData: previewDataset,
+        lodgingData: selectedDataset || null,
         ratesUrl: new URL('./budget/lodging-rates-2027.json', import.meta.url).href,
         host: {
           onDraft({ variantId, input }) {
@@ -210,7 +230,7 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
             const trip = Object.fromEntries(budgetTripFields.map(field => [field, input[field]]));
             if (input.currency === session.currency && draft.budgetTrip?.currency) trip.currency = draft.budgetTrip.currency;
             session.currency = input.currency;
-            keepRecord(variantId, { input, prefillVersion: journeyPrefillVersion }, trip);
+            keepRecord(variantId, { input, prefillVersion: journeyPrefillVersion, mealPlanReviewed: true }, trip);
           },
           confirmReplacement: approveReplacement,
           onAttach({ variantId, expectedRevision, snapshot: estimate }) {
@@ -230,10 +250,10 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
       });
       const { input, reused } = initialBudgetInput({
         draft, variantId: key, previous: current.input || snapshot?.input, area: variant.area, destination,
-        board: hotel?.board || destination.planningStay?.board, prefillVersion: current.prefillVersion,
+        mealPlanReviewed: current.mealPlanReviewed, prefillVersion: current.prefillVersion,
         hasSnapshot: Boolean(snapshot), engine,
       });
-      if (previewDataset && !current.input?.style && !snapshot?.input?.style) input.style = previewDataset.stayProfile.style;
+      if (selectedDataset && !current.input?.style && !snapshot?.input?.style) input.style = selectedDataset.stayProfile.style;
       example.innerHTML = journeyBudgetExample(destination.planningStay, destination.flightRanges.CUN.JFK);
       updateExample(input);
       session.currency = input.currency;

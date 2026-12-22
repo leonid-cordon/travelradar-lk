@@ -62,5 +62,9 @@ export function districtActionMarkup(area) {
         <button type="button" class="mj-button mj-button--primary" data-save-district>${copy.saveDistrict}</button>
       </div>
       <p class="mj-variant-feedback" data-variant-feedback role="status"></p>
+      <div class="mj-result-actions" data-mj-after-save hidden>
+        <button type="button" class="mj-button mj-button--primary" data-mj-saved-hotel>${copy.hotelOptions}</button>
+        <button type="button" class="mj-button" data-mj-keep-browsing>${copy.keepComparing}</button>
+      </div>
     </div>`;
 }

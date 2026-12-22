@@ -391,9 +391,18 @@ body[data-page="mexico"]:has(.mj-details[open]),
 }
 
 @container (max-width: 550px) {
-  .mj-panel { --mj-stage-clearance: 8rem; }
-  .mj-stage-actions { gap: .3rem; width: 100%; }
-  .mj-card .mj-stage-actions button { font-size: .77rem; padding-inline: .5rem; }
+  .mj-panel { --mj-stage-clearance: 7.5rem; }
+  .mj-panel .mj-stage-bar { gap: .32rem; padding-block: .4rem; }
+  .mj-panel .mj-stage-heading h3 {
+    font-size: 1.05rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mj-panel .mj-stage-context { margin-top: 0; }
+  .mj-stage-actions { gap: .25rem; }
+  .mj-card .mj-stage-actions button { font-size: .74rem; padding-inline: .35rem; }
+  .mj-stage-collapse::after { display: none; }
   .mj-stage-collapse { margin-inline-start: auto; }
 }
 
