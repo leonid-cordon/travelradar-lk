@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "mx-lodging-2027-2026-12-14-a56d81882546",
+  "asOf": "2026-12-14",
+  "unit": "USD cents per room-night",
+  "sourceKind": "hotel-direct",
+  "stayProfile": {
+    "style": "comfort",
+    "adults": 2,
+    "children": 0,
+    "rooms": 1,
+    "nights": 7,
+    "board": "room-only",
+    "cancellation": "refundable",
+    "currency": "USD"
+  },
+  "rates": [
+    {
+      "area": "cancun-hotel",
+      "period": "2027-01",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-02",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-03",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-04",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-05",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-06",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-07",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-08",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-09",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-10",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-11",
+      "status": "unknown"
+    },
+    {
+      "area": "cancun-hotel",
+      "period": "2027-12",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-01",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-02",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-03",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-04",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-05",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-06",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-07",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-08",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-09",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-10",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-11",
+      "status": "unknown"
+    },
+    {
+      "area": "tulum-town",
+      "period": "2027-12",
+      "status": "unknown"
+    }
+  ]
+}

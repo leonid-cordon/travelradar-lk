@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
     <link rel="stylesheet" href="/assets/css/pages/country-hub-v3.css">
+    <link rel="stylesheet" href="/modules/my-journey/card.css">
     <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
     <link rel="stylesheet" href="/modules/interactive-map/css/interactive-map.css">
 
@@ -547,6 +548,7 @@
                 <a href="#mh-zones" class="country-nav-item">7 Coastal Bases</a>
                 <a href="#mh-trip-style" class="country-nav-item">By Trip Style</a>
                 <a href="#mh-helper" class="country-nav-item">Problem Solver</a>
+                <a href="#my-journey" class="country-nav-item">My Plan</a>
                 <a href="#mh-essentials" class="country-nav-item">Step 2: Essentials</a>
                 <a href="#mh-guides" class="country-nav-item">Guide Library (119)</a>
                 <a href="#mh-mistakes" class="country-nav-item">6 Mistakes</a>
@@ -1579,6 +1581,9 @@
              ================================================================ -->
         <section class="mh-section" id="mh-essentials">
             <div class="mh-container">
+                <div id="my-journey" class="mj-card" data-my-journey="mexico"
+                     data-hotel-link="#mh-hotels" data-transfer-link="#mh-transfer"></div>
+
                 <header class="mh-section-header">
                     <span class="mh-kicker">Step 2 · Practical Trip Stack</span>
                     <h2 class="mh-section-title">Book the Essentials in the Right Sequence</h2>
@@ -2091,6 +2096,7 @@
     <script src="/modules/interactive-map/js/panel.js"></script>
     <script src="/modules/interactive-map/js/map.js"></script>
     <script src="/modules/interactive-map/js/app.js"></script>
+    <script type="module" src="/modules/my-journey/card.js"></script>
 </body>
 
 </html>
