@@ -1425,7 +1425,7 @@ const compactMessages = {
   tripFromPlan: ['Trip details from your plan', 'Параметры активного варианта', 'Параметри активного варіанта'],
   tripFromHub: ['Area passed from the Mexico hub', 'Район передан из хаба Мексики', 'Район передано з хабу Мексики'],
   countedTitle: ['Estimated total', 'Учтено', 'Враховано'],
-  incompleteBudget: ['Some costs are still missing.', 'Это часть бюджета поездки.', 'Це частина бюджету подорожі.'],
+  incompleteBudget: ['Some costs are still missing.', 'Некоторые расходы ещё не учтены.', 'Деякі витрати ще не враховано.'],
   fullEstimate: ['Estimate for the listed costs', 'Оценка перечисленных расходов', 'Оцінка перелічених витрат'],
   stillOpen: ['Still to price: {items}', 'Ещё не учтено: {items}', 'Ще не враховано: {items}'],
   recheckShort: ['Recheck: {items}', 'Перепроверить: {items}', 'Перевірити: {items}'],
@@ -2363,9 +2363,9 @@ class TravelBudgetCalculator {
       body=((this.hub||this.journey)&&r.empty&&!complete?'<p class="tc-completeness" data-completeness>'+e(tr(this.journey?'emptyJourneyEstimate':'noCountedCosts'))+'</p>':
         '<div class="tc-total-row"><div><span class="tc-total-label">'+e(tr('countedTitle'))+'</span><div class="tc-total" data-total>'+e(this.money(r.total,r.currency))+'</div></div><span class="tc-reserve">'+e(tr('reserveShort',{percent:r.reserve.percent}))+'</span></div>'+
         '<p class="tc-range">'+e(this.money(r.range.low,r.currency))+' – '+e(this.money(r.range.high,r.currency))+'</p>'+
-        '<p class="tc-completeness" data-completeness>'+e(tr(complete?'fullEstimate':'incompleteBudget'))+'</p>')+
+        '<p class="tc-completeness" data-completeness'+(complete?'':' data-missing-cost')+'>'+e(tr(complete?'fullEstimate':'incompleteBudget'))+'</p>')+
         (allowances.length?'<p class="tc-hint" data-journey-allowances>'+e(tr('journeyAllowances',{items:allowances.map(line=>this.lineLabel(line.id)).join(', ')}))+'</p>':'')+
-        (unknown.length?'<p class="tc-open-costs" data-unknown>'+e(tr('stillOpen',{items:unknown.map(id=>this.lineLabel(id)).join(', ')}))+'</p>':'')+
+        (unknown.length?'<p class="tc-open-costs" data-unknown data-missing-cost>'+e(tr('stillOpen',{items:unknown.map(id=>this.lineLabel(id)).join(', ')}))+'</p>':'')+
         (recheck.length?'<p class="tc-open-costs" data-recheck>'+e(tr('recheckShort',{items:recheck.map(id=>this.lineLabel(id)).join(', ')}))+'</p>':'')+
         (r.deposit.amount>0?'<p class="tc-deposit" data-deposit>'+e(tr('depositShort',{amount:this.money(r.deposit.amount,r.currency)}))+'</p>':'')+
         (!current.valid?'<p class="tc-summary-warning">'+e(tr('lastValidCaption'))+'. '+e(tr('invalidSummary'))+'</p>':'');
@@ -2454,6 +2454,7 @@ class TravelBudgetCalculator {
       return;
     }
     const groups={flights:['flights'],stay:['stay'],transfer:['transfer'],daily:['food','localTransport','activities'],extras:['baggage','fees','visitorTax','additional']};
+    const missingLabels = new Set(['unknown','recheck'].map(status => this.statusText(status)));
     for (const [id,ids] of Object.entries(groups)) {
       const lines=ids.map(key=>r.breakdown[key]).filter(Boolean), amount=lines.reduce((s,l)=>s+l.amount,0);
       const allUnknown=lines.every(l=>l.status==='unknown'||l.status==='recheck');
@@ -2475,7 +2476,9 @@ class TravelBudgetCalculator {
         if (line?.status==='preview-estimate') texts.push(this.tr('previewMealSummary'));
         else if (line && ['custom','research-estimate','test-estimate'].includes(line.status)) texts.push(this.tr('mealPlanShort',{plan:this.tr({'room-only':'board_roomOnly',breakfast:'board_breakfast','all-inclusive':'board_all',unknown:'board_unknown'}[line.details?.board||this.input.board]||'board_unknown')}));
       }
-      this.root.querySelector('[data-row-source="'+id+'"]').textContent=texts.join(' · ');
+      const source = this.root.querySelector('[data-row-source="'+id+'"]');
+      source.innerHTML = texts.map((text,index) => missingLabels.has(text) || (allUnknown && index===0)
+        ? '<span data-missing-cost>'+e(text)+'</span>' : e(text)).join(' · ');
     }
   }
   stayMessage(result) {

@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
     <link rel="stylesheet" href="/assets/css/pages/country-hub-v3.css">
+    <link rel="stylesheet" href="/modules/my-journey/card.css">
     <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
     <link rel="stylesheet" href="/modules/interactive-map/css/interactive-map.css">
 
@@ -544,6 +545,7 @@
         <div class="container">
             <nav class="country-nav-list" aria-label="Планирование поездки">
                 <a href="#mh-choose-base" class="country-nav-item active">Интерактивная карта</a>
+                <a href="#my-journey" class="country-nav-item">Мой план</a>
                 <a href="#mh-zones" class="country-nav-item">7 прибрежных баз</a>
                 <a href="#mh-trip-style" class="country-nav-item">По стилю поездки</a>
                 <a href="#mh-helper" class="country-nav-item">Решение проблем</a>
@@ -1579,10 +1581,13 @@
              ================================================================ -->
         <section class="mh-section" id="mh-essentials">
             <div class="mh-container">
+                <div id="my-journey" class="mj-card" data-my-journey="mexico"
+                     data-hotel-link="#mh-hotels" data-transfer-link="#mh-transfer"></div>
+
                 <header class="mh-section-header">
-                    <span class="mh-kicker">Шаг 2 · Практический стек поездки</span>
-                    <h2 class="mh-section-title">Бронируйте всё важное в правильной последовательности</h2>
-                    <p class="mh-section-lead">Как только прибрежная база выбрана, используйте эти шесть компактных чек-листов для отелей, трансферов, eSIM, страховки, денег и экскурсий.</p>
+                    <span class="mh-kicker">Шаг 2 · Подготовка к бронированию</span>
+                    <h2 class="mh-section-title">Что проверить перед бронированием</h2>
+                    <p class="mh-section-lead">Шесть чек-листов для подготовки к поездке: жильё, трансфер, связь, страховка, деньги и экскурсии.</p>
                 </header>
 
                 <div class="mh-bento-grid">
@@ -2085,6 +2090,7 @@
 
     <script src="/js/load-header.js"></script>
     <script src="/assets/js/pages/country-hub-v3.js"></script>
+    <script type="module" src="/modules/my-journey/card.js"></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="/modules/interactive-map/js/config.js"></script>
     <script src="/modules/interactive-map/js/guides.js"></script>
