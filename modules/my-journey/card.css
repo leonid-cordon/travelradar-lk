@@ -1,3 +1,45 @@
+.mj-comparison {
+  background: var(--mj-open-card);
+  border: 1px solid var(--mj-open-border);
+  border-radius: var(--hub-radius-sm);
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+.mj-comparison summary { color: var(--hub-accent-bright); cursor: pointer; font-weight: 700; padding: .8rem 1rem; }
+.mj-comparison-details > p { font-size: .88rem; margin: 0; padding: 0 1rem .75rem; }
+.mj-comparison-details > .mj-comparison-swipe { color: var(--hub-accent-bright); display: none; }
+@container (max-width: 550px) { .mj-comparison-details > .mj-comparison-swipe { display: block; } }
+.mj-comparison-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.mj-comparison-table { border-collapse: collapse; font-size: .85rem; min-width: 42rem; text-align: left; width: 100%; }
+.mj-comparison-table caption { color: var(--hub-muted); padding: .5rem 1rem; text-align: left; }
+.mj-comparison-table :is(th, td) { border-top: 1px solid var(--mj-open-border); padding: .65rem .85rem; vertical-align: top; }
+.mj-comparison-table th { color: var(--hub-text); }
+.mj-comparison-table thead th { background: var(--mj-district-tint); color: var(--mj-district-ink); }
+.mj-comparison-table small { display: block; font-size: .8rem; font-weight: 400; margin-top: .3rem; }
+.mj-comparison-table th:first-child { background: var(--mj-open-card); color: var(--hub-text); left: 0; position: sticky; width: 9rem; z-index: 1; }
+.mj-copy-note, .mj-shared-copy { background: var(--mj-district-tint); border: 1px solid var(--mj-open-border); border-radius: var(--hub-radius-sm); color: var(--mj-district-ink); padding: .75rem 1rem; }
+.mj-budget-received h5 { color: var(--hub-accent-bright); font-size: .9rem; margin: 0 0 .4rem; }
+.mj-budget-received > summary { color: var(--hub-accent-bright); cursor: pointer; font-size: .85rem; padding: .5rem 0; }
+.mj-shared-copy { margin-bottom: 1rem; }
+.mj-shared-copy p { margin: 0 0 .5rem; }
+.mj-access-note { border-top: 1px solid var(--mj-open-border); color: var(--hub-copy); font-size: .82rem; padding: .8rem; }
+.mj-access-note h5 { color: var(--hub-text); font-size: .9rem; margin: 0 0 .4rem; }
+.mj-access-note p { margin: 0 0 .5rem; }
+.mj-access-route { color: var(--hub-text); }
+.mj-shared-map { border: 1px solid var(--mj-open-border); border-radius: var(--hub-radius-sm); margin-top: 1rem; }
+.mj-shared-map > summary { color: var(--hub-accent-bright); cursor: pointer; font-weight: 600; padding: .8rem; }
+.mj-shared-map-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .8rem .8rem; }
+.mj-shared-map-actions [aria-pressed="true"] { background: var(--mj-district-tint); color: var(--mj-district-ink); }
+.mj-shared-map .mj-map-frame { height: clamp(18rem, 45vh, 30rem); }
+.mj-shared-photo-trigger, .mj-shared-thumb { background: transparent; border: 0; cursor: zoom-in; display: block; padding: 0; }
+.mj-shared-photo-trigger { width: 100%; }
+.mj-shared-photo-trigger img { display: block; width: 100%; }
+.mj-shared-photo-dialog { background: var(--mj-open-card); border: 1px solid var(--mj-open-border); border-radius: var(--hub-radius-sm); color: var(--hub-text); max-height: 92dvh; padding: 1rem; width: min(60rem, calc(100% - 2rem)); }
+.mj-shared-photo-dialog::backdrop { background: #05131bd9; }
+.mj-shared-photo-dialog header { align-items: center; display: flex; gap: .75rem; justify-content: space-between; margin-bottom: .75rem; }
+.mj-shared-photo-dialog h4 { margin: 0; }
+.mj-shared-photo-dialog > img { display: block; max-height: 72dvh; object-fit: contain; width: 100%; }
+
 /* Keep horizontal clipping without making the module's ancestors scroll containers. */
 html:has(.mj-details[open]),
 body[data-page="mexico"]:has(.mj-details[open]),

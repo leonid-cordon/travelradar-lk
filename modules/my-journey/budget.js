@@ -5,6 +5,7 @@ import { budgetTripFields, initialBudgetInput, journeyBudgetDestination, journey
 import { journeyBudgetExample, journeyStayGuide } from './budget-planning.js';
 import { createLodgingQuoteView, hotelBooking, previewLodgingQuotesAvailable } from './lodging-quote.js';
 import { journeyLodgingProfiles } from './lodging-catalog.js';
+import { estimateFields } from './share-data.js';
 
 const words = copy.budget;
 const formatDate = new Intl.DateTimeFormat(intlLocale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -54,7 +55,7 @@ export function snapshotSummary(snapshot, trip) {
     && String(trip[key]) !== String(snapshot.input?.[key]));
   return `
     ${snapshot.empty && !snapshot.complete ? `<p>${words.empty}</p>` : `<p class="mj-budget-total">${words.counted} <strong>${total.format(snapshot.total)}</strong></p>`}
-    <p>${datesText}${datesText ? ' · ' : ''}${words.group(Number(snapshot.adults), Number(snapshot.children), Number(snapshot.rooms))}</p>
+    <p>${datesText}${datesText ? ' · ' : ''}${words.group(Number(snapshot.adults), Number(snapshot.children), Number(snapshot.rooms))}${snapshot.metadata?.referenceChildAge === 7 && Number(snapshot.children) === 1 ? ` · ${words.familyExample}` : ''}</p>
     ${unknown ? `<p class="mj-budget-gap"><strong>${words.open}</strong> ${unknown}</p>` : ''}
     ${recheck ? `<p class="mj-budget-gap"><strong>${words.recheck}</strong> ${recheck}</p>` : ''}
     ${snapshot.metadata?.containsDemo || snapshot.metadata?.containsResearch ? `<p>${words.demo}</p>` : ''}
@@ -65,10 +66,13 @@ export function snapshotSummary(snapshot, trip) {
 }
 
 function cardContents(variant, draft) {
-  const { snapshot } = recordFor(draft, keyFor(variant));
+  const { snapshot, receivedEstimate: source } = recordFor(draft, keyFor(variant));
+  const receivedEstimate = estimateFields(source);
   const hasBudget = validSnapshot(snapshot);
   return `
     ${hasBudget ? `<div class="mj-budget-snapshot" data-mj-budget-snapshot>${snapshotSummary(snapshot, draft.budgetTrip)}</div>` : ''}
+    ${!hasBudget && receivedEstimate ? `<div class="mj-budget-snapshot mj-budget-received" data-mj-received-estimate><h5>${words.received}</h5>${snapshotSummary(receivedEstimate, draft.budgetTrip)}<p>${words.receivedHint}</p></div>` : ''}
+    ${hasBudget && receivedEstimate ? `<details class="mj-budget-received" data-mj-received-reference><summary>${words.received}</summary>${snapshotSummary(receivedEstimate, draft.budgetTrip)}</details>` : ''}
     <button type="button" class="mj-button" data-mj-budget-open aria-haspopup="dialog">${hasBudget ? words.edit : words.start}</button>`;
 }
 
@@ -112,6 +116,7 @@ export function mountJourneyBudget(root, draft, save, getVariants) {
       const variant = variants[Number(card.dataset.mjBudgetCard)];
       if (variant) card.innerHTML = cardContents(variant, draft);
     });
+    root.dispatchEvent(new CustomEvent('mj:budget-change'));
   }
 
   function keepRecord(variantId, changes, budgetTrip = draft.budgetTrip) {

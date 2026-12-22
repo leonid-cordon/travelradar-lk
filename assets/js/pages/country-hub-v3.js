@@ -135,10 +135,13 @@
 
         function setActive(activeItem) {
             if (!activeItem) return;
+            var changed = !activeItem.classList.contains('active');
             navItems.forEach(function (item) {
                 var isMatch = item === activeItem;
                 item.classList.toggle('active', isMatch);
-                if (isMatch && navList && navList.scrollWidth > navList.clientWidth) {
+                if (isMatch) item.setAttribute('aria-current', 'location');
+                else item.removeAttribute('aria-current');
+                if (changed && isMatch && navList && navList.scrollWidth > navList.clientWidth) {
                     var targetLeft = item.offsetLeft - navList.clientWidth / 2 + item.clientWidth / 2;
                     navList.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
                 }
@@ -147,13 +150,22 @@
 
         function updateActive() {
             var current = sections[0];
-            var offset = (window.scrollY || window.pageYOffset || 0) + 165;
-
-            for (var i = 0; i < sections.length; i++) {
-                if (sections[i].offsetTop <= offset) {
-                    current = sections[i];
+            var header = document.querySelector('#site-header header');
+            var headerBottom = header ? header.getBoundingClientRect().bottom : 70;
+            var offset = Math.max(0, headerBottom, navList ? navList.getBoundingClientRect().bottom : 0) + 20;
+            var covering = null;
+            var previous = null;
+            var previousTop = -Infinity;
+            sections.forEach(function (section) {
+                var rect = section.getBoundingClientRect();
+                if (!rect.height || rect.top > offset) return;
+                if (rect.top >= previousTop) { previous = section; previousTop = rect.top; }
+                if (rect.bottom > offset && (!covering || covering.contains(section)
+                    || (!section.contains(covering) && rect.top > covering.getBoundingClientRect().top))) {
+                    covering = section;
                 }
-            }
+            });
+            current = covering || previous || current;
             setActive(navMap.get(current));
         }
 
@@ -162,6 +174,15 @@
             if (scrollTimer) clearTimeout(scrollTimer);
             scrollTimer = setTimeout(updateActive, 50);
         }, { passive: true });
+        window.addEventListener('resize', updateActive, { passive: true });
+        if (typeof ResizeObserver !== 'undefined') {
+            var resizeFrame = null;
+            var observer = new ResizeObserver(function () {
+                if (resizeFrame) cancelAnimationFrame(resizeFrame);
+                resizeFrame = requestAnimationFrame(updateActive);
+            });
+            sections.forEach(function (section) { observer.observe(section); });
+        }
 
         updateActive();
     }

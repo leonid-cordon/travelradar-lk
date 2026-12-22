@@ -1,4 +1,4 @@
-import { isLodgingPreview, lodgingPreviewEndpoint, lodgingQuery, lodgingQuoteEndpoint } from './lodging-query.js';
+import { isLodgingPreview, isLodgingQuoteSite, lodgingPreviewEndpoint, lodgingQuery, lodgingQuoteEndpoint } from './lodging-query.js';
 import { intlLocale, language } from './locale.js';
 
 const quoteLifetime = 10 * 60 * 1000;
@@ -18,7 +18,7 @@ export async function previewLodgingEstimate(hotel) {
 }
 
 export function previewLodgingQuotesAvailable() {
-  if (!isLodgingPreview(new URL(location.href))) return false;
+  if (!isLodgingQuoteSite(new URL(location.href))) return false;
   previewAvailability ??= fetch(lodgingQuoteEndpoint, { cache: 'no-store', signal: AbortSignal.timeout(1800) })
     .then(response => response.ok ? response.json() : null)
     .then(data => data?.enabled === true)

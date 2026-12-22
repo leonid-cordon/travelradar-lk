@@ -1,6 +1,6 @@
 import { shareCodePattern, sharedPlanData } from '../../../modules/my-journey/share-data.js';
 import { requestLodgingQuote } from '../../../modules/my-journey/lodging-provider.js';
-import { isLodgingPreview, lodgingPreviewEndpoint, lodgingQuoteEndpoint } from '../../../modules/my-journey/lodging-query.js';
+import { isLodgingPreview, isLodgingQuoteSite, lodgingPreviewEndpoint, lodgingQuoteEndpoint } from '../../../modules/my-journey/lodging-query.js';
 
 const dayMs = 24 * 60 * 60 * 1000;
 const maxBytes = 32 * 1024;
@@ -96,7 +96,8 @@ export async function onRequest({ request, env }) {
     return dataset?.scope === 'internal-preview' ? reply(dataset) : reply({ error: 'not-found' }, 404);
   }
   if (url.pathname === lodgingQuoteEndpoint) {
-    const enabled = env.MY_JOURNEY_PREVIEW_PRICES === '1' && isLodgingPreview(url);
+    const enabled = isLodgingPreview(url) ? env.MY_JOURNEY_PREVIEW_PRICES === '1'
+      : isLodgingQuoteSite(url) && env.MY_JOURNEY_LIVE_PRICES !== '0';
     if (request.method === 'GET') return reply({ enabled });
     if (!enabled) return reply({ error: 'not-found' }, 404);
     const origin = request.headers.get('Origin');

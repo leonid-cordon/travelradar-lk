@@ -7,6 +7,8 @@ const expenseIds = ['flights', 'stay', 'transfer', 'food', 'localTransport', 'ac
 const dayMs = 24 * 60 * 60 * 1000;
 export const shareCodePattern = /^[0-9a-f]{32}$/;
 const sharedAnchor = '#my-journey=';
+const departureAirports = new Set(['JFK', 'MIA', 'LAX', 'DFW', 'IAH', 'ATL', 'ORD', 'YYZ', 'YUL', 'YYC', 'YVR', 'EUR', 'OTHER']);
+const arrivalAirports = new Set(['CUN', 'TQO']);
 
 export const sharedPlanCode = hash => hash.startsWith(sharedAnchor) ? hash.slice(sharedAnchor.length) : null;
 export const sharedPlanAnchor = code => `${sharedAnchor}${code}`;
@@ -33,10 +35,13 @@ function tripFields(value) {
   const arrival = (date(checkIn) - date(departureDate)) / dayMs;
   if (!(nights >= 1 && nights <= 60) || (departureDate !== '' && !(arrival >= 0 && arrival <= 2)) || ![guests, children, rooms].every(Number.isInteger)
       || guests < 1 || children < 0 || children > 10 || guests + children > 16 || rooms < 1 || rooms > 8 || rooms > guests) return null;
-  return { departureDate, checkIn, checkOut, guests, children, rooms };
+  return { departureDate, checkIn, checkOut, guests, children, rooms,
+    ...(departureAirports.has(value.departureAirport) ? { departureAirport: value.departureAirport } : {}),
+    ...(arrivalAirports.has(value.arrivalAirport) ? { arrivalAirport: value.arrivalAirport } : {}),
+  };
 }
 
-function estimateFields(value) {
+export function estimateFields(value) {
   if (!value || value.schemaVersion !== 2 || !['USD', 'CAD'].includes(value.currency)
       || !Number.isFinite(value.total) || value.total < 0
       || !Array.isArray(value.unknown) || !Array.isArray(value.recheck)) return null;
@@ -46,10 +51,12 @@ function estimateFields(value) {
   const { calculationVersion, lodgingDatasetVersion } = value.metadata;
   const unknown = expenseIds.filter(key => value.unknown.includes(key));
   const recheck = unknown.filter(key => value.recheck.includes(key));
+  const mealPlan = value.mealPlan || value.breakdown?.stay?.details?.board;
   return {
     schemaVersion: 2, currency: value.currency, total: value.total,
     adults: input.guests, children: input.children, rooms: input.rooms,
     complete: !unknown.length, empty: value.total === 0, unknown, recheck, input,
+    ...(['room-only', 'breakfast', 'all-inclusive', 'unknown'].includes(mealPlan) ? { mealPlan } : {}),
     metadata: {
       assessedAt: new Date(assessed).toISOString(), containsDemo: value.metadata.containsDemo === true,
       containsResearch: value.metadata.containsResearch === true || value.metadata.containsPreview === true,
@@ -85,8 +92,9 @@ export function shareDraftData(draft, variants) {
     schemaVersion: 1,
     trip: tripFields(draft.budgetTrip),
     variants: variants.map(variant => {
-      const estimate = draft.budgets?.[`${variant.area}:${variant.hotel}`]?.snapshot;
-      return { ...variant, estimate: estimateFields(estimate) };
+      const record = draft.budgets?.[`${variant.area}:${variant.hotel}`];
+      const estimate = estimateFields(record?.snapshot) || estimateFields(record?.receivedEstimate);
+      return { ...variant, estimate };
     }),
   });
 }

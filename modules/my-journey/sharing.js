@@ -56,6 +56,9 @@ export function mountSharing(container, draft, save, getVariants) {
       linkInput.value = preview.href = urlFor(shared.code);
       const date = new Date(shared.expiresAt);
       expiry.textContent = Number.isFinite(date.getTime()) ? words.expiry(dateFormat.format(date)) : '';
+      const changed = shared.publishedPlan && JSON.stringify(shared.publishedPlan) !== JSON.stringify(shareDraftData(draft, getVariants()));
+      if (!busy && !conflict && changed) status.textContent = words.readyChanged;
+      else if (!busy && !changed && status.textContent === words.readyChanged) status.textContent = words.ready;
     }
   }
 
@@ -101,7 +104,7 @@ export function mountSharing(container, draft, save, getVariants) {
       const pending = shared ? null : draft.sharePending || { creationId: token(16), plan };
       if (!draft.shareOwner || pending) save({ shareOwner: draft.shareOwner || token(32), sharePending: pending });
       const next = await write(shared ? 'PUT' : 'POST', shared, shared ? { revision: shared.revision, plan } : pending);
-      const stored = save({ sharedJourney: next, sharePending: null });
+      const stored = save({ sharedJourney: { ...next, publishedPlan: shared ? plan : pending.plan }, sharePending: null });
       const changed = JSON.stringify(shared ? plan : pending.plan) !== JSON.stringify(shareDraftData(draft, getVariants()));
       status.textContent = changed ? words.readyChanged : stored ? words.ready : words.readyUnsaved;
     } catch (error) {
@@ -151,9 +154,9 @@ export function mountSharing(container, draft, save, getVariants) {
       } else {
         const response = await fetch(journeyPlanEndpoint(shared.code));
         if (!response.ok) throw new Error(await failureCode(response));
-        const { code, revision, expiresAt } = await response.json();
+        const { code, revision, expiresAt, plan } = await response.json();
         if (code !== shared.code || !Number.isSafeInteger(revision)) throw new Error('response');
-        save({ sharedJourney: { code, revision, expiresAt } });
+        save({ sharedJourney: { code, revision, expiresAt, publishedPlan: plan } });
         status.textContent = words.checked;
       }
       conflict = false;

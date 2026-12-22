@@ -15,6 +15,9 @@ import { mountJourneyBudget } from './budget.js';
 import { mountSharing } from './sharing.js';
 import { sharedPlanCode } from './share-data.js';
 import { mountSharedPlan } from './shared-plan.js';
+import { sharedPlanCopyCode } from './plan-copy.js';
+import { planComparisonMarkup } from './plan-comparison.js';
+import { accessMarkup } from './access-view.js';
 
 function districtOptions() {
   return mexicoDistrictGroups.map(([group, label]) => {
@@ -75,6 +78,7 @@ function mount(root) {
             <button type="button" data-mj-view="plan" aria-pressed="true">${copy.planView}</button>
             <button type="button" data-mj-view="map" aria-pressed="false">${copy.mapView}</button>
           </div>
+          <div class="mj-comparison" data-mj-comparison hidden></div>
           <div class="mj-layout" data-view="plan" hidden>
             <div class="mj-plan">
               <section class="mj-results" data-mj-results hidden aria-labelledby="${id}-stage">
@@ -83,6 +87,7 @@ function mount(root) {
                 <div class="mj-result-list" data-mj-result-list></div>
               </section>
               <div class="mj-direct" data-mj-manual hidden>
+                <p class="mj-variant-summary">${copy.optionsHint}</p>
                 <div class="mj-fields">
                   <label>${copy.area}
                     <select name="area" data-mj-saved-area>
@@ -98,6 +103,8 @@ function mount(root) {
                 </div>
               </div>
               <section class="mj-saved-plan" data-mj-plan hidden aria-labelledby="${id}-stage">
+                <p class="mj-variant-summary">${copy.optionsHint}</p>
+                <p class="mj-copy-note" data-mj-copy-note hidden>${copy.shared.copiedPlan}</p>
                 <div class="mj-result-list" data-mj-plan-list></div>
               </section>
             </div>
@@ -120,6 +127,7 @@ function mount(root) {
                 </div>
               </div>
               <p class="mj-map-caption" data-mj-area></p>
+              <div data-mj-access></div>
             </aside>
           </div>
           <div class="mj-plan-note" data-mj-plan-note hidden>
@@ -205,13 +213,15 @@ function mount(root) {
 
   function save(changes) {
     Object.assign(draft, changes);
+    let stored = true;
     try {
       sessionStorage.setItem(draftKeys[0], JSON.stringify(draft));
-      return true;
     } catch {
       draftHint.textContent = copy.draftUnavailable;
-      return false;
+      stored = false;
     }
+    if (['variants', 'budgets', 'budgetTrip'].some(key => Object.hasOwn(changes, key))) renderSharing();
+    return stored;
   }
 
   function showMap() {
@@ -231,6 +241,8 @@ function mount(root) {
     entryLead.textContent = savedDistricts ? copy.resumePlan(savedDistricts) : hasSharedPlan ? copy.sharedPlanLead : copy.lead;
     entryOpen.textContent = savedDistricts || hasSharedPlan ? copy.openSavedPlan : copy.openPlan;
     const planLabel = savedDistricts ? copy.myPlanCount(savedDistricts) : copy.myPlan;
+    const hubLink = document.querySelector(`.country-nav-item[href="#${id}"]`);
+    if (hubLink) { hubLink.textContent = savedDistricts ? copy.myPlan : copy.hubEntry; hubLink.title = copy.start; }
     planButton.textContent = planLabel;
     planButton.hidden = showingPlan || (!savedDistricts && !hasSharedPlan);
     chooseDistricts.hidden = !showingPlan;
@@ -270,8 +282,26 @@ function mount(root) {
   function renderSavedPlan() {
     closePlacePreview();
     planList.innerHTML = savedPlanMarkup(variants, id + '-edit', preferenceOrder, draft);
+    root.querySelector('[data-mj-copy-note]').hidden = !draft.copiedFrom;
+    renderComparison();
     renderSharing();
   }
+
+  function renderComparison() {
+    const comparison = root.querySelector('[data-mj-comparison]');
+    const open = comparison.querySelector('details')?.open || false;
+    comparison.innerHTML = planComparisonMarkup(variants, draft);
+    comparison.hidden = mode !== 'plan' || variants.length < 2;
+    if (comparison.firstElementChild) comparison.firstElementChild.open = open;
+  }
+  root.addEventListener('mj:budget-change', () => { renderComparison(); updateLayout(); });
+  root.querySelector('[data-mj-comparison]').addEventListener('click', event => {
+    const link = event.target.closest('[data-mj-compare-open]');
+    if (!link) return;
+    const card = planList.children[Number(link.dataset.mjCompareOpen)];
+    card?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    card?.querySelector('[data-mj-preview="district"]')?.focus({ preventScroll: true });
+  });
 
   function closePlacePreview(restoreFocus = false) {
     if (!placePreview) return;
@@ -348,6 +378,7 @@ function mount(root) {
     manual.hidden = !direct;
     planNote.hidden = plan.hidden = !showingPlan;
     sharingArea.hidden = !showingPlan;
+    root.querySelector('[data-mj-comparison]').hidden = !showingPlan || variants.length < 2;
     resultsPanel.hidden = !showResults;
     layout.hidden = guided;
     mapPanel.hidden = viewSwitch.hidden = !mapVisible;
@@ -366,6 +397,7 @@ function mount(root) {
     tripMap.select(area, others, hotel);
     mapOverview.textContent = others.length ? (showingPlan ? copy.mapAll : copy.mapCompare) : copy.mapOverview;
     mapCaption.textContent = hotel ? copy.hotelMapLabel(hotel.name) : getDistrict(area)?.name || copy.mapHint;
+    mapPanel.querySelector('[data-mj-access]').innerHTML = accessMarkup(area, hotel, draft.budgetTrip?.arrivalAirport);
     layout.querySelectorAll('[data-show-area]').forEach(button => {
       const selected = button.dataset.showArea === area;
       button.setAttribute('aria-pressed', String(selected && !hotel));
@@ -660,11 +692,13 @@ function mount(root) {
 }
 
 const sharedCode = sharedPlanCode(location.hash);
+const copyCode = sharedPlanCopyCode(location.hash);
 document.querySelectorAll('[data-my-journey="mexico"]').forEach(root => {
-  if (sharedCode === null) mount(root);
-  else mountSharedPlan(root, sharedCode);
+  if (sharedCode === null && copyCode === null) mount(root);
+  else mountSharedPlan(root, sharedCode ?? copyCode, { copyRequested: copyCode !== null });
 });
 window.addEventListener('hashchange', () => {
   const nextCode = sharedPlanCode(location.hash);
-  if ((nextCode !== null && nextCode !== sharedCode) || (location.hash === '#my-journey' && sharedCode !== null)) location.reload();
+  const nextCopy = sharedPlanCopyCode(location.hash);
+  if (nextCode !== sharedCode || nextCopy !== copyCode) location.reload();
 });
