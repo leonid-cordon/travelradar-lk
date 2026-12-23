@@ -1,9 +1,118 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "mj-jan-feb-2027-2026-12-22",
+  "datasetVersion": "mj-jan-feb-2027-2026-12-23-batch2",
   "childAge": 7,
   "hotels": {
-    "hyatt-ziva-cancun": [],
+    "hyatt-ziva-cancun": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hyatt-ziva-cancun-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Club Ocean Front King. All-inclusive. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: Club Ocean Front с кроватью king-size. Всё включено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-hotel",
+            "checkIn": "2027-01-05",
+            "checkOut": "2027-01-12",
+            "observedOn": "2026-12-23",
+            "totalCents": 767400
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 109629,
+            "midCents": 109629,
+            "highCents": 109629,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hyatt-ziva-cancun-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Ocean Front King (with Sofa Bed). All-inclusive. Refundable before January 22; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: Ocean Front с кроватью king-size и диваном-кроватью. Всё включено. Возврат до 22 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-hotel",
+            "checkIn": "2027-02-05",
+            "checkOut": "2027-02-12",
+            "observedOn": "2026-12-23",
+            "totalCents": 764300
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 109186,
+            "midCents": 109186,
+            "highCents": 109186,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "krystal-cancun": [
       {
         "schemaVersion": 1,
@@ -146,8 +255,172 @@
         ]
       }
     ],
-    "emporio-cancun": [],
-    "ambiance-suites-cancun": [],
+    "emporio-cancun": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-emporio-cancun-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Deluxe Doble Room Oceanfront. Room-only rate. Refundable before January 14; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: двухместный Deluxe у океана. Без питания. Возврат до 14 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-hotel",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 158400
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 22629,
+            "midCents": 22629,
+            "highCents": 22629,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-emporio-cancun-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Deluxe Double Room, Ocean View. Room-only rate. Refundable before February 14; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: двухместный Deluxe с видом на океан. Без питания. Возврат до 14 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-hotel",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 145600
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-hotel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 20800,
+            "midCents": 20800,
+            "highCents": 20800,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ambiance-suites-cancun": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-ambiance-suites-cancun-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Estándar Matrimonial. Meal plan unconfirmed. Refundable before January 16; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: стандартный номер с двуспальной кроватью. Питание не уточнено. Возврат до 16 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-downtown",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 56100
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 8014,
+            "midCents": 8014,
+            "highCents": 8014,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "ibis-cancun-centro": [
       {
         "schemaVersion": 1,
@@ -224,6 +497,60 @@
         ],
         "caveat": "Отель показал цены в EUR. Ориентир пересчитан по справочному курсу ЕЦБ. Фактическую сумму и валюту оплаты проверьте у отеля.",
         "planningRange": "hotel"
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-ibis-cancun-centro-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Double Room, 2 Twin Beds. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: двухместный номер с двумя односпальными кроватями. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cancun-downtown",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 47000
+          }
+        ],
+        "rates": [
+          {
+            "area": "cancun-downtown",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 6714,
+            "midCents": 6714,
+            "highCents": 6714,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "schemaVersion": 1,
@@ -557,6 +884,114 @@
     "una-vida-tulum": [
       {
         "schemaVersion": 1,
+        "datasetVersion": "mj-una-vida-tulum-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Room, Garden View. Breakfast included. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. A separate USD 60 deposit per accommodation, per day is listed; refund terms are unconfirmed. It is not included in trip expenses.",
+          "ru": "Номер: Superior с видом на сад. Завтрак включён. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Отдельно указан залог USD 60 за номер в день; условия возврата не уточнены. В расходы поездки он не включён."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "tulum-town",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 243100
+          }
+        ],
+        "rates": [
+          {
+            "area": "tulum-town",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 34729,
+            "midCents": 34729,
+            "highCents": 34729,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-una-vida-tulum-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Room, Garden View. Breakfast included. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. A separate USD 60 deposit per accommodation, per day is listed; refund terms are unconfirmed. It is not included in trip expenses.",
+          "ru": "Номер: Superior с видом на сад. Завтрак включён. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Отдельно указан залог USD 60 за номер в день; условия возврата не уточнены. В расходы поездки он не включён."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "tulum-town",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 238600
+          }
+        ],
+        "rates": [
+          {
+            "area": "tulum-town",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 34086,
+            "midCents": 34086,
+            "highCents": 34086,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
         "datasetVersion": "mx-lodging-planning-una-vida-tulum-2026-12-22",
         "scope": "public",
         "publicationStatus": "confirmed",
@@ -626,7 +1061,116 @@
       }
     ],
     "mimosa-tulum": [],
-    "la-zebra-tulum": [],
+    "la-zebra-tulum": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-la-zebra-tulum-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Garden View Balcony Suite. Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: люкс с балконом и видом на сад. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "tulum-beach",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 296000
+          }
+        ],
+        "rates": [
+          {
+            "area": "tulum-beach",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 42286,
+            "midCents": 42286,
+            "highCents": 42286,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-la-zebra-tulum-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Garden View Balcony Suite. Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: люкс с балконом и видом на сад. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "tulum-beach",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 326300
+          }
+        ],
+        "rates": [
+          {
+            "area": "tulum-beach",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 46614,
+            "midCents": 46614,
+            "highCents": 46614,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "la-valise-tulum": [],
     "kimpton-aluna-tulum": [],
     "copal-tulum": [
@@ -668,6 +1212,60 @@
               {
                 "checkIn": "2027-01-18",
                 "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-copal-tulum-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Deluxe Studio, 1 King Bed with Sofa bed, Terrace, Garden View. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: студия Deluxe с кроватью king-size, диваном-кроватью, террасой и видом на сад. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "tulum-aldea",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 95800
+          }
+        ],
+        "rates": [
+          {
+            "area": "tulum-aldea",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 13686,
+            "midCents": 13686,
+            "highCents": 13686,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
               }
             ]
           }
@@ -718,22 +1316,1166 @@
         ]
       }
     ],
-    "dreams-playa-mujeres": [],
+    "dreams-playa-mujeres": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-dreams-playa-mujeres-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Junior Suite Partial Ocean View - Two Queen Beds. All-inclusive. Refundable before January 4; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: полулюкс с частичным видом на океан и двумя кроватями queen-size. Всё включено. Возврат до 4 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playa-mujeres",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 662600
+          }
+        ],
+        "rates": [
+          {
+            "area": "playa-mujeres",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 94657,
+            "midCents": 94657,
+            "highCents": 94657,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-dreams-playa-mujeres-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Junior Suite Partial Ocean View - Two Queen Beds. All-inclusive. Refundable before February 4; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: полулюкс с частичным видом на океан и двумя кроватями queen-size. Всё включено. Возврат до 4 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playa-mujeres",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 791400
+          }
+        ],
+        "rates": [
+          {
+            "area": "playa-mujeres",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 113057,
+            "midCents": 113057,
+            "highCents": 113057,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "excellence-playa-mujeres": [],
-    "majestic-elegance-costa-mujeres": [],
-    "catalonia-grand-costa-mujeres": [],
-    "iberostar-waves-tucan": [],
-    "viva-maya-playacar": [],
+    "majestic-elegance-costa-mujeres": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-majestic-elegance-costa-mujeres-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "One-bedroom suite with an outdoor Jacuzzi; all-inclusive. Refundable before January 4; check the cutoff time. USD 5,584 is the total Expedia displayed; its rounded components add up to USD 1 more. The local tax and extra-guest charge are already included. Any unconfirmed mandatory charges remain open. No separate deposit amount is assumed.",
+          "ru": "Люкс с одной спальней и джакузи на улице; всё включено. Возврат до 4 января, точное время нужно проверить. Expedia показала итог USD 5 584; сумма округлённых компонентов на USD 1 больше. Местный налог и доплата за гостя уже включены. Неуточнённые обязательные платежи остаются открытыми. Сумма отдельного залога не предполагается."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "costa-mujeres",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 558400
+          }
+        ],
+        "rates": [
+          {
+            "area": "costa-mujeres",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 79771,
+            "midCents": 79771,
+            "highCents": 79771,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-majestic-elegance-costa-mujeres-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Junior Suite - Outdoor Jacuzzi. All-inclusive. Refundable before February 4; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: полулюкс с джакузи на улице. Всё включено. Возврат до 4 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "costa-mujeres",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 492200
+          }
+        ],
+        "rates": [
+          {
+            "area": "costa-mujeres",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 70314,
+            "midCents": 70314,
+            "highCents": 70314,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "catalonia-grand-costa-mujeres": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-catalonia-grand-costa-mujeres-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Family Suite Superior. All-inclusive. Refundable before January 13; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: семейный люкс Superior. Всё включено. Возврат до 13 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "costa-mujeres",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 389600
+          }
+        ],
+        "rates": [
+          {
+            "area": "costa-mujeres",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 55657,
+            "midCents": 55657,
+            "highCents": 55657,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-catalonia-grand-costa-mujeres-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Suite. All-inclusive. Refundable before February 13; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: люкс Superior. Всё включено. Возврат до 13 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "costa-mujeres",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 388700
+          }
+        ],
+        "rates": [
+          {
+            "area": "costa-mujeres",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 55529,
+            "midCents": 55529,
+            "highCents": 55529,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "iberostar-waves-tucan": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-iberostar-waves-tucan-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Premium Room. All-inclusive. Refundable before January 15; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: номер Premium. Всё включено. Возврат до 15 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playacar",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 493500
+          }
+        ],
+        "rates": [
+          {
+            "area": "playacar",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 70500,
+            "midCents": 70500,
+            "highCents": 70500,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-iberostar-waves-tucan-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Premium Room. All-inclusive. Refundable before February 15; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: номер Premium. Всё включено. Возврат до 15 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playacar",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 459200
+          }
+        ],
+        "rates": [
+          {
+            "area": "playacar",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 65600,
+            "midCents": 65600,
+            "highCents": 65600,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "viva-maya-playacar": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-viva-maya-playacar-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Garden, 1 King Bed, Non-Smoking. All-inclusive. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: Superior Garden с кроватью king-size, для некурящих. Всё включено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playacar",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 345100
+          }
+        ],
+        "rates": [
+          {
+            "area": "playacar",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 49300,
+            "midCents": 49300,
+            "highCents": 49300,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-viva-maya-playacar-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Garden, 1 King Bed, Non-Smoking. All-inclusive. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: Superior Garden с кроватью king-size, для некурящих. Всё включено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playacar",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 362700
+          }
+        ],
+        "rates": [
+          {
+            "area": "playacar",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 51814,
+            "midCents": 51814,
+            "highCents": 51814,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "hotel-plaza-playa": [],
-    "hotel-12-bees-playa": [],
-    "hacienda-morelos": [],
+    "hotel-12-bees-playa": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hotel-12-bees-playa-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Room, 2 Twin Beds, Non Smoking. Breakfast included. Refundable before January 17; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used. Days Inn is the renovated former Hotel 12 Bees; the property identity has been checked.",
+          "ru": "Номер: номер с двумя односпальными кроватями, для некурящих. Завтрак включён. Возврат до 17 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог. Days Inn — бывший Hotel 12 Bees после реконструкции; соответствие отеля проверено."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playa-inland",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 63800
+          }
+        ],
+        "rates": [
+          {
+            "area": "playa-inland",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 9114,
+            "midCents": 9114,
+            "highCents": 9114,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hotel-12-bees-playa-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Room, 2 Twin Beds, Non Smoking. Breakfast included. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Days Inn is the renovated former Hotel 12 Bees; the property identity has been checked.",
+          "ru": "Номер: номер с двумя односпальными кроватями, для некурящих. Завтрак включён. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Days Inn — бывший Hotel 12 Bees после реконструкции; соответствие отеля проверено."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "playa-inland",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 66800
+          }
+        ],
+        "rates": [
+          {
+            "area": "playa-inland",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 9543,
+            "midCents": 9543,
+            "highCents": 9543,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "hacienda-morelos": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hacienda-morelos-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Habitación Superior, vista al Mar (No balcony). Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: Superior с видом на море, без балкона. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "puerto-morelos",
+            "checkIn": "2027-01-05",
+            "checkOut": "2027-01-12",
+            "observedOn": "2026-12-23",
+            "totalCents": 197200
+          }
+        ],
+        "rates": [
+          {
+            "area": "puerto-morelos",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 28171,
+            "midCents": 28171,
+            "highCents": 28171,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-05",
+                "checkOut": "2027-01-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-hacienda-morelos-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Habitación Superior, vista al Mar (No balcony). Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: Superior с видом на море, без балкона. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "puerto-morelos",
+            "checkIn": "2027-02-05",
+            "checkOut": "2027-02-12",
+            "observedOn": "2026-12-23",
+            "totalCents": 167600
+          }
+        ],
+        "rates": [
+          {
+            "area": "puerto-morelos",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 23943,
+            "midCents": 23943,
+            "highCents": 23943,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-05",
+                "checkOut": "2027-02-12"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "amar-inn-puerto-morelos": [],
-    "fairmont-mayakoba": [],
-    "banyan-tree-mayakoba": [],
+    "fairmont-mayakoba": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-fairmont-mayakoba-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Fairmont, Room, 1 King Bed, Non Smoking. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: номер Fairmont с кроватью king-size, для некурящих. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "mayakoba",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 583800
+          }
+        ],
+        "rates": [
+          {
+            "area": "mayakoba",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 83400,
+            "midCents": 83400,
+            "highCents": 83400,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-fairmont-mayakoba-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Casita, Deluxe Room, 1 King Bed, Non Smoking. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: Casita Deluxe с кроватью king-size, для некурящих. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "mayakoba",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 538500
+          }
+        ],
+        "rates": [
+          {
+            "area": "mayakoba",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 76929,
+            "midCents": 76929,
+            "highCents": 76929,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "banyan-tree-mayakoba": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-banyan-tree-mayakoba-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Bliss Pool Villa. Meal plan unconfirmed. Refundable before January 4; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: вилла Bliss с бассейном. Питание не уточнено. Возврат до 4 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "mayakoba",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 904800
+          }
+        ],
+        "rates": [
+          {
+            "area": "mayakoba",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 129257,
+            "midCents": 129257,
+            "highCents": 129257,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-banyan-tree-mayakoba-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Bliss Pool Villa. Meal plan unconfirmed. Refundable before February 4; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: вилла Bliss с бассейном. Питание не уточнено. Возврат до 4 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "mayakoba",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 919200
+          }
+        ],
+        "rates": [
+          {
+            "area": "mayakoba",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 131314,
+            "midCents": 131314,
+            "highCents": 131314,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "hotel-akumal-caribe": [],
     "secrets-akumal": [],
-    "na-balam": [],
-    "ixchel-beach-hotel": [],
+    "na-balam": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-na-balam-2027-01-family-2026-12-22",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-22",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Reference room: a two-bedroom suite, not a standard room. Breakfast included; nonrefundable rate. The observed total includes USD 37 in local tax payable at the property. A separate USD 50 damage deposit may be required; its refund terms are unconfirmed and it is not included in the trip cost. This is one observed offer, not a guaranteed price for January.",
+          "ru": "Ориентир для двухспального люкса, а не стандартного номера. Завтрак включён, тариф невозвратный. Местный налог USD 37 уже входит в сумму, хотя оплачивается в отеле. Отдельно может потребоваться залог USD 50: условия возврата не уточнены, в расходы поездки он не включён. Это одно проверенное предложение, а не гарантированная цена на весь январь."
+        },
+        "exactStays": [
+          {
+            "area": "isla-mujeres-norte",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-22",
+            "totalCents": 535400
+          }
+        ],
+        "rates": [
+          {
+            "area": "isla-mujeres-norte",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 76486,
+            "midCents": 76486,
+            "highCents": 76486,
+            "observedOn": "2026-12-22",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ixchel-beach-hotel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-ixchel-beach-hotel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Standard Room. Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: стандартный номер. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "isla-mujeres-norte",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 419200
+          }
+        ],
+        "rates": [
+          {
+            "area": "isla-mujeres-norte",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 59886,
+            "midCents": 59886,
+            "highCents": 59886,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-ixchel-beach-hotel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "unknown",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Standard Room. Meal plan unconfirmed. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: стандартный номер. Питание не уточнено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "isla-mujeres-norte",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 499800
+          }
+        ],
+        "rates": [
+          {
+            "area": "isla-mujeres-norte",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 71400,
+            "midCents": 71400,
+            "highCents": 71400,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "posada-del-mar-isla-mujeres": [
       {
         "schemaVersion": 1,
@@ -788,8 +2530,226 @@
     ],
     "rocamar-isla-mujeres": [],
     "casa-las-tortugas-holbox": [],
-    "villas-flamingos-holbox": [],
-    "casa-mexicana-cozumel": [],
+    "villas-flamingos-holbox": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-villas-flamingos-holbox-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Bungalow, Garden View (2 Queen Beds). Breakfast included. Refundable before January 3; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used. Transfer terms conflict; confirm the transfer price separately.",
+          "ru": "Номер: бунгало с видом на сад и двумя кроватями queen-size. Завтрак включён. Возврат до 3 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог. Условия трансфера противоречивы; его стоимость нужно уточнить отдельно."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "holbox",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 551700
+          }
+        ],
+        "rates": [
+          {
+            "area": "holbox",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 78814,
+            "midCents": 78814,
+            "highCents": 78814,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-villas-flamingos-holbox-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Bungalow Arena, 2 Queen Beds. Breakfast included. Refundable before February 3; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Transfer terms conflict; confirm the transfer price separately.",
+          "ru": "Номер: бунгало Arena с двумя кроватями queen-size. Завтрак включён. Возврат до 3 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Условия трансфера противоречивы; его стоимость нужно уточнить отдельно."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "holbox",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 628500
+          }
+        ],
+        "rates": [
+          {
+            "area": "holbox",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 89786,
+            "midCents": 89786,
+            "highCents": 89786,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "casa-mexicana-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-casa-mexicana-cozumel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Deluxe room with a city or terrace view; breakfast included. Refundable before January 3; check the cutoff time. USD 970 is the total Expedia displayed; its rounded components add up to USD 1 more. The local tax is already included. Any unconfirmed mandatory charges remain open; no deposit amount is assumed.",
+          "ru": "Номер Deluxe с видом на город или террасу; завтрак включён. Возврат до 3 января, точное время нужно проверить. Expedia показала итог USD 970; сумма округлённых компонентов на USD 1 больше. Местный налог уже включён. Неуточнённые обязательные платежи остаются открытыми; сумма залога не предполагается."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-san-miguel",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 97000
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-san-miguel",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 13857,
+            "midCents": 13857,
+            "highCents": 13857,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-casa-mexicana-cozumel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Habitacion Deluxe vistas a la ciudad o terraza. Breakfast included. Refundable before February 3; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: Deluxe с видом на город или террасу. Завтрак включён. Возврат до 3 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-san-miguel",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 103500
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-san-miguel",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 14786,
+            "midCents": 14786,
+            "highCents": 14786,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "hotel-caribe-cozumel": [
       {
         "schemaVersion": 1,
@@ -836,10 +2796,446 @@
         "planningRange": "hotel"
       }
     ],
-    "zel-cozumel": [],
-    "westin-cozumel": [],
-    "iberostar-waves-cozumel": [],
-    "allegro-cozumel": []
+    "zel-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-zel-cozumel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "ZEL Room Garden View with breakfast; nonrefundable. All-inclusive is not part of this rate. USD 1,614 includes the displayed local tax, payable at the property. Any unconfirmed mandatory charges remain open; no deposit amount is assumed. This is one observed offer, not a guaranteed January price.",
+          "ru": "ZEL Room Garden View с завтраком; невозвратный тариф. Всё включено в эту цену не входит. В USD 1 614 уже учтён показанный местный налог, который оплачивается в отеле. Неуточнённые обязательные платежи остаются открытыми; сумма залога не предполагается. Это одно проверенное предложение, а не гарантированная цена января."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-north",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 161400
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-north",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 23057,
+            "midCents": 23057,
+            "highCents": 23057,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-zel-cozumel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "breakfast",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: ZEL Room Garden View. Breakfast included. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: ZEL с видом на сад. Завтрак включён. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-north",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 187800
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-north",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 26829,
+            "midCents": 26829,
+            "highCents": 26829,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "westin-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-westin-cozumel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Classic Room, 1 King Bed, Ocean View. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. A separate USD 100 deposit per night is listed; refund terms are unconfirmed. It is not included in trip expenses.",
+          "ru": "Номер: Classic с видом на океан и кроватью king-size. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Отдельно указан залог USD 100 за ночь; условия возврата не уточнены. В расходы поездки он не включён."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-north",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 202700
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-north",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 28957,
+            "midCents": 28957,
+            "highCents": 28957,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-westin-cozumel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "room-only",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Classic Room, 1 King Bed, Ocean View. Room-only rate. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. A separate USD 100 deposit per night is listed; refund terms are unconfirmed. It is not included in trip expenses.",
+          "ru": "Номер: Classic с видом на океан и кроватью king-size. Без питания. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Отдельно указан залог USD 100 за ночь; условия возврата не уточнены. В расходы поездки он не включён."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-north",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 183600
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-north",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 26229,
+            "midCents": 26229,
+            "highCents": 26229,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "iberostar-waves-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-iberostar-waves-cozumel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Premium Room. All-inclusive. Refundable before January 15; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: номер Premium. Всё включено. Возврат до 15 января, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-south",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 354400
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-south",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 50629,
+            "midCents": 50629,
+            "highCents": 50629,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-iberostar-waves-cozumel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "observed-terms",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Premium Room. All-inclusive. Refundable before February 15; check the cutoff time. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: номер Premium. Всё включено. Возврат до 15 февраля, точное время нужно проверить. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-south",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 434100
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-south",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 62014,
+            "midCents": 62014,
+            "highCents": 62014,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "allegro-cozumel": [
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-allegro-cozumel-2027-01-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Room. All-inclusive. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open. Rounded components differ from the displayed total by USD 1; the displayed total is used.",
+          "ru": "Номер: номер Superior. Всё включено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми. Округлённые компоненты расходятся с итогом на USD 1; используется показанный итог."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-south",
+            "checkIn": "2027-01-18",
+            "checkOut": "2027-01-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 285600
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-south",
+            "period": "2027-01",
+            "status": "research-estimate",
+            "lowCents": 40800,
+            "midCents": 40800,
+            "highCents": 40800,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-01-18",
+                "checkOut": "2027-01-25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "datasetVersion": "mj-allegro-cozumel-2027-02-family-2026-12-23",
+        "scope": "public",
+        "sourceKind": "lodging-observed",
+        "publicationStatus": "confirmed",
+        "asOf": "2026-12-23",
+        "unit": "USD cents per room-night",
+        "planningRange": "hotel",
+        "stayProfile": {
+          "style": "comfort",
+          "adults": 2,
+          "children": 1,
+          "rooms": 1,
+          "nights": 7,
+          "board": "all-inclusive",
+          "cancellation": "nonrefundable",
+          "currency": "USD",
+          "childAge": 7
+        },
+        "planningNotes": {
+          "en": "Room: Superior Room. All-inclusive. Nonrefundable. Shown taxes and itemized fees are already in the lodging total. Other unconfirmed mandatory charges remain open.",
+          "ru": "Номер: номер Superior. Всё включено. Тариф невозвратный. Показанные налоги и сборы уже входят в итог проживания. Неуточнённые обязательные платежи остаются открытыми."
+        },
+        "mandatoryChargesConfirmed": false,
+        "exactStays": [
+          {
+            "area": "cozumel-south",
+            "checkIn": "2027-02-18",
+            "checkOut": "2027-02-25",
+            "observedOn": "2026-12-23",
+            "totalCents": 322800
+          }
+        ],
+        "rates": [
+          {
+            "area": "cozumel-south",
+            "period": "2027-02",
+            "status": "research-estimate",
+            "lowCents": 46114,
+            "midCents": 46114,
+            "highCents": 46114,
+            "observedOn": "2026-12-23",
+            "hotelCount": 1,
+            "observationCount": 1,
+            "stayWindows": [
+              {
+                "checkIn": "2027-02-18",
+                "checkOut": "2027-02-25"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "areas": {
     "cancun-hotel": [

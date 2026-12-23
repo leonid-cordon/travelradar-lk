@@ -275,10 +275,10 @@ const hotelLists = {
       },
       {
         id: 'hotel-12-bees-playa',
-        name: 'Hotel 12 Bees',
+        name: 'Days Inn by Wyndham Playa del Carmen',
         photo: '/assets/images/my-journey/mexico-hotels/hotel-12-bees-playa-room.webp',
         point: [-87.07636, 20.63139],
-        officialBookingUrl: 'https://www.hotel12bees.com/',
+        officialBookingUrl: 'https://www.wyndhamhotels.com/days-inn/playa-del-carmen-mexico/days-inn-playa-del-carmen',
         fit: ['walk', 'food'],
         reason: 'Городской отель на 30-й авеню с бассейном на крыше, в пешей доступности от центра.',
         check: 'Уточните часы работы крыши, сторону окон и маршрут до нужного пляжа.',

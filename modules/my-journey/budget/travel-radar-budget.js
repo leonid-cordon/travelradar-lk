@@ -375,6 +375,11 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
   if (raw.validThrough && raw.asOf && stamp(raw.validThrough) < stamp(raw.asOf)) errors.push(issue('validityBeforeObservation', 'validThrough'));
   if (raw.sourceKind !== undefined && !text(raw.sourceKind, 80)) errors.push(issue('sourceKindInvalid', 'sourceKind'));
   if (raw.caveat !== undefined && (typeof raw.caveat !== 'string' || raw.caveat.length > 5000)) errors.push(issue('caveatInvalid', 'caveat'));
+  if (raw.planningNotes !== undefined && (!object(raw.planningNotes)
+      || !['en', 'ru'].every(lang => typeof raw.planningNotes[lang] === 'string' && raw.planningNotes[lang].length <= 1800))) {
+    errors.push(issue('caveatInvalid', 'planningNotes'));
+  }
+  if (raw.mandatoryChargesConfirmed !== undefined && typeof raw.mandatoryChargesConfirmed !== 'boolean') errors.push(issue('caveatInvalid', 'mandatoryChargesConfirmed'));
   const profile = raw.stayProfile;
   if (!object(profile)) errors.push(issue('profileMissing', 'stayProfile'));
   else {
@@ -388,7 +393,8 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
   }
   if (!Array.isArray(raw.rates) || raw.rates.length > MAX_ROWS) errors.push(issue('ratesInvalid', 'rates'));
   if (raw.exactStays !== undefined) {
-    if (scope !== 'internal-preview' || !Array.isArray(raw.exactStays) || raw.exactStays.length > MAX_ROWS) {
+    const publicObserved = scope === 'public' && raw.sourceKind === 'lodging-observed' && raw.publicationStatus === 'confirmed';
+    if ((!publicObserved && scope !== 'internal-preview') || !Array.isArray(raw.exactStays) || raw.exactStays.length > MAX_ROWS) {
       errors.push(issue('ratesInvalid', 'exactStays'));
     } else {
       const windows = new Set();
@@ -406,6 +412,11 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
         const key = `${stay.area}|${stay.checkIn}|${stay.checkOut}`;
         if (windows.has(key)) errors.push(issue('duplicateRate', path));
         windows.add(key);
+        if (publicObserved && (!Array.isArray(raw.rates) || !raw.rates.some(rate => object(rate) && rate.area === stay.area
+            && rate.period === stay.checkIn.slice(0, 7) && rate.status === 'research-estimate'
+            && Array.isArray(rate.stayWindows) && rate.stayWindows.some(window => object(window) && window.checkIn === stay.checkIn && window.checkOut === stay.checkOut)))) {
+          errors.push(issue('rateInvalid', path));
+        }
       });
     }
   }
@@ -467,7 +478,9 @@ function validateLodgingDataset(raw, { mode = 'public', now, maxAgeDays = DEFAUL
       ...(profile.children === 1 && Number.isInteger(profile.childAge) && profile.childAge >= 0 && profile.childAge <= 17 ? { childAge: profile.childAge } : {}),
       ...(previewBoardConfirmed ? { boardConfirmed: true } : {}) },
     caveat: raw.caveat || '',
-    ...(scope === 'internal-preview' && raw.exactStays ? { exactStays: raw.exactStays.map(({ area, checkIn, checkOut, observedOn, totalCents }) => ({
+    ...(raw.planningNotes ? { planningNotes: { en: raw.planningNotes.en, ru: raw.planningNotes.ru } } : {}),
+    ...(raw.mandatoryChargesConfirmed === false ? { mandatoryChargesConfirmed: false } : {}),
+    ...(raw.exactStays ? { exactStays: raw.exactStays.map(({ area, checkIn, checkOut, observedOn, totalCents }) => ({
       area, checkIn, checkOut, observedOn, totalCents,
     })) } : {}),
     rates: raw.rates.map(rate => rate.status === 'unknown' ? { area: rate.area, period: rate.period, status: 'unknown' } : {
@@ -534,7 +547,8 @@ function getLodgingEstimate(input = {}, raw = null, options = {}) {
   const exactStay = dates && !mismatches.length && dataset?.exactStays?.find(stay =>
     stay.area === input.area && stay.checkIn === input.checkIn && stay.checkOut === input.checkOut);
   const exactRate = exactStay && {
-    status: 'preview-estimate', observedOn: exactStay.observedOn, hotelCount: 1, observationCount: 1,
+    status: dataset.scope === 'public' ? 'research-estimate' : 'preview-estimate', observedOn: exactStay.observedOn, hotelCount: 1, observationCount: 1,
+    validThrough: dataset.rates.find(rate => rate.area === exactStay.area && rate.period === exactStay.checkIn.slice(0, 7))?.validThrough || null,
     stayWindows: [{ checkIn: exactStay.checkIn, checkOut: exactStay.checkOut }],
   };
   const months = (dates?.months || []).map(segment => {
@@ -575,7 +589,8 @@ function getLodgingEstimate(input = {}, raw = null, options = {}) {
     observedOn, checkedOn: validation.checkedOn, maxAgeDays,
     publicationStatus: sourceVerified ? 'confirmed' : 'unconfirmed',
     planningRange: dataset?.planningRange || null,
-    verification: sourceVerified ? 'declared-in-dataset' : 'not-confirmed', caveat: dataset?.caveat || ''
+    verification: sourceVerified ? 'declared-in-dataset' : 'not-confirmed', caveat: dataset?.caveat || '',
+    ...(dataset?.planningNotes ? { planningNotes: clone(dataset.planningNotes) } : {})
   };
   const coverage = {
     totalNights, pricedNights, unpricedNights, coveredNights: pricedNights, uncoveredNights: unpricedNights,
@@ -596,7 +611,7 @@ function getLodgingEstimate(input = {}, raw = null, options = {}) {
     amount: amountCents / 100, low: lowCents / 100, high: highCents / 100, amountCents, lowCents, highCents,
     coverage, source, profile, observedDates: observedOn, stayWindows,
     datasetVersion: source.datasetVersion, sourceKind: source.sourceKind,
-    board, taxesIncluded: complete, sourceVerified, extrapolated: coverage.extrapolated,
+    board, taxesIncluded: complete && dataset?.mandatoryChargesConfirmed !== false, sourceVerified, extrapolated: coverage.extrapolated,
     reasons: unique(reasons), warnings: unique(warnings), issues: unique([...reasons, ...warnings]),
     validation: { valid: validation.valid, errors: validation.errors, warnings: validation.warnings }
   });
@@ -947,6 +962,35 @@ function selectJourneyLodging(input, profiles) {
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return candidates[0] || null;
   const periods = new Set();
   for (let day = start; day < end; day += DAY) periods.add(new Date(day).toISOString().slice(0, 7));
+  const perMonth = [...periods].map(period => ({ period,
+    data: candidates.find(data => data.rates.some(rate => rate.period === period && rate.status !== 'unknown')),
+  }));
+  const reference = perMonth[0]?.data?.stayProfile;
+  if (perMonth.every(row => row.data?.scope === 'public' && row.data.publicationStatus === 'confirmed'
+      && ['hotel-direct', 'lodging-observed'].includes(row.data.sourceKind)
+      && ['adults', 'children', 'rooms', 'style', 'currency', 'nights', 'childAge']
+        .every(field => row.data.stayProfile[field] === reference[field]))) {
+    const selected = [...new Set(perMonth.map(row => row.data))];
+    if (selected.length === 1) return selected[0];
+    const base = selected[0], boards = new Set(selected.map(data => data.stayProfile.board));
+    const refunds = new Set(selected.map(data => data.stayProfile.cancellation));
+    const planningNotes = Object.fromEntries(['en', 'ru'].map(lang => [lang, perMonth
+      .filter(row => row.data.planningNotes?.[lang])
+      .map(row => `${row.period}: ${row.data.planningNotes[lang]}`).join(' ')]));
+    return { ...base,
+      sourceKind: 'lodging-observed',
+      datasetVersion: `${base.datasetVersion.slice(0, 32)}-combined-${[...periods].join('-')}`,
+      asOf: selected.map(data => data.asOf).filter(Boolean).sort().at(-1) || base.asOf,
+      validThrough: selected.map(data => data.validThrough).filter(Boolean).sort()[0] || null,
+      planningRange: selected.every(data => data.planningRange === 'hotel') ? 'hotel' : 'area',
+      stayProfile: { ...base.stayProfile, board: boards.size === 1 ? base.stayProfile.board : 'unknown',
+        cancellation: refunds.size === 1 ? base.stayProfile.cancellation : 'observed-terms' },
+      ...(planningNotes.en || planningNotes.ru ? { planningNotes } : {}),
+      mandatoryChargesConfirmed: selected.every(data => data.mandatoryChargesConfirmed !== false),
+      rates: perMonth.flatMap(row => row.data.rates.filter(rate => rate.period === row.period)),
+      exactStays: perMonth.flatMap(row => (row.data.exactStays || []).filter(stay => stay.checkIn.startsWith(row.period))),
+    };
+  }
   return candidates.find(data => [...periods].every(period => data.rates.some(rate => rate.period === period && rate.status !== 'unknown')))
     || candidates[0] || null;
 }
@@ -1183,6 +1227,8 @@ function calculate(input = {}, config = mexicoConfig, options = {}) {
     metadata: {
       calculationVersion: config.calculationVersion, modelVersion: config.modelVersion, ratesVersion: config.version,
       datasetVersion: lodging.datasetVersion, lodgingDatasetVersion: lodging.datasetVersion, lodgingSource: lodging.source,
+      ...(stayLine.details?.source?.planningNotes && ['research-estimate', 'preview-estimate'].includes(stayLine.status)
+        ? { lodgingNotes: clone(stayLine.details.source.planningNotes) } : {}),
       ...(familyPlanning ? { referenceChildAge: 7 } : {}),
       assessedAt: now.toISOString(), releaseDate: config.releaseDate, rateReviewDate: null, dataMode,
       dataStatus: containsDemo ? 'demo' : containsPreview ? 'preview' : containsResearch ? 'research' : 'own-prices', containsDemo, containsPreview, containsResearch,
@@ -1509,7 +1555,7 @@ const compactMessages = {
   previewProfile: ['Prices for 2 adults and 1 room. Food is budgeted separately.', 'Цены на двоих взрослых за один номер. Питание считается отдельно.', 'Ціни на двох дорослих за один номер. Харчування рахується окремо.'],
   previewMealSummary: ['Food budgeted separately', 'Питание отдельно', 'Харчування окремо'],
   previewNonrefundable: ['Nonrefundable rate', 'Невозвратный тариф', 'Тариф без повернення'],
-  previewExactStay: ['Observed rate for these dates', 'Цена, которую отель показывал на эти даты', 'Ціна, яку готель показував на ці дати'],
+  previewExactStay: ['Observed lodging price for these dates', 'Проверенная цена на эти даты', 'Перевірена ціна на ці дати'],
   previewExactStayNote: ['The hotel showed this price for these dates. Check the current total and availability before booking.', 'Отель показывал эту цену на выбранные даты. Проверьте текущую сумму и наличие перед бронированием.', 'Готель показував цю ціну на вибрані дати. Перевірте актуальну суму й наявність перед бронюванням.'],
   observedMeals: ['Rates without meals: {roomOnly}. Rates with meals unspecified: {unspecified}.', 'Тарифов без питания: {roomOnly}. Тарифов, где питание не указано: {unspecified}.', 'Тарифів без харчування: {roomOnly}. Тарифів, де харчування не вказано: {unspecified}.'],
   observedMealExample: ['{plan} · {price} for 7 nights for two adults. Hotels: {hotels}.', '{plan} · {price} за 7 ночей на двоих. Отелей: {hotels}.', '{plan} · {price} за 7 ночей на двох. Готелів: {hotels}.'],
@@ -1561,7 +1607,7 @@ const compactMessages = {
   researchProfile: ['Reference: 2 adults, no children, 1 room · room only.', 'Профиль: 2 взрослых, без детей, 1 номер · без питания.', 'Профіль: 2 дорослих, без дітей, 1 номер · без харчування.'],
   checkedOn: ['Observed: {date}', 'Проверено: {date}', 'Перевірено: {date}'],
   observedWindow: ['Observed stays: {dates}', 'Наблюдавшиеся даты: {dates}', 'Спостережені дати: {dates}'],
-  sampleSize: ['Sample: {hotels} hotels, {observations} observations', 'Выборка: отелей — {hotels}, наблюдений — {observations}', 'Вибірка: готелів — {hotels}, спостережень — {observations}'],
+  sampleSize: ['Hotels sampled: {hotels} · Prices checked: {observations}', 'Отелей в выборке: {hotels} · Проверенных цен: {observations}', 'Готелів у вибірці: {hotels} · Перевірених цін: {observations}'],
   priceCanChange: ['The price can change by booking time.', 'К бронированию сумма может измениться.', 'До бронювання сума може змінитися.'],
   unknownNights: ['{missing} of {total} nights have no rate.', 'Нет ставки для {missing} из {total} ночей.', 'Немає ставки для {missing} із {total} ночей.'],
   coveredNights: ['Nights with rates: {covered} / {total}', 'Ставки найдены для ночей: {covered} / {total}', 'Ставки знайдено для ночей: {covered} / {total}'],
@@ -1589,6 +1635,7 @@ const compactMessages = {
   staleRate: ['The observation is out of date. A new quote is needed.', 'Наблюдение устарело. Нужна новая цена.', 'Спостереження застаріло. Потрібна нова ціна.'],
   extrapolated: ['A different stay length is an extrapolation from the observed profile; confirm the actual total.', 'Другой срок — экстраполяция наблюдавшегося профиля; подтвердите итоговую цену.', 'Інший строк — екстраполяція спостереженого профілю; підтвердьте підсумкову ціну.'],
   taxesIncludedResearch: ['The researched room line includes taxes and mandatory hotel charges. No automatic hotel surcharge is added.', 'Налоги и обязательные сборы входят в исследованную строку жилья. Автоматическая доплата отеля не добавляется.', 'Податки й обов’язкові збори входять до дослідженого рядка житла. Автоматична доплата готелю не додається.'],
+  lodgingChargesOpen: ['The lodging total includes the taxes itemized in the offer. Any unconfirmed mandatory charges remain open.', 'В сумму жилья входят налоги, показанные в предложении. Неуточнённые обязательные платежи остаются открытыми.', 'До суми житла входять податки, показані у пропозиції. Неуточнені обов’язкові платежі залишаються відкритими.'],
   confirmPrice: ['Apply this price', 'Применить эту цену', 'Застосувати цю ціну'],
   reconfirmPrice: ['Confirm for these details', 'Подтвердить для этих условий', 'Підтвердити для цих умов'],
   leaveUnknown: ['Leave unpriced', 'Оставить неизвестным', 'Залишити невідомим'],
@@ -2546,6 +2593,8 @@ class TravelBudgetCalculator {
         if(this.config.updateStayQuote&&allUnknown&&this.input.stayMode!=='custom') texts[0]=this.tr('directStayAvailable');
         if(periods.length&&['preview-estimate','research-estimate','test-estimate'].includes(line?.status)) texts.push(periods.join(' / '));
         if (dates.length&&(!this.hub||!allUnknown)) texts.push(this.tr('checkedOn',{date:dates.map(v=>dateText(v,this.language)).join(', ')}));
+        const planningNote = detail.source?.planningNotes?.[this.language] || detail.source?.planningNotes?.en;
+        if (planningNote && !allUnknown && this.input.stayMode==='estimate') texts.push(planningNote.split('. ')[0]);
         if (line?.status==='preview-estimate') {
           if (detail.coverage?.profile?.cancellation==='nonrefundable') texts.push(this.tr('previewNonrefundable'));
           if (detail.board!=='all-inclusive') texts.push(this.tr('previewMealSummary'));
@@ -2644,7 +2693,9 @@ class TravelBudgetCalculator {
     }
     if (this.dataMode==='preview' && this.options.context!=='hub') content+='<p class="tc-notice">'+e(tr(coverage?.exactStay?'previewExactStayNote':'previewCaveat'))+'</p>';
     if(!this.hub||coverage?.coveredNights>0&&this.input.stayMode==='estimate') content+=this.observationHTML();
-    if (line && ['research-estimate','preview-estimate','test-estimate','partial'].includes(line.status)) content+='<p class="tc-hint">'+e(tr('taxesIncludedResearch'))+'</p>';
+    if (line && ['research-estimate','preview-estimate','test-estimate','partial'].includes(line.status)) content+='<p class="tc-hint">'+e(tr(line.details?.taxesIncluded === false ? 'lodgingChargesOpen' : 'taxesIncludedResearch'))+'</p>';
+    const planningNote = line?.details?.source?.planningNotes?.[this.language] || line?.details?.source?.planningNotes?.en;
+    if (planningNote && line?.status==='research-estimate') content+='<p class="tc-notice" data-lodging-planning-note>'+e(planningNote)+'</p>';
     if (r && r.nights!==7 && line && line.status!=='unknown') content+='<p class="tc-hint">'+e(tr('extrapolated'))+'</p>';
     if (this.dataState==='error') content+='<p class="tc-notice" role="status">'+e(tr('dataUnavailable'))+'</p>';
     if (this.dataState==='loading') content+='<p class="tc-hint" role="status">'+e(tr('dataLoading'))+'</p>';

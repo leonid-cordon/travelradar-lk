@@ -13,6 +13,9 @@ let assets;
 
 const keyFor = variant => `${variant.area}:${variant.hotel}`;
 const recordFor = (draft, key) => draft.budgets?.[key] || {};
+const escapeText = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
 
 function loadBudgetAssets() {
   if (assets) return assets;
@@ -46,6 +49,7 @@ function validSnapshot(snapshot) {
 }
 
 export function snapshotSummary(snapshot, trip) {
+  const lodgingNote = snapshot.metadata?.lodgingNotes?.[language] || snapshot.metadata?.lodgingNotes?.en;
   const total = new Intl.NumberFormat(intlLocale, { style: 'currency', currency: snapshot.currency, currencyDisplay: 'code' });
   const recheck = expenseNames(snapshot.recheck);
   const unknown = expenseNames(snapshot.unknown.filter(key => !snapshot.recheck.includes(key)));
@@ -60,6 +64,7 @@ export function snapshotSummary(snapshot, trip) {
     ${recheck ? `<p class="mj-budget-gap"><strong>${words.recheck}</strong> ${recheck}</p>` : ''}
     ${snapshot.metadata?.containsDemo || snapshot.metadata?.containsResearch ? `<p>${words.demo}</p>` : ''}
     ${snapshot.metadata?.containsPreview ? `<p>${words.localEstimate}</p>` : ''}
+    ${lodgingNote ? `<p class="mj-budget-gap" data-mj-lodging-note>${escapeText(lodgingNote)}</p>` : ''}
     ${snapshot.breakdown?.stay?.details?.guideUrl && snapshot.breakdown?.food?.details?.coverageFraction > 0
       ? `<p class="mj-budget-gap">${words.mealsRecheck}</p>` : ''}
     ${tripChanged ? `<p class="mj-budget-gap">${words.tripChanged}</p>` : ''}`;

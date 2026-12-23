@@ -52,6 +52,10 @@ export function estimateFields(value) {
   const unknown = expenseIds.filter(key => value.unknown.includes(key));
   const recheck = unknown.filter(key => value.recheck.includes(key));
   const mealPlan = value.mealPlan || value.breakdown?.stay?.details?.board;
+  const notes = value.metadata.lodgingNotes;
+  const lodgingNotes = notes && typeof notes === 'object'
+    && ['en', 'ru'].every(lang => typeof notes[lang] === 'string' && notes[lang].length <= 1800)
+    ? { en: notes.en, ru: notes.ru } : null;
   return {
     schemaVersion: 2, currency: value.currency, total: value.total,
     adults: input.guests, children: input.children, rooms: input.rooms,
@@ -61,6 +65,7 @@ export function estimateFields(value) {
       assessedAt: new Date(assessed).toISOString(), containsDemo: value.metadata.containsDemo === true,
       containsResearch: value.metadata.containsResearch === true || value.metadata.containsPreview === true,
       ...(value.metadata.referenceChildAge === 7 && input.children === 1 ? { referenceChildAge: 7 } : {}),
+      ...(lodgingNotes ? { lodgingNotes } : {}),
       calculationVersion: typeof calculationVersion === 'string' && /^[\w.-]{1,40}$/.test(calculationVersion) ? calculationVersion : null,
       lodgingDatasetVersion: typeof lodgingDatasetVersion === 'string' && /^[\w.-]{1,80}$/.test(lodgingDatasetVersion) ? lodgingDatasetVersion : null,
     },
