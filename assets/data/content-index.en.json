@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-08T01:01:01.032Z",
-  "count": 144,
+  "generated_at": "2026-12-26T09:38:00.877Z",
+  "count": 145,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -1771,6 +1771,105 @@
         ]
       },
       "search_text": "best day trips from cancun for first time travelers choose cancun day trips by travel time effort season risk whether you should go alone or book a tour best day trips from cancun things to do mexico"
+    },
+    {
+      "slug": "best-day-trips-punta-cana-excursions",
+      "lang": "en",
+      "primary_section": "things-to-do",
+      "section_label": "Things to Do",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": "punta-cana",
+      "destination": "punta-cana",
+      "related_destinations": [],
+      "content_type": "comparison",
+      "tags": [
+        "day-trips",
+        "island-trip",
+        "beaches",
+        "snorkeling",
+        "cenotes",
+        "theme-parks"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "book",
+      "title": "Best Day Trips from Punta Cana: Saona, Cayo Levantado and Beyond",
+      "description": "Compare Saona, Cayo Levantado, Scape Park and Macao from Punta Cana by beach time, hotel pickup, ticket costs and what you can fit into one day.",
+      "url": "https://travelradarlk.com/en/content/best-day-trips-punta-cana-excursions",
+      "image": "https://travelradarlk.com/assets/images/content/best-day-trips-punta-cana-excursions/card_1200x600.jpg",
+      "image_alt": "Travelers boarding excursion boats at the Bayahibe waterfront for a trip to Saona Island",
+      "date_published": "2026-12-25T12:00:00+00:00",
+      "date_modified": "2026-12-25T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "best",
+          "day",
+          "trips",
+          "from",
+          "puntacana",
+          "saona",
+          "cayo",
+          "levantado",
+          "beyond"
+        ],
+        "description": [
+          "compare",
+          "saona",
+          "cayo",
+          "levantado",
+          "scape",
+          "park",
+          "macao",
+          "from",
+          "puntacana",
+          "by",
+          "beach",
+          "time",
+          "hotel",
+          "pickup",
+          "ticket",
+          "costs",
+          "what",
+          "you",
+          "can",
+          "fit",
+          "into",
+          "one",
+          "day"
+        ],
+        "metadata": [
+          "best",
+          "day",
+          "trips",
+          "puntacana",
+          "excursions",
+          "things",
+          "to",
+          "do",
+          "dominican",
+          "punta",
+          "cana",
+          "island",
+          "trip",
+          "beach",
+          "snorkeling",
+          "cenotes",
+          "theme",
+          "parks",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "best day trips from puntacana saona cayo levantado beyond compare saona cayo levantado scape park macao from puntacana by beach time hotel pickup ticket costs what you can fit into one day best day trips puntacana excursions things to do dominican punta cana island trip beach snorkeling cenotes theme parks first timer couples family"
     },
     {
       "slug": "best-eco-resorts-tulum-sustainable-luxury",

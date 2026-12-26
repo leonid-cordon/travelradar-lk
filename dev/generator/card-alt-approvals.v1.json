@@ -1,6 +1,14 @@
 {
   "version": 1,
   "records": {
+    "best-day-trips-punta-cana-excursions": {
+      "image": "/assets/images/content/best-day-trips-punta-cana-excursions/card_1200x600.jpg",
+      "alt": {
+        "en": "Travelers boarding excursion boats at the Bayahibe waterfront for a trip to Saona Island",
+        "ru": "На набережной Байяхибе туристы садятся в экскурсионные катера, чтобы отправиться на остров Саона",
+        "uk": "На набережній Баяїбе мандрівники сідають на екскурсійні катери, щоб вирушити на острів Саона"
+      }
+    },
     "turks-and-caicos-travel-guide": {
       "image": "/assets/images/content/turks-and-caicos-travel-guide/card_1200x600.jpg",
       "alt": {

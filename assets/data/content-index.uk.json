@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-08T01:01:01.477Z",
-  "count": 144,
+  "generated_at": "2026-12-26T09:38:13.754Z",
+  "count": 145,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -1778,6 +1778,107 @@
         ]
       },
       "search_text": "наикращі поіздки на день із cancun для першого разу як вибрати day trip із cancun за часом у дорозі складністю сезоном і тим іхати самостіино чи брати тур best day trips from cancun things to do чим заинятися mexico"
+    },
+    {
+      "slug": "best-day-trips-punta-cana-excursions",
+      "lang": "uk",
+      "primary_section": "things-to-do",
+      "section_label": "Чим зайнятися",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": "punta-cana",
+      "destination": "punta-cana",
+      "related_destinations": [],
+      "content_type": "comparison",
+      "tags": [
+        "day-trips",
+        "island-trip",
+        "beaches",
+        "snorkeling",
+        "cenotes",
+        "theme-parks"
+      ],
+      "audience": [
+        "first-timer",
+        "couples",
+        "family"
+      ],
+      "featured": 0,
+      "intent": "book",
+      "title": "Найкращі одноденні екскурсії з Пунта-Кани: Саона, Кайо-Левантадо й інші маршрути",
+      "description": "Куди поїхати з Пунта-Кани на день? Порівнюємо ціни, час виїзду з готелю й тривалість зупинок на Саоні, Кайо-Левантадо, у Scape Park і на пляжі Макао.",
+      "url": "https://travelradarlk.com/ua/content/best-day-trips-punta-cana-excursions",
+      "image": "https://travelradarlk.com/assets/images/content/best-day-trips-punta-cana-excursions/card_1200x600.jpg",
+      "image_alt": "На набережній Баяїбе мандрівники сідають на екскурсійні катери, щоб вирушити на острів Саона",
+      "date_published": "2026-12-25T12:00:00+00:00",
+      "date_modified": "2026-12-25T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "наикращі",
+          "одноденні",
+          "екскурсіі",
+          "з",
+          "puntacana",
+          "саона",
+          "каио",
+          "левантадо",
+          "інші",
+          "маршрути"
+        ],
+        "description": [
+          "куди",
+          "поіхати",
+          "з",
+          "puntacana",
+          "на",
+          "день",
+          "порівнюємо",
+          "ціни",
+          "час",
+          "виізду",
+          "hotel",
+          "тривалість",
+          "зупинок",
+          "саоні",
+          "каио",
+          "левантадо",
+          "у",
+          "scape",
+          "park",
+          "і",
+          "beach",
+          "макао"
+        ],
+        "metadata": [
+          "best",
+          "day",
+          "trips",
+          "puntacana",
+          "excursions",
+          "things",
+          "to",
+          "do",
+          "чим",
+          "заинятися",
+          "dominican",
+          "punta",
+          "cana",
+          "island",
+          "trip",
+          "beach",
+          "snorkeling",
+          "cenotes",
+          "theme",
+          "parks",
+          "first",
+          "timer",
+          "couples",
+          "family"
+        ]
+      },
+      "search_text": "наикращі одноденні екскурсіі з puntacana саона каио левантадо інші маршрути куди поіхати з puntacana на день порівнюємо ціни час виізду hotel тривалість зупинок саоні каио левантадо у scape park і beach макао best day trips puntacana excursions things to do чим заинятися dominican punta cana island trip beach snorkeling cenotes theme parks first timer couples family"
     },
     {
       "slug": "best-eco-resorts-tulum-sustainable-luxury",
