@@ -1,0 +1,33 @@
+/* Только локальная редакция маршрута. Кадрирование и пять столбцов. */
+#journal .picture img{object-position:19% 51%}
+#journal small{display:block;font-size:15px;line-height:1.55;color:var(--muted);margin:1.35em 0}
+#journal .stat-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+#journal .day-pages .scenario-card{overflow-wrap:anywhere}
+#journal .days22:not(:has(.day-controls)){display:block}
+#journal .days22:not(:has(.day-controls)) .scenario-tag{display:block}
+#journal .days22:not(:has(.day-controls)) .scenario-card{margin-bottom:12px}
+#journal .article-image img{height:auto;aspect-ratio:2/1}
+#journal .days22 .article-image{margin:1.3em 0 0}
+#journal .stat-row .stat-item{min-width:0}
+@media(min-width:821px){
+ #journal #base table{table-layout:fixed;width:100%}
+ #journal #base :is(td,th){padding:15px clamp(9px,1vw,15px);width:auto;overflow-wrap:anywhere;hyphens:auto}
+ #journal #base th:nth-child(1){width:20%}
+ #journal #base th:nth-child(2){width:19%}
+ #journal #base th:nth-child(3){width:23%}
+ #journal #base th:nth-child(4){width:19%}
+}
+@media(max-width:820px){
+ #journal .stat-row{grid-template-columns:1fr 1fr}
+ #journal #base :is(td,th){overflow-wrap:anywhere}
+}
+@media print{
+ #journal .day-pages .scenario-card[hidden],#journal .days22 .scenario-tag{display:block!important}
+ #journal .day-pages .scenario-card{break-inside:avoid}
+ #journal .days22{display:block}
+}
+/* Прямая ссылка на день оставляет переключатель над текстом. */
+#journal .days22:not(.expanded) .day-pages>.scenario-card{scroll-margin-top:59px}
+@media(max-width:820px){
+ #journal .days22:not(.expanded) .day-pages>.scenario-card{scroll-margin-top:116px}
+}
