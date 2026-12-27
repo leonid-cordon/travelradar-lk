@@ -723,6 +723,42 @@
           "sargassum-forecast-2026-caribbean-beaches"
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.0566,
+          13.85616
+        ]
+      },
+      "properties": {
+        "id": "saint-lucia",
+        "name": "Soufrière (Saint Lucia)",
+        "shortName": "Saint Lucia",
+        "category": "island",
+        "categoryLabel": "Island Hub",
+        "region": "caribbean",
+        "regionLabel": "Caribbean Islands",
+        "detailLevel": "basic",
+        "verdict": "Stay near the Pitons or head north for Reduit Beach",
+        "image": "/assets/images/content/eastern-caribbean-saint-lucia-st-maarten-guide/card_1200x600.jpg",
+        "description": "Soufrière sits on Saint Lucia’s west coast near the Pitons. Compare a hillside stay here with a beach holiday in Rodney Bay.",
+        "facts": [
+          {
+            "label": "Airports",
+            "value": "UVF · SLU"
+          },
+          {
+            "label": "Region",
+            "value": "Caribbean Islands"
+          }
+        ],
+        "featuredSlugs": [
+          "eastern-caribbean-saint-lucia-st-maarten-guide"
+        ]
+      }
     }
   ]
 }
