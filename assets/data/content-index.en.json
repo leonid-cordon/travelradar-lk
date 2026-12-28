@@ -2,8 +2,8 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-27T18:55:32.911Z",
-  "count": 146,
+  "generated_at": "2026-12-28T22:44:47.616Z",
+  "count": 147,
   "records": [
     {
       "slug": "7-day-riviera-maya-itinerary",
@@ -1954,6 +1954,92 @@
         ]
       },
       "search_text": "best eco resorts in tulum sustainable luxury what to expect which tulum eco resorts have real ac are full solar candlelight detox who should skip them an honest booking guide by fit best eco resorts tulum sustainable luxury stay hotel mexico boutique couples solo"
+    },
+    {
+      "slug": "best-family-all-inclusive-resorts-punta-cana",
+      "lang": "en",
+      "primary_section": "stay",
+      "section_label": "Stay & Hotels",
+      "country": "dominican-republic",
+      "catalog_directions": [
+        "dominican-republic"
+      ],
+      "region": "punta-cana",
+      "destination": "punta-cana",
+      "related_destinations": [],
+      "content_type": "comparison",
+      "tags": [
+        "all-inclusive",
+        "family-resort",
+        "beaches",
+        "budget",
+        "booking-checklist"
+      ],
+      "audience": [
+        "family"
+      ],
+      "featured": 0,
+      "intent": "book",
+      "title": "Best All-Inclusive Resorts in Punta Cana for Families",
+      "description": "Compare six Punta Cana all-inclusive resorts for families by kids’ club ages, water park access, room layouts and the extras that change a seven-night bill.",
+      "url": "https://travelradarlk.com/en/content/best-family-all-inclusive-resorts-punta-cana",
+      "image": "https://travelradarlk.com/assets/images/content/best-family-all-inclusive-resorts-punta-cana/card_1200x600.jpg",
+      "image_alt": "A family walking along the palm-lined shore of Punta Cana",
+      "date_published": "2026-12-28T12:00:00+00:00",
+      "date_modified": "2026-12-28T12:00:00+00:00",
+      "search_fields": {
+        "title": [
+          "best",
+          "allinclusive",
+          "resorts",
+          "in",
+          "puntacana",
+          "for",
+          "family"
+        ],
+        "description": [
+          "compare",
+          "six",
+          "puntacana",
+          "allinclusive",
+          "resorts",
+          "for",
+          "family",
+          "by",
+          "kids",
+          "club",
+          "ages",
+          "water",
+          "park",
+          "access",
+          "room",
+          "layouts",
+          "the",
+          "extras",
+          "that",
+          "change",
+          "a",
+          "seven",
+          "night",
+          "bill"
+        ],
+        "metadata": [
+          "best",
+          "family",
+          "allinclusive",
+          "resorts",
+          "puntacana",
+          "stay",
+          "hotel",
+          "dominican",
+          "punta",
+          "cana",
+          "beach",
+          "budget",
+          "checklist"
+        ]
+      },
+      "search_text": "best allinclusive resorts in puntacana for family compare six puntacana allinclusive resorts for family by kids club ages water park access room layouts the extras that change a seven night bill best family allinclusive resorts puntacana stay hotel dominican punta cana beach budget checklist"
     },
     {
       "slug": "best-family-resorts-cancun",
