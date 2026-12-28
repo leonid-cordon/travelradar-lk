@@ -34,6 +34,9 @@
                 var activeClass = key === initialPreset ? ' is-active' : '';
                 return '<button type="button" class="tr-chip' + activeClass + '" data-preset="' + key + '" title="' + p.fullLabel + '" aria-label="' + p.fullLabel + '">' + p.shortLabel + '</button>';
             }).join(''),
+            options.worldView
+                ? '        <button type="button" class="tr-chip" data-role="world-view" aria-pressed="false">Весь мир</button>'
+                : '',
             '      </div>',
             '      <span class="tr-toolbar-divider" aria-hidden="true"></span>',
             '      <div class="tr-chip-row" data-group="filters" role="group" aria-label="Category filter">',
@@ -194,10 +197,12 @@
         var scrollToggleBtn = widgetEl.querySelector('[data-role="scroll-toggle"]');
         var mobileFocusBtn = widgetEl.querySelector('[data-role="mobile-focus-toggle"]');
         var presetsRow = widgetEl.querySelector('[data-group="presets"]');
+        var worldButton = widgetEl.querySelector('[data-role="world-view"]');
         var filtersRow = widgetEl.querySelector('[data-group="filters"]');
 
         var selectedId = null;
         var activePreset = options.initialPreset || 'overview';
+        var worldActive = false;
         var activeCategory = 'all';
         var featuresById = Object.create(null);
         var allFeatures = [];
@@ -594,6 +599,13 @@
             var preset = cfg.presets[presetKey];
             if (!preset || !map) return;
 
+            if (worldActive) {
+                worldActive = false;
+                map.setMaxBounds(cfg.maxBounds);
+                map.setMinZoom(cfg.minZoom);
+                worldButton.textContent = 'Весь мир';
+                worldButton.setAttribute('aria-pressed', 'false');
+            }
             activePreset = presetKey;
 
             if (presetsRow) {
@@ -632,9 +644,23 @@
         // Region preset buttons
         if (presetsRow) {
             presetsRow.addEventListener('click', function (e) {
-                var btn = e.target.closest('[data-preset]');
+                var btn = e.target.closest('button[data-preset]');
                 if (!btn) return;
                 activatePreset(btn.getAttribute('data-preset'));
+            });
+        }
+        if (worldButton) {
+            worldButton.addEventListener('click', function () {
+                if (worldActive) {
+                    activatePreset(activePreset);
+                    return;
+                }
+                worldActive = true;
+                worldButton.textContent = 'К региону';
+                worldButton.setAttribute('aria-pressed', 'true');
+                map.setMaxBounds(null);
+                map.setMinZoom(0);
+                map.jumpTo({ center: [0, 20], zoom: 1 });
             });
         }
 

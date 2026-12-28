@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
     <link rel="stylesheet" href="/assets/css/article-content.css">
-    <link rel="stylesheet" href="/modules/calculator.css">
+    <link rel="stylesheet" href="/modules/my-journey/budget/travel-radar-budget.css">
 
     <script>
         (function () {
@@ -656,168 +656,10 @@
 
             <div id="calculator" class="section reveal">
                 <h2>Калькулятор бюджета Канкуна</h2>
-                <p>Выберите параметры поездки: калькулятор посчитает реалистичный диапазон и покажет, какие отели подходят выбранному стилю.</p>
-
-                <div class="calc2-widget">
-                    <div class="calc2-topbar">
-                        <div class="calc2-chip" id="c2-today"><strong>Сегодня:</strong> 25 апреля 2026</div>
-                        <div class="calc2-chip" id="c2-rate"><strong>USD/EUR:</strong> 1 USD ≈ 0.92 EUR</div>
-                        <div class="calc2-chip">Это оценка; реальные цены меняются по спросу</div>
-                    </div>
-
-                    <div class="calc2-fields">
-                        <div class="calc2-field">
-                            <label for="c2-origin">Откуда летите</label>
-                            <select id="c2-origin">
-                                <option value="europe">Европа</option>
-                                <option value="usa-ny">США - Нью-Йорк</option>
-                                <option value="usa-miami">США - Майами</option>
-                                <option value="usa-la">США - Лос-Анджелес</option>
-                                <option value="canada">Канада</option>
-                                <option value="other">Другое направление</option>
-                            </select>
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-date">Дата поездки</label>
-                            <input type="date" id="c2-date">
-                            <div class="calc2-field-hint">Чем ближе дата, тем чаще дороже перелеты и хорошие отели.</div>
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-nights">Количество ночей</label>
-                            <input type="number" id="c2-nights" value="7" min="3" max="30" inputmode="numeric">
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-people">Путешественники</label>
-                            <input type="number" id="c2-people" value="2" min="1" max="8" inputmode="numeric">
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-budget">Ваш бюджет на поездку</label>
-                            <input type="number" id="c2-budget" value="5000" min="1200" max="30000" step="100" inputmode="numeric">
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-format">Стиль поездки</label>
-                            <select id="c2-format">
-                                <option value="budget">Budget</option>
-                                <option value="comfort" selected>Comfort</option>
-                                <option value="ai">All Inclusive</option>
-                            </select>
-                        </div>
-                        <div class="calc2-field">
-                            <label for="c2-zone">Где жить</label>
-                            <select id="c2-zone">
-                                <option value="north">Hotel Zone - север</option>
-                                <option value="center" selected>Hotel Zone - центр</option>
-                                <option value="downtown">Downtown</option>
-                            </select>
-                            <div class="calc2-field-hint">Номера считаются автоматически: 2 человека на номер.</div>
-                        </div>
-                    </div>
-
-                    <details class="calc2-extras" id="c2-extras-toggle">
-                        <summary>Дополнительные расходы</summary>
-                        <div class="calc2-extras-grid">
-                            <label class="calc2-extra-item" for="c2-extra-baggage">
-                                <input type="checkbox" id="c2-extra-baggage">
-                                <span>Багаж</span>
-                                <button type="button" class="calc2-help" data-help-target="c2-help-baggage">?</button>
-                                <span class="calc2-help-text" id="c2-help-baggage" hidden>Стандартный багаж, если он не включен в билет.</span>
-                            </label>
-                            <label class="calc2-extra-item" for="c2-extra-insurance">
-                                <input type="checkbox" id="c2-extra-insurance">
-                                <span>Страховка</span>
-                                <button type="button" class="calc2-help" data-help-target="c2-help-insurance">?</button>
-                                <span class="calc2-help-text" id="c2-help-insurance" hidden>Базовая туристическая страховка на поездку.</span>
-                            </label>
-                            <label class="calc2-extra-item" for="c2-extra-transfer">
-                                <input type="checkbox" id="c2-extra-transfer">
-                                <span>Трансфер</span>
-                                <button type="button" class="calc2-help" data-help-target="c2-help-transfer">?</button>
-                                <span class="calc2-help-text" id="c2-help-transfer" hidden>Трансфер аэропорт - отель - аэропорт.</span>
-                            </label>
-                            <label class="calc2-extra-item" for="c2-extra-resort">
-                                <input type="checkbox" id="c2-extra-resort">
-                                <span>Resort fee</span>
-                                <button type="button" class="calc2-help" data-help-target="c2-help-resort">?</button>
-                                <span class="calc2-help-text" id="c2-help-resort" hidden>Дополнительный сбор отеля, который иногда не входит в базовую цену.</span>
-                            </label>
-                            <label class="calc2-extra-item" for="c2-extra-esim">
-                                <input type="checkbox" id="c2-extra-esim">
-                                <span>Интернет / eSIM</span>
-                                <button type="button" class="calc2-help" data-help-target="c2-help-esim">?</button>
-                                <span class="calc2-help-text" id="c2-help-esim" hidden>Цифровая SIM-карта для мобильного интернета без физической карты.</span>
-                            </label>
-                        </div>
-                    </details>
-
-                    <div class="calc2-result">
-                        <div class="calc2-result-label">Оценка бюджета на всех</div>
-                        <div class="calc2-range" aria-live="polite">
-                            <div class="calc2-range-card">
-                                <div class="calc2-range-label">Минимум</div>
-                                <div class="calc2-range-value" id="c2-price-min">$4,600</div>
-                            </div>
-                            <div class="calc2-range-card is-real">
-                                <div class="calc2-range-label">Реалистично</div>
-                                <div class="calc2-range-value" id="c2-price-real">$4,900</div>
-                            </div>
-                            <div class="calc2-range-card">
-                                <div class="calc2-range-label">Высокий спрос</div>
-                                <div class="calc2-range-value" id="c2-price-max">$5,300</div>
-                            </div>
-                        </div>
-
-                        <div class="calc2-category">
-                            <span class="calc2-category-badge badge-comfort" id="c2-badge">Comfort</span>
-                            <span class="calc2-category-text" id="c2-current-meta">Hotel Zone - центр · 7 ночей · 2 человека · 1 номер</span>
-                        </div>
-
-                        <div class="calc2-result-breakdown" id="c2-breakdown">
-                            Перелет: $2,160 · Отель: $1,050 · Остальные расходы: $1,666
-                        </div>
-
-                        <div class="calc2-budget-box">
-                            <div class="calc2-budget-head">
-                                <div class="calc2-budget-title">Статус бюджета</div>
-                                <span class="calc2-budget-state state-tight" id="c2-budget-state">Плотно</span>
-                            </div>
-                            <div class="calc2-budget-summary" id="c2-budget-summary">Текущий сценарий близок к лимиту бюджета.</div>
-                        </div>
-
-                        <h3 class="calc2-section-title">Что реально покрывает ваш бюджет</h3>
-                        <div class="calc2-budget-options" id="c2-budget-options"></div>
-
-                        <h3 class="calc2-section-title">Как уложиться в бюджет</h3>
-                        <div class="calc2-savings" id="c2-savings"></div>
-
-                        <h3 class="calc2-section-title">Почему оценка такая</h3>
-                        <div class="calc2-explain" id="c2-explain"></div>
-
-                        <div class="calc2-urgency" id="c2-urgency">
-                            <span class="calc2-urgency-icon">⏱</span>
-                            <div>
-                                <strong id="c2-urgency-title">Лучшие варианты быстро заканчиваются</strong>
-                                <span id="c2-urgency-text">Сравните цены по нескольким отелям сейчас: ближе к датам обычно дороже.</span>
-                            </div>
-                        </div>
-
-                        <div class="calc2-cta">
-                            <div class="calc2-cta-text">
-                                <strong id="c2-cta-label">Отели под выбранный стиль и район</strong>
-                            </div>
-                            <div class="calc2-hotel-cards" id="c2-hotel-cards"></div>
-                            <div class="calc2-cta-buttons">
-                                <a href="https://www.booking.com/searchresults.ru.html?ss=Cancun&selected_currency=USD"
-                                    id="c2-cta-link" class="calc2-cta-btn" target="_blank" rel="noopener noreferrer">
-                                    Посмотреть варианты на Booking
-                                </a>
-                                <a href="/ru/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay"
-                                    id="c2-cta-compare" class="calc2-cta-btn-secondary">
-                                    Сравнить курорты
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p>Укажите даты, состав поездки и известные цены. Калькулятор поможет собрать бюджет и покажет, какие расходы нужно уточнить.</p>
+                <div data-mj-article-budget></div>
+                <noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript>
+                <p><a href="/ru/mexico/#my-journey">Подобрать район и отель в My Journey</a></p>
             </div>
 
             <div id="lifehacks" class="section reveal">
@@ -961,7 +803,7 @@
 
     <div id="site-footer"></div>
     <script src="/js/load-header.js"></script>
-    <script src="/modules/calculator-ru.js"></script>
+    <script type="module" src="/modules/my-journey/budget/article.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var reveals = document.querySelectorAll('.reveal');

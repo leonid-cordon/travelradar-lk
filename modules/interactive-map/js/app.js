@@ -19,6 +19,7 @@
             embedded: embedded,
             mobileFocus: mobileFocus,
             showDebugHud: showDebugHud,
+            worldView: root.getAttribute('data-world-view') === 'true',
             hubRegion: hubRegionAttr || undefined,
             linkLang: linkLangAttr || undefined
         });
