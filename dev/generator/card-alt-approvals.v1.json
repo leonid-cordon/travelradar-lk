@@ -72,6 +72,14 @@
         "ru": "Пассажирка парома в соломенной шляпе смотрит на набережную",
         "uk": "Пасажирка порома в солом’яному капелюсі дивиться на набережну"
       }
+    },
+    "cancun-airport-transfer-options": {
+      "image": "/assets/images/content/cancun-airport-transfer-options/card_1200x600.jpg",
+      "alt": {
+        "en": "A red ADO coach beside passengers with luggage at Terminal 2 of Cancún Airport at dusk",
+        "ru": "Красный автобус ADO и пассажиры с багажом у терминала 2 аэропорта Канкуна в сумерках",
+        "uk": "Червоний автобус ADO та пасажири з багажем біля термінала 2 аеропорту Канкуна в сутінках"
+      }
     }
   }
 }

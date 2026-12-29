@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-28T22:44:47.616Z",
+  "generated_at": "2026-12-29T16:13:17.227Z",
   "count": 147,
   "records": [
     {
@@ -4428,48 +4428,48 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Cancun Airport Transfer Options: How to Avoid the Usual Mistakes",
-      "description": "A practical breakdown of Cancun Airport transfers to Hotel Zone, Playa del Carmen, and Tulum: what to book, where travelers overpay, and what works best for your trip.",
+      "title": "Cancun Airport Transfers to the Hotel Zone, Playa del Carmen and Tulum",
+      "description": "Compare ADO stops and private rides from Cancun Airport to the Hotel Zone, Playa del Carmen and Tulum. Work out the cost to your hotel for two or four.",
       "url": "https://travelradarlk.com/en/content/cancun-airport-transfer-options",
-      "image": "https://travelradarlk.com/assets/images/content/cancun-airport-transfer-options/hero_1920x250.jpg",
+      "image": "https://travelradarlk.com/assets/images/content/cancun-airport-transfer-options/card_1200x600.jpg",
+      "image_alt": "A red ADO coach beside passengers with luggage at Terminal 2 of Cancún Airport at dusk",
       "date_published": "2026-04-10T12:00:00+00:00",
-      "date_modified": "2026-04-10T12:00:00+00:00",
+      "date_modified": "2026-12-29T12:00:00+00:00",
       "search_fields": {
         "title": [
           "cancun",
           "airport",
-          "transfer",
-          "options",
-          "how",
-          "to",
-          "avoid",
-          "the",
-          "usual",
-          "mistakes"
-        ],
-        "description": [
-          "a",
-          "practical",
-          "breakdown",
-          "of",
-          "cancun",
-          "airport",
           "transfers",
           "to",
+          "the",
+          "hotel",
+          "zone",
+          "playadelcarmen",
+          "tulum"
+        ],
+        "description": [
+          "compare",
+          "ado",
+          "stops",
+          "private",
+          "rides",
+          "from",
+          "cancun",
+          "airport",
+          "to",
+          "the",
           "hotel",
           "zone",
           "playadelcarmen",
           "tulum",
-          "what",
-          "book",
-          "where",
-          "travelers",
-          "overpay",
-          "works",
-          "best",
-          "for",
+          "work",
+          "out",
+          "cost",
           "your",
-          "trip"
+          "for",
+          "two",
+          "or",
+          "four"
         ],
         "metadata": [
           "cancun",
@@ -4481,7 +4481,7 @@
           "mexico"
         ]
       },
-      "search_text": "cancun airport transfer options how to avoid the usual mistakes a practical breakdown of cancun airport transfers to hotel zone playadelcarmen tulum what book where travelers overpay works best for your trip cancun airport transfer options planning budget mexico"
+      "search_text": "cancun airport transfers to the hotel zone playadelcarmen tulum compare ado stops private rides from cancun airport to the hotel zone playadelcarmen tulum work out cost your for two or four cancun airport transfer options planning budget mexico"
     },
     {
       "slug": "cancun-all-inclusive-resorts",

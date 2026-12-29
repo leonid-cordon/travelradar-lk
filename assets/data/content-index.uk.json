@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-28T22:45:02.393Z",
+  "generated_at": "2026-12-29T16:13:32.685Z",
   "count": 147,
   "records": [
     {
@@ -4511,44 +4511,48 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Трансфер з аеропорту Канкуна: як доїхати без зайвих помилок",
-      "description": "Практичний розбір трансферів із Cancun Airport до Hotel Zone, Playa del Carmen і Tulum: що бронювати, де переплачують і що обрати під маршрут.",
+      "title": "З аеропорту Канкуна до готельної зони, Плая-дель-Кармен і Тулума",
+      "description": "Порівняйте автобус ADO, шатл і авто з аеропорту Канкуна. Де вийти в готельній зоні, Плая-дель-Кармен і Тулумі та як порахувати витрати на двох і чотирьох.",
       "url": "https://travelradarlk.com/ua/content/cancun-airport-transfer-options",
-      "image": "https://travelradarlk.com/assets/images/content/cancun-airport-transfer-options/hero_1920x250.jpg",
+      "image": "https://travelradarlk.com/assets/images/content/cancun-airport-transfer-options/card_1200x600.jpg",
+      "image_alt": "Червоний автобус ADO та пасажири з багажем біля термінала 2 аеропорту Канкуна в сутінках",
       "date_published": "2026-04-10T12:00:00+00:00",
-      "date_modified": "2026-04-10T12:00:00+00:00",
+      "date_modified": "2026-12-29T12:00:00+00:00",
       "search_fields": {
         "title": [
-          "трансфер",
           "з",
           "аеропорту",
           "cancun",
-          "як",
-          "доіхати",
-          "без",
-          "заивих",
-          "помилок"
-        ],
-        "description": [
-          "практичнии",
-          "розбір",
-          "трансферів",
-          "із",
-          "cancun",
-          "airport",
           "до",
-          "hotel",
-          "zone",
+          "готельноі",
+          "зони",
           "playadelcarmen",
           "і",
-          "tulum",
-          "що",
-          "бронювати",
+          "tulum"
+        ],
+        "description": [
+          "порівняите",
+          "автобус",
+          "ado",
+          "шатл",
+          "і",
+          "авто",
+          "з",
+          "аеропорту",
+          "cancun",
           "де",
-          "переплачують",
-          "обрати",
-          "під",
-          "маршрут"
+          "виити",
+          "в",
+          "готельніи",
+          "зоні",
+          "playadelcarmen",
+          "tulum",
+          "як",
+          "порахувати",
+          "витрати",
+          "на",
+          "двох",
+          "чотирьох"
         ],
         "metadata": [
           "cancun",
@@ -4562,7 +4566,7 @@
           "mexico"
         ]
       },
-      "search_text": "трансфер з аеропорту cancun як доіхати без заивих помилок практичнии розбір трансферів із cancun airport до hotel zone playadelcarmen і tulum що бронювати де переплачують обрати під маршрут cancun airport transfer options planning планування і budget mexico"
+      "search_text": "з аеропорту cancun до готельноі зони playadelcarmen і tulum порівняите автобус ado шатл і авто з аеропорту cancun де виити в готельніи зоні playadelcarmen tulum як порахувати витрати на двох чотирьох cancun airport transfer options planning планування і budget mexico"
     },
     {
       "slug": "cancun-all-inclusive-resorts",
