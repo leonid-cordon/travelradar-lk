@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "ru",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-29T16:13:24.537Z",
+  "generated_at": "2026-12-30T08:06:02.241Z",
   "count": 147,
   "records": [
     {
@@ -4648,36 +4648,43 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Сколько стоит поездка в Канкун в 2026: реалистичный бюджет",
-      "description": "Три формата бюджета Канкуна: бюджетный, комфортный и all inclusive. Плюс калькулятор поездки и скрытые расходы.",
+      "title": "Сколько стоит неделя в Канкуне на двоих",
+      "description": "Сравните три сметы на семь ночей в Канкуне. Перелёт из США и Канады, номер, питание, местные сборы и калькулятор в USD и CAD.",
       "url": "https://travelradarlk.com/ru/content/cancun-budget-2026",
       "image": "https://travelradarlk.com/assets/images/content/cancun-budget-2026/card_1200x600.jpg",
+      "image_alt": "Вечерние огни отелей Канкуна между Карибским морем и лагуной Ничупте",
       "date_published": "2026-04-07T12:00:00+00:00",
-      "date_modified": "2026-04-07T12:00:00+00:00",
+      "date_modified": "2026-12-30T12:00:00+00:00",
       "search_fields": {
         "title": [
           "сколько",
           "стоит",
-          "поездка",
+          "неделя",
           "в",
           "cancun",
-          "2026",
-          "реалистичныи",
-          "budget"
+          "на",
+          "двоих"
         ],
         "description": [
+          "сравните",
           "три",
-          "формата",
-          "бюджета",
+          "сметы",
+          "на",
+          "семь",
+          "ночеи",
+          "в",
           "cancun",
-          "budget",
-          "комфортныи",
-          "allinclusive",
-          "плюс",
+          "перелет",
+          "из",
+          "сша",
+          "канады",
+          "номер",
+          "питание",
+          "местные",
+          "сборы",
           "калькулятор",
-          "поездки",
-          "скрытые",
-          "расходы"
+          "usd",
+          "cad"
         ],
         "metadata": [
           "cancun",
@@ -4688,7 +4695,7 @@
           "mexico"
         ]
       },
-      "search_text": "сколько стоит поездка в cancun 2026 реалистичныи budget три формата бюджета cancun budget комфортныи allinclusive плюс калькулятор поездки скрытые расходы cancun budget 2026 planning планирование mexico"
+      "search_text": "сколько стоит неделя в cancun на двоих сравните три сметы на семь ночеи в cancun перелет из сша канады номер питание местные сборы калькулятор usd cad cancun budget 2026 planning планирование mexico"
     },
     {
       "slug": "cancun-december-january-peak-season",

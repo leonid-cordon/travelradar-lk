@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-29T16:13:32.685Z",
+  "generated_at": "2026-12-30T08:06:16.770Z",
   "count": 147,
   "records": [
     {
@@ -4711,38 +4711,43 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Скільки коштує поїздка в Канкун у 2026: реалістичний бюджет",
-      "description": "Три формати бюджету Канкуна: budget, comfort і all inclusive. Плюс калькулятор поїздки та приховані витрати.",
+      "title": "Скільки коштує тиждень у Канкуні на двох",
+      "description": "Порівняйте три кошториси на сім ночей у Канкуні. Переліт зі США та Канади, номер, харчування, місцеві збори й калькулятор у USD та CAD.",
       "url": "https://travelradarlk.com/ua/content/cancun-budget-2026",
       "image": "https://travelradarlk.com/assets/images/content/cancun-budget-2026/card_1200x600.jpg",
+      "image_alt": "Вечірні вогні готелів Канкуна між Карибським морем і лагуною Нічупте",
       "date_published": "2026-04-07T12:00:00+00:00",
-      "date_modified": "2026-04-07T12:00:00+00:00",
+      "date_modified": "2026-12-30T12:00:00+00:00",
       "search_fields": {
         "title": [
           "скільки",
           "коштує",
-          "поіздка",
-          "в",
-          "cancun",
+          "тиждень",
           "у",
-          "2026",
-          "реалістичнии",
-          "budget"
+          "cancun",
+          "на",
+          "двох"
         ],
         "description": [
+          "порівняите",
           "три",
-          "формати",
-          "бюджету",
+          "кошториси",
+          "на",
+          "сім",
+          "ночеи",
+          "у",
           "cancun",
-          "budget",
-          "comfort",
-          "і",
-          "allinclusive",
-          "плюс",
+          "переліт",
+          "зі",
+          "сша",
+          "канади",
+          "номер",
+          "харчування",
+          "місцеві",
+          "збори",
           "калькулятор",
-          "поіздки",
-          "приховані",
-          "витрати"
+          "usd",
+          "cad"
         ],
         "metadata": [
           "cancun",
@@ -4754,7 +4759,7 @@
           "mexico"
         ]
       },
-      "search_text": "скільки коштує поіздка в cancun у 2026 реалістичнии budget три формати бюджету cancun budget comfort і allinclusive плюс калькулятор поіздки приховані витрати cancun budget 2026 planning планування і mexico"
+      "search_text": "скільки коштує тиждень у cancun на двох порівняите три кошториси на сім ночеи у cancun переліт зі сша канади номер харчування місцеві збори калькулятор usd cad cancun budget 2026 planning планування і mexico"
     },
     {
       "slug": "cancun-december-january-peak-season",
