@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-31T13:19:11.643Z",
+  "generated_at": "2026-12-31T20:27:55.605Z",
   "count": 147,
   "records": [
     {
@@ -12102,44 +12102,45 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Де зупинитися в Tulum: Beach Zone, Town чи Aldea Zama",
-      "description": "Tulum сильно змінюється від району до району. Розбираємо Beach Zone, Tulum Town і Aldea Zama за бюджетом, пляжем, логістикою та атмосферою.",
+      "title": "Де зупинитися у Тулумі",
+      "description": "Порівняйте Beach Zone, Tulum Town і Aldea Zama. Розрахуйте витрати на житло, поїздки до моря й пляжні клуби за тиждень для однієї людини або пари.",
       "url": "https://travelradarlk.com/ua/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama",
       "image": "https://travelradarlk.com/assets/images/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama/card_1200x600.jpg",
+      "image_alt": "Три краєвиди поруч — бірюзове море біля берега, вулиця зі скутерами й житловий будинок із басейном.",
       "date_published": "2026-04-16T12:00:00+00:00",
-      "date_modified": "2026-04-16T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
           "де",
           "зупинитися",
-          "в",
-          "tulum",
-          "beach",
-          "zone",
-          "town",
-          "чи",
-          "aldea",
-          "zama"
+          "у",
+          "tulum"
         ],
         "description": [
-          "tulum",
-          "сильно",
-          "змінюється",
-          "від",
-          "раиону",
-          "до",
-          "розбираємо",
+          "порівняите",
           "beach",
           "zone",
+          "tulum",
           "town",
           "і",
           "aldea",
           "zama",
+          "розрахуите",
+          "витрати",
+          "на",
+          "житло",
+          "поіздки",
+          "до",
+          "моря",
+          "пляжні",
+          "клуби",
           "за",
-          "бюджетом",
-          "пляжем",
-          "логістикою",
-          "атмосферою"
+          "тиждень",
+          "для",
+          "однієі",
+          "людини",
+          "або",
+          "пари"
         ],
         "metadata": [
           "where",
@@ -12160,7 +12161,7 @@
           "neighborhoods"
         ]
       },
-      "search_text": "де зупинитися в tulum beach zone town чи aldea zama tulum сильно змінюється від раиону до розбираємо beach zone town і aldea zama за бюджетом пляжем логістикою атмосферою where to stay in tulum beach zone vs town aldea zama де зупинитися mexico rivieramaya neighborhoods"
+      "search_text": "де зупинитися у tulum порівняите beach zone tulum town і aldea zama розрахуите витрати на житло поіздки до моря пляжні клуби за тиждень для однієі людини або пари where to stay in tulum beach zone vs town aldea zama де зупинитися mexico rivieramaya neighborhoods"
     },
     {
       "slug": "where-to-stay-playa-del-carmen",

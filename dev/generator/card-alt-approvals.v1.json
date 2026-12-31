@@ -112,6 +112,14 @@
         "ru": "Телефон с QR-кодом eSIM на экране, паспорт и посадочный талон на столе с видом на море.",
         "uk": "Телефон із QR-кодом eSIM на екрані, паспорт і посадковий талон на столі з видом на море."
       }
+    },
+    "where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama": {
+      "image": "/assets/images/content/where-to-stay-in-tulum-beach-zone-vs-town-vs-aldea-zama/card_1200x600.jpg",
+      "alt": {
+        "en": "Three views side by side: a turquoise shoreline, a street with scooters and an apartment building with a pool.",
+        "ru": "Три вида рядом — бирюзовое море у берега, улица со скутерами и жилой дом с бассейном.",
+        "uk": "Три краєвиди поруч — бірюзове море біля берега, вулиця зі скутерами й житловий будинок із басейном."
+      }
     }
   }
 }
