@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-30T08:05:40.931Z",
+  "generated_at": "2026-12-30T23:19:00.849Z",
   "count": 147,
   "records": [
     {
@@ -3860,45 +3860,44 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "When to Visit Cancun and Riviera Maya: Weather, Sargassum, and Prices",
-      "description": "An honest season-by-season guide to Cancun and Riviera Maya: when to go for better weather, cleaner beach conditions, lower prices, and a smoother trip.",
+      "title": "When to visit Cancun and the Riviera Maya",
+      "description": "Compare rainfall, beach conditions, sargassum and hotel demand in Cancun and the Riviera Maya. Choose dates for a family trip, a beach week or a tighter budget.",
       "url": "https://travelradarlk.com/en/content/best-time-to-visit-cancun-riviera-maya",
       "image": "https://travelradarlk.com/assets/images/content/best-time-to-visit-cancun-riviera-maya/card_1200x600.jpg",
+      "image_alt": "Turquoise water along a sandy beach lined with palm trees",
       "date_published": "2026-04-13T12:00:00+00:00",
-      "date_modified": "2026-04-13T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
           "when",
           "to",
           "visit",
           "cancun",
-          "rivieramaya",
-          "weather",
-          "sargassum",
-          "prices"
+          "the",
+          "rivieramaya"
         ],
         "description": [
-          "an",
-          "honest",
-          "season",
-          "by",
-          "guide",
-          "to",
-          "cancun",
-          "rivieramaya",
-          "when",
-          "go",
-          "for",
-          "better",
-          "weather",
-          "cleaner",
+          "compare",
+          "rainfall",
           "beach",
           "conditions",
-          "lower",
-          "prices",
+          "sargassum",
+          "hotel",
+          "demand",
+          "in",
+          "cancun",
+          "the",
+          "rivieramaya",
+          "choose",
+          "dates",
+          "for",
           "a",
-          "smoother",
-          "trip"
+          "family",
+          "trip",
+          "week",
+          "or",
+          "tighter",
+          "budget"
         ],
         "metadata": [
           "best",
@@ -3912,7 +3911,7 @@
           "mexico"
         ]
       },
-      "search_text": "when to visit cancun rivieramaya weather sargassum prices an honest season by guide to cancun rivieramaya when go for better weather cleaner beach conditions lower prices a smoother trip best time to visit cancun rivieramaya weather seasons mexico"
+      "search_text": "when to visit cancun the rivieramaya compare rainfall beach conditions sargassum hotel demand in cancun the rivieramaya choose dates for a family trip week or tighter budget best time to visit cancun rivieramaya weather seasons mexico"
     },
     {
       "slug": "best-time-to-visit-tulum",

@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "ru",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-30T08:06:02.241Z",
+  "generated_at": "2026-12-30T23:19:07.871Z",
   "count": 147,
   "records": [
     {
@@ -3887,41 +3887,45 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Когда ехать в Канкун и Ривьеру-Майя: погода, саргассум и цены",
-      "description": "Честный сезонный гид по Канкуну и Ривьере-Майя: когда ехать ради погоды, чистого моря, разумных цен и спокойной поездки.",
+      "title": "Когда ехать в Канкун и на Ривьеру-Майя",
+      "description": "Сравните погоду, риск саргассума и спрос на отели в Канкуне и на Ривьере-Майя по месяцам. Как выбрать даты для отдыха с детьми и оценить скидку на поездку.",
       "url": "https://travelradarlk.com/ru/content/best-time-to-visit-cancun-riviera-maya",
       "image": "https://travelradarlk.com/assets/images/content/best-time-to-visit-cancun-riviera-maya/card_1200x600.jpg",
+      "image_alt": "Бирюзовая вода у песчаного пляжа с пальмами",
       "date_published": "2026-04-13T12:00:00+00:00",
-      "date_modified": "2026-04-13T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
           "когда",
           "ехать",
           "в",
           "cancun",
+          "на",
           "ривьеру",
-          "маия",
-          "погода",
-          "sargassum",
-          "цены"
+          "маия"
         ],
         "description": [
-          "честныи",
-          "сезонныи",
-          "гид",
-          "по",
-          "канкуну",
+          "сравните",
+          "погоду",
+          "риск",
+          "саргассума",
+          "спрос",
+          "на",
+          "hotel",
+          "в",
+          "cancun",
           "rivieramaya",
-          "когда",
-          "ехать",
-          "ради",
-          "погоды",
-          "чистого",
-          "моря",
-          "разумных",
-          "цен",
-          "спокоинои",
-          "поездки"
+          "по",
+          "месяцам",
+          "как",
+          "выбрать",
+          "даты",
+          "для",
+          "отдыха",
+          "family",
+          "оценить",
+          "скидку",
+          "поездку"
         ],
         "metadata": [
           "best",
@@ -3936,7 +3940,7 @@
           "mexico"
         ]
       },
-      "search_text": "когда ехать в cancun ривьеру маия погода sargassum цены честныи сезонныи гид по канкуну rivieramaya когда ехать ради погоды чистого моря разумных цен спокоинои поездки best time to visit cancun rivieramaya weather погода сезоны mexico"
+      "search_text": "когда ехать в cancun на ривьеру маия сравните погоду риск саргассума спрос на hotel в cancun rivieramaya по месяцам как выбрать даты для отдыха family оценить скидку поездку best time to visit cancun rivieramaya weather погода сезоны mexico"
     },
     {
       "slug": "best-time-to-visit-tulum",
