@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-31T08:09:50.752Z",
+  "generated_at": "2026-12-31T13:19:11.643Z",
   "count": 147,
   "records": [
     {
@@ -8421,44 +8421,41 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "eSIM для Мексики: що налаштувати до прильоту",
-      "description": "Як залишитися на зв'язку в Мексиці без переплати й хаосу в аеропорту: що зробити до рейсу, чого уникати і який формат eSIM обрати.",
+      "title": "Чи потрібна вам eSIM у Мексиці?",
+      "description": "Як перевірити умови тарифу США в Мексиці, вибрати eSIM, налаштувати мобільний інтернет і отримувати SMS на основний номер.",
       "url": "https://travelradarlk.com/ua/content/mexico-esim-for-us-travelers",
       "image": "https://travelradarlk.com/assets/images/content/mexico-esim-for-us-travelers/card_1200x600.jpg",
+      "image_alt": "Телефон із QR-кодом eSIM на екрані, паспорт і посадковий талон на столі з видом на море.",
       "date_published": "2026-04-16T12:00:00+00:00",
-      "date_modified": "2026-04-16T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
+          "чи",
+          "потрібна",
+          "вам",
           "esim",
-          "для",
-          "mexico",
-          "що",
-          "налаштувати",
-          "до",
-          "прильоту"
+          "у",
+          "mexico"
         ],
         "description": [
           "як",
-          "залишитися",
-          "на",
-          "звязку",
+          "checklist",
+          "умови",
+          "тарифу",
+          "сша",
           "в",
           "mexico",
-          "без",
-          "переплати",
-          "хаосу",
-          "аеропорту",
-          "що",
-          "зробити",
-          "до",
-          "реису",
-          "чого",
-          "уникати",
-          "і",
-          "якии",
-          "формат",
+          "вибрати",
           "esim",
-          "обрати"
+          "налаштувати",
+          "мобільнии",
+          "інтернет",
+          "і",
+          "отримувати",
+          "sms",
+          "на",
+          "основнии",
+          "номер"
         ],
         "metadata": [
           "mexico",
@@ -8472,7 +8469,7 @@
           "budget"
         ]
       },
-      "search_text": "esim для mexico що налаштувати до прильоту як залишитися на звязку в mexico без переплати хаосу аеропорту що зробити до реису чого уникати і якии формат esim обрати mexico esim for us travelers planning планування і budget"
+      "search_text": "чи потрібна вам esim у mexico як checklist умови тарифу сша в mexico вибрати esim налаштувати мобільнии інтернет і отримувати sms на основнии номер mexico esim for us travelers planning планування і budget"
     },
     {
       "slug": "mexico-resort-fees-hidden-costs",

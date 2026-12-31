@@ -104,6 +104,14 @@
         "ru": "Двое взрослых и две девочки идут вдоль берега моря, держась за руки",
         "uk": "Двоє дорослих і дві дівчинки йдуть уздовж берега моря, тримаючись за руки"
       }
+    },
+    "mexico-esim-for-us-travelers": {
+      "image": "/assets/images/content/mexico-esim-for-us-travelers/card_1200x600.jpg",
+      "alt": {
+        "en": "A phone displaying an eSIM QR code beside a passport and boarding pass on a table overlooking the sea.",
+        "ru": "Телефон с QR-кодом eSIM на экране, паспорт и посадочный талон на столе с видом на море.",
+        "uk": "Телефон із QR-кодом eSIM на екрані, паспорт і посадковий талон на столі з видом на море."
+      }
     }
   }
 }

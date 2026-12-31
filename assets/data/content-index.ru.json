@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "ru",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-31T08:09:43.315Z",
+  "generated_at": "2026-12-31T13:19:04.503Z",
   "count": 147,
   "records": [
     {
@@ -8302,44 +8302,42 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "eSIM для Мексики: что настроить до прилета",
-      "description": "Как остаться на связи в Мексике без лишних трат: что сделать до рейса, чего избегать и какой тип eSIM подходит вашей поездке.",
+      "title": "Нужна ли вам eSIM в Мексике?",
+      "description": "Как проверить тариф США для поездки в Мексику, выбрать eSIM, настроить интернет и сохранить доступ к SMS на основном номере.",
       "url": "https://travelradarlk.com/ru/content/mexico-esim-for-us-travelers",
       "image": "https://travelradarlk.com/assets/images/content/mexico-esim-for-us-travelers/card_1200x600.jpg",
+      "image_alt": "Телефон с QR-кодом eSIM на экране, паспорт и посадочный талон на столе с видом на море.",
       "date_published": "2026-04-16T12:00:00+00:00",
-      "date_modified": "2026-04-16T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
+          "нужна",
+          "ли",
+          "вам",
           "esim",
-          "для",
-          "mexico",
-          "что",
-          "настроить",
-          "до",
-          "прилета"
+          "в",
+          "mexico"
         ],
         "description": [
           "как",
-          "остаться",
-          "на",
-          "связи",
+          "checklist",
+          "тариф",
+          "сша",
+          "для",
+          "поездки",
           "в",
-          "mexico",
-          "без",
-          "лишних",
-          "трат",
-          "что",
-          "сделать",
-          "до",
-          "реиса",
-          "чего",
-          "избегать",
-          "какои",
-          "тип",
+          "мексику",
+          "выбрать",
           "esim",
-          "подходит",
-          "вашеи",
-          "поездке"
+          "настроить",
+          "интернет",
+          "сохранить",
+          "доступ",
+          "к",
+          "sms",
+          "на",
+          "основном",
+          "номере"
         ],
         "metadata": [
           "mexico",
@@ -8352,7 +8350,7 @@
           "budget"
         ]
       },
-      "search_text": "esim для mexico что настроить до прилета как остаться на связи в mexico без лишних трат что сделать до реиса чего избегать какои тип esim подходит вашеи поездке mexico esim for us travelers planning планирование budget"
+      "search_text": "нужна ли вам esim в mexico как checklist тариф сша для поездки в мексику выбрать esim настроить интернет сохранить доступ к sms на основном номере mexico esim for us travelers planning планирование budget"
     },
     {
       "slug": "mexico-resort-fees-hidden-costs",
