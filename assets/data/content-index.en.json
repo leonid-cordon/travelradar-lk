@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-30T23:19:00.849Z",
+  "generated_at": "2026-12-31T08:09:36.026Z",
   "count": 147,
   "records": [
     {
@@ -7797,12 +7797,13 @@
       ],
       "featured": 0,
       "intent": null,
-      "title": "Is Cancun Safe for Families in 2026?",
-      "description": "A practical look at family safety in Cancun: where families usually feel more comfortable, what to check before booking, and the mistakes that create avoidable stress.",
+      "title": "Is Cancun Safe for Families? What to Check Before You Go",
+      "description": "Check Cancun beach flags, child car seats, hotel pool access and evening routes. Know who to call if your child needs urgent help in Mexico.",
       "url": "https://travelradarlk.com/en/content/is-cancun-safe-for-families-2026",
       "image": "https://travelradarlk.com/assets/images/content/is-cancun-safe-for-families-2026/card_1200x600.jpg",
+      "image_alt": "Two adults and two girls holding hands as they walk along the shoreline",
       "date_published": "2026-04-14T12:00:00+00:00",
-      "date_modified": "2026-04-14T12:00:00+00:00",
+      "date_modified": "2026-12-31T12:00:00+00:00",
       "search_fields": {
         "title": [
           "is",
@@ -7810,34 +7811,37 @@
           "safe",
           "for",
           "family",
-          "in",
-          "2026"
-        ],
-        "description": [
-          "a",
-          "practical",
-          "look",
-          "at",
-          "family",
-          "safety",
-          "in",
-          "cancun",
-          "where",
-          "usually",
-          "feel",
-          "more",
-          "comfortable",
           "what",
           "to",
           "check",
           "before",
-          "booking",
-          "the",
-          "mistakes",
-          "that",
-          "create",
-          "avoidable",
-          "stress"
+          "you",
+          "go"
+        ],
+        "description": [
+          "check",
+          "cancun",
+          "beach",
+          "flags",
+          "child",
+          "car",
+          "seats",
+          "hotel",
+          "pool",
+          "access",
+          "evening",
+          "routes",
+          "know",
+          "who",
+          "to",
+          "call",
+          "if",
+          "your",
+          "needs",
+          "urgent",
+          "help",
+          "in",
+          "mexico"
         ],
         "metadata": [
           "is",
@@ -7850,7 +7854,7 @@
           "mexico"
         ]
       },
-      "search_text": "is cancun safe for family in 2026 a practical look at family safety in cancun where usually feel more comfortable what to check before booking the mistakes that create avoidable stress is cancun safe for family 2026 safety mexico"
+      "search_text": "is cancun safe for family what to check before you go check cancun beach flags child car seats hotel pool access evening routes know who to call if your needs urgent help in mexico is cancun safe for family 2026 safety mexico"
     },
     {
       "slug": "isla-mujeres-day-trip-from-cancun",
