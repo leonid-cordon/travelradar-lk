@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2026-12-31T20:27:40.203Z",
+  "generated_at": "2027-01-01T10:15:40.311Z",
   "count": 147,
   "records": [
     {
@@ -2282,42 +2282,42 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Best Hotels in Cancun 2026: Where to Stay by Area",
-      "description": "A practical Cancun hotel guide: north, center and south Hotel Zone, Downtown, best hotel picks, prices, and mistakes to avoid.",
+      "title": "Cancun Hotels by Area: Downtown vs. Six Beachfront Options",
+      "description": "Compare Downtown with the Hotel Zone, then check six beachfront hotels by location, meal plan and travel costs.",
       "url": "https://travelradarlk.com/en/content/best-hotels-cancun-2026",
       "image": "https://travelradarlk.com/assets/images/content/best-hotels-cancun-2026/card_1200x600.jpg",
+      "image_alt": "Hotels and pools along a sandy strip between the sea and the lagoon in Cancun",
       "date_published": "2026-04-25T12:00:00+00:00",
-      "date_modified": "2026-04-25T12:00:00+00:00",
+      "date_modified": "2027-01-01T12:00:00+00:00",
       "search_fields": {
         "title": [
-          "best",
-          "hotel",
-          "in",
           "cancun",
-          "2026",
-          "where",
-          "to",
-          "stay",
+          "hotel",
           "by",
-          "area"
+          "area",
+          "downtown",
+          "vs",
+          "six",
+          "beachfront",
+          "options"
         ],
         "description": [
-          "a",
-          "practical",
-          "cancun",
-          "hotel",
-          "guide",
-          "north",
-          "center",
-          "south",
-          "zone",
+          "compare",
           "downtown",
-          "best",
-          "picks",
-          "prices",
-          "mistakes",
-          "to",
-          "avoid"
+          "with",
+          "the",
+          "hotel",
+          "zone",
+          "then",
+          "check",
+          "six",
+          "beachfront",
+          "by",
+          "location",
+          "meal",
+          "plan",
+          "travel",
+          "costs"
         ],
         "metadata": [
           "best",
@@ -2328,7 +2328,7 @@
           "mexico"
         ]
       },
-      "search_text": "best hotel in cancun 2026 where to stay by area a practical cancun hotel guide north center south zone downtown best picks prices mistakes to avoid best hotel cancun 2026 stay mexico"
+      "search_text": "cancun hotel by area downtown vs six beachfront options compare downtown with the hotel zone then check six beachfront by location meal plan travel costs best hotel cancun 2026 stay mexico"
     },
     {
       "slug": "best-hotels-dive-resorts-cozumel",
