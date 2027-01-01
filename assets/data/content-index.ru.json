@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "ru",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2027-01-01T10:15:47.592Z",
+  "generated_at": "2027-01-01T17:34:13.515Z",
   "count": 147,
   "records": [
     {
@@ -5999,12 +5999,13 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Канкун, Тулум или Плая-дель-Кармен: где остановиться в Мексике",
-      "description": "Пляжи, цены, атмосфера, ночная жизнь и логистика: честное сравнение трёх баз на Ривьере Майя.",
+      "title": "Канкун, Тулум или Плая-дель-Кармен — где остановиться в Мексике",
+      "description": "Сравните десять районов по дороге из аэропорта, доступу к морю и поездкам. На примере пяти ночей разберём, когда выгоднее доплатить за отель у пляжа.",
       "url": "https://travelradarlk.com/ru/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay",
       "image": "https://travelradarlk.com/assets/images/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay/card_1200x600.jpg",
+      "image_alt": "Три вида рядом — гамак среди пальм, отели у пляжа и оживлённая пешеходная улица",
       "date_published": "2026-04-25T12:00:00+00:00",
-      "date_modified": "2026-04-25T12:00:00+00:00",
+      "date_modified": "2027-01-01T12:00:00+00:00",
       "search_fields": {
         "title": [
           "cancun",
@@ -6017,18 +6018,29 @@
           "mexico"
         ],
         "description": [
-          "beach",
-          "цены",
-          "атмосфера",
-          "ночная",
-          "жизнь",
-          "логистика",
-          "честное",
-          "сравнение",
-          "трех",
-          "баз",
+          "сравните",
+          "десять",
+          "раионов",
+          "по",
+          "дороге",
+          "из",
+          "аэропорта",
+          "доступу",
+          "к",
+          "морю",
+          "поездкам",
           "на",
-          "rivieramaya"
+          "примере",
+          "пяти",
+          "ночеи",
+          "разберем",
+          "когда",
+          "выгоднее",
+          "доплатить",
+          "за",
+          "hotel",
+          "у",
+          "пляжа"
         ],
         "metadata": [
           "cancun",
@@ -6044,7 +6056,7 @@
           "neighborhoods"
         ]
       },
-      "search_text": "cancun tulum или playadelcarmen где остановиться в mexico beach цены атмосфера ночная жизнь логистика честное сравнение трех баз на rivieramaya cancun vs tulum playadelcarmen where to stay где жить mexico neighborhoods"
+      "search_text": "cancun tulum или playadelcarmen где остановиться в mexico сравните десять раионов по дороге из аэропорта доступу к морю поездкам на примере пяти ночеи разберем когда выгоднее доплатить за hotel у пляжа cancun vs tulum playadelcarmen where to stay где жить mexico neighborhoods"
     },
     {
       "slug": "caribbean-hotel-booking-checklist",

@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "uk",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2027-01-01T10:15:54.488Z",
+  "generated_at": "2027-01-01T17:34:40.970Z",
   "count": 147,
   "records": [
     {
@@ -6079,17 +6079,18 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Cancun vs Tulum vs Playa del Carmen: де зупинитися в Мексиці",
-      "description": "Пляжі, ціни, атмосфера, нічне життя та логістика: практичне порівняння трьох головних баз Рив'єри Майя.",
+      "title": "Канкун, Тулум чи Плая-дель-Кармен — де зупинитися в Мексиці",
+      "description": "Порівняйте десять районів за дорогою з аеропорту, доступом до моря й поїздками. На прикладі п’яти ночей з’ясуйте, коли вигідніше доплатити за готель біля пляжу.",
       "url": "https://travelradarlk.com/ua/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay",
       "image": "https://travelradarlk.com/assets/images/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay/card_1200x600.jpg",
+      "image_alt": "Три краєвиди поруч — гамак серед пальм, готелі біля пляжу й жвава пішохідна вулиця",
       "date_published": "2026-04-25T12:00:00+00:00",
-      "date_modified": "2026-04-25T12:00:00+00:00",
+      "date_modified": "2027-01-01T12:00:00+00:00",
       "search_fields": {
         "title": [
           "cancun",
-          "vs",
           "tulum",
+          "чи",
           "playadelcarmen",
           "де",
           "зупинитися",
@@ -6097,19 +6098,28 @@
           "mexico"
         ],
         "description": [
-          "beach",
-          "ціни",
-          "атмосфера",
-          "нічне",
-          "життя",
-          "логістика",
-          "практичне",
-          "порівняння",
-          "трьох",
-          "головних",
-          "баз",
-          "ривєри",
-          "маия"
+          "порівняите",
+          "десять",
+          "раионів",
+          "за",
+          "дорогою",
+          "з",
+          "аеропорту",
+          "доступом",
+          "до",
+          "моря",
+          "поіздками",
+          "на",
+          "прикладі",
+          "пяти",
+          "ночеи",
+          "зясуите",
+          "коли",
+          "вигідніше",
+          "доплатити",
+          "hotel",
+          "біля",
+          "пляжу"
         ],
         "metadata": [
           "cancun",
@@ -6125,7 +6135,7 @@
           "neighborhoods"
         ]
       },
-      "search_text": "cancun vs tulum playadelcarmen де зупинитися в mexico beach ціни атмосфера нічне життя логістика практичне порівняння трьох головних баз ривєри маия cancun vs tulum playadelcarmen where to stay де зупинитися mexico neighborhoods"
+      "search_text": "cancun tulum чи playadelcarmen де зупинитися в mexico порівняите десять раионів за дорогою з аеропорту доступом до моря поіздками на прикладі пяти ночеи зясуите коли вигідніше доплатити hotel біля пляжу cancun vs tulum playadelcarmen where to stay де зупинитися mexico neighborhoods"
     },
     {
       "slug": "caribbean-hotel-booking-checklist",

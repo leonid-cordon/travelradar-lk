@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2027-01-01T10:15:40.311Z",
+  "generated_at": "2027-01-01T17:33:53.101Z",
   "count": 147,
   "records": [
     {
@@ -5990,12 +5990,13 @@
       "audience": [],
       "featured": 0,
       "intent": null,
-      "title": "Cancun vs Tulum vs Playa del Carmen: Where to Stay in Mexico",
-      "description": "Beaches, prices, vibe, nightlife, logistics - an honest side-by-side comparison of Mexico's three most popular Riviera Maya bases.",
+      "title": "Cancún vs Tulum vs Playa del Carmen: Where to Stay in Mexico",
+      "description": "Choose a base on Mexico’s Caribbean coast by airport, beach access and day trips. Compare ten areas and see when a cheaper room costs more after transport.",
       "url": "https://travelradarlk.com/en/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay",
       "image": "https://travelradarlk.com/assets/images/content/cancun-vs-tulum-vs-playa-del-carmen-where-to-stay/card_1200x600.jpg",
+      "image_alt": "Three scenes with a hammock among palms, beachfront hotels and a busy pedestrian street",
       "date_published": "2026-04-25T12:00:00+00:00",
-      "date_modified": "2026-04-25T12:00:00+00:00",
+      "date_modified": "2027-01-01T12:00:00+00:00",
       "search_fields": {
         "title": [
           "cancun",
@@ -6009,23 +6010,30 @@
           "mexico"
         ],
         "description": [
-          "beach",
-          "prices",
-          "vibe",
-          "nightlife",
-          "logistics",
-          "an",
-          "honest",
-          "side",
-          "by",
-          "comparison",
-          "of",
+          "choose",
+          "a",
+          "base",
+          "on",
           "mexicos",
-          "three",
-          "most",
-          "popular",
-          "rivieramaya",
-          "bases"
+          "caribbean",
+          "coast",
+          "by",
+          "airport",
+          "beach",
+          "access",
+          "day",
+          "trips",
+          "compare",
+          "ten",
+          "areas",
+          "see",
+          "when",
+          "cheaper",
+          "room",
+          "costs",
+          "more",
+          "after",
+          "transport"
         ],
         "metadata": [
           "cancun",
@@ -6040,7 +6048,7 @@
           "neighborhoods"
         ]
       },
-      "search_text": "cancun vs tulum playadelcarmen where to stay in mexico beach prices vibe nightlife logistics an honest side by comparison of mexicos three most popular rivieramaya bases cancun vs tulum playadelcarmen where to stay hotel mexico neighborhoods"
+      "search_text": "cancun vs tulum playadelcarmen where to stay in mexico choose a base on mexicos caribbean coast by airport beach access day trips compare ten areas see when cheaper room costs more after transport cancun vs tulum playadelcarmen where to stay hotel mexico neighborhoods"
     },
     {
       "slug": "caribbean-hotel-booking-checklist",
