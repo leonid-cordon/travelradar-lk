@@ -136,6 +136,14 @@
         "ru": "Три вида рядом — гамак среди пальм, отели у пляжа и оживлённая пешеходная улица",
         "uk": "Три краєвиди поруч — гамак серед пальм, готелі біля пляжу й жвава пішохідна вулиця"
       }
+    },
+    "hotel-check-before-booking": {
+      "image": "/assets/images/content/hotel-check-before-booking/card_1200x600.jpg",
+      "alt": {
+        "en": "View from a room over a beachfront promenade and sandy beach",
+        "ru": "Вид из номера на набережную и песчаный пляж",
+        "uk": "Вид із номера на набережну й піщаний пляж"
+      }
     }
   }
 }

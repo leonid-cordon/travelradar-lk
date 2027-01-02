@@ -2,7 +2,7 @@
   "version": 1,
   "lang": "en",
   "generated_from": "metadata-registry.v1.json",
-  "generated_at": "2027-01-01T17:33:53.101Z",
+  "generated_at": "2027-01-02T02:52:22.699Z",
   "count": 147,
   "records": [
     {
@@ -7660,11 +7660,12 @@
       "featured": 0,
       "intent": null,
       "title": "What to Check Before Booking a Hotel",
-      "description": "A practical hotel checklist before you pay: guest photos, map checks, room size, hidden fees, cancellation rules and red flags.",
+      "description": "Check the room you’ll actually get, walk the route from the entrance on a map and compare the full stay before you give up free cancellation.",
       "url": "https://travelradarlk.com/en/content/hotel-check-before-booking",
       "image": "https://travelradarlk.com/assets/images/content/hotel-check-before-booking/card_1200x600.jpg",
+      "image_alt": "View from a room over a beachfront promenade and sandy beach",
       "date_published": "2026-04-25T12:00:00+00:00",
-      "date_modified": "2026-04-25T12:00:00+00:00",
+      "date_modified": "2027-01-02T12:00:00+00:00",
       "search_fields": {
         "title": [
           "what",
@@ -7676,25 +7677,28 @@
           "hotel"
         ],
         "description": [
+          "check",
+          "the",
+          "room",
+          "youll",
+          "actually",
+          "get",
+          "walk",
+          "route",
+          "from",
+          "entrance",
+          "on",
           "a",
-          "practical",
-          "hotel",
-          "checklist",
+          "map",
+          "compare",
+          "full",
+          "stay",
           "before",
           "you",
-          "pay",
-          "guest",
-          "photos",
-          "map",
-          "checks",
-          "room",
-          "size",
-          "hidden",
-          "fees",
-          "cancellation",
-          "rules",
-          "red",
-          "flags"
+          "give",
+          "up",
+          "free",
+          "cancellation"
         ],
         "metadata": [
           "hotel",
@@ -7708,7 +7712,7 @@
           "advice"
         ]
       },
-      "search_text": "what to check before booking a hotel a practical hotel checklist before you pay guest photos map checks room size hidden fees cancellation rules red flags hotel check before booking stay generic checklist general advice"
+      "search_text": "what to check before booking a hotel check the room youll actually get walk route from entrance on a map compare full stay before you give up free cancellation hotel check before booking stay generic checklist general advice"
     },
     {
       "slug": "hotel-rating-9-trap",
